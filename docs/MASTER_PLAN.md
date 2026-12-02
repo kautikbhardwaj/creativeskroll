@@ -20,3 +20,10 @@
 - Keep GitHub source as authoritative; every deployment has a rollback commit. Scheduled workflows only use free included quotas, with logs/reports and alerts rather than uncontrolled publishing.
 - Preserve Hostinger domain; verify renewal before 24 March 2027. Confirm hosting commercial-use terms before deploying monetization features.
 - Account authorization, DNS cutover and billing settings need verified access. Keep other independent work moving.
+
+## Release 04: autonomous growth sprint
+- Extend acquisition with buyer questions on logo quotes, print-ready packaging, Meta creative briefs, fashion launches and motion/editing. Link real work and quote forms; avoid fabricated outcomes.
+- Expand free tools to six capabilities, including colour contrast and an aspect-ratio planner, with automated calculation tests.
+- Add agency partnership enquiries and expand quote-based package scope; treat recurring work and international terms as individually scoped, not fixed commitments.
+- Follow the four-week publishing calendar and 120-day organic strategy in MARKETING_STRATEGY.md, CONTENT_CALENDAR.md, KEYWORD_MAP.md and SOCIAL_DRAFTS.md. Publishing is subject to access and independent authorization; no unsolicited outreach.
+- Validate the new static site locally and preserve an archive while GitHub write authorization and commercial hosting eligibility remain unresolved.

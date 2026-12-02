@@ -24,6 +24,8 @@ jobs:
       - run: npm run typecheck
       - name: Test audit logic
         run: python3 -m unittest discover -s scripts -p 'test_audit_site.py'
+      - name: Test offline design utilities
+        run: node --experimental-strip-types --test scripts/test-design-math.mjs
       - name: Validate static website output
         run: python3 scripts/audit-site.py --dist dist --summary "$GITHUB_STEP_SUMMARY"
       - name: Check dependency advisory information

@@ -1,3 +1,4 @@
+import { responsiveImage } from "@/lib/responsive-image";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { portfolio, categories, type PortfolioItem } from "@/data/portfolio";
 import { useModalFocus } from "@/hooks/use-modal-focus";
@@ -147,7 +148,7 @@ export function PortfolioGallery() {
                         filter: "blur(1px)",
                       }}
                     >
-                      <img src={it.src} alt="" className="h-full w-full object-cover" />
+                      <img src={it.src} {...responsiveImage(it.src, "160px")} alt="" loading="lazy" decoding="async" className="h-full w-full object-cover" />
                     </div>
                   );
                 })}
@@ -161,6 +162,7 @@ export function PortfolioGallery() {
                 >
                   <img
                     src={current.src}
+                    {...responsiveImage(current.src, "(max-width: 768px) 92vw, 550px")}
                     alt={current.alt}
                     className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.04]"
                     loading="lazy"
@@ -252,7 +254,7 @@ export function PortfolioGallery() {
                     boxShadow: isActive ? "var(--shadow-gold)" : "none",
                   }}
                 >
-                  <img src={item.src} alt="" className="h-full w-full object-cover" loading="lazy" />
+                  <img src={item.src} {...responsiveImage(item.src, "100px")} alt="" decoding="async" className="h-full w-full object-cover" loading="lazy" />
                 </button>
               );
             })}
@@ -384,6 +386,7 @@ function GridOverlay({
             >
               <img
                 src={it.src}
+                {...responsiveImage(it.src, "(max-width: 768px) 46vw, 300px")}
                 alt={it.alt}
                 className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                 loading="lazy"

@@ -10,6 +10,7 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as ToolsRouteImport } from './routes/tools'
+import { Route as SocialImageSizePlannerRouteImport } from './routes/social-image-size-planner'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as PricingRouteImport } from './routes/pricing'
 import { Route as PortfolioRouteImport } from './routes/portfolio'
@@ -17,6 +18,8 @@ import { Route as ImageCompressorRouteImport } from './routes/image-compressor'
 import { Route as FaqsRouteImport } from './routes/faqs'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as ColorPaletteGeneratorRouteImport } from './routes/color-palette-generator'
+import { Route as ColorContrastCheckerRouteImport } from './routes/color-contrast-checker'
+import { Route as AgencyPartnershipsRouteImport } from './routes/agency-partnerships'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as ServicesIndexRouteImport } from './routes/services.index'
@@ -25,12 +28,22 @@ import { Route as ServicesSlugRouteImport } from './routes/services.$slug'
 import { Route as PortfolioProjectRouteImport } from './routes/portfolio.$project'
 import { Route as BlogSocialMediaDesignConsistencyRouteImport } from './routes/blog.social-media-design-consistency'
 import { Route as BlogRestaurantBrandingChecklistRouteImport } from './routes/blog.restaurant-branding-checklist'
+import { Route as BlogPrintReadyPackagingDesignRouteImport } from './routes/blog.print-ready-packaging-design'
 import { Route as BlogPrepareADesignBriefRouteImport } from './routes/blog.prepare-a-design-brief'
+import { Route as BlogMotionGraphicsVsVideoEditingRouteImport } from './routes/blog.motion-graphics-vs-video-editing'
+import { Route as BlogMetaAdCreativeBriefRouteImport } from './routes/blog.meta-ad-creative-brief'
 import { Route as BlogLogoVsBrandIdentityRouteImport } from './routes/blog.logo-vs-brand-identity'
+import { Route as BlogLogoDesignQuoteRouteImport } from './routes/blog.logo-design-quote'
+import { Route as BlogFashionBrandLaunchDesignRouteImport } from './routes/blog.fashion-brand-launch-design'
 
 const ToolsRoute = ToolsRouteImport.update({
   id: '/tools',
   path: '/tools',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SocialImageSizePlannerRoute = SocialImageSizePlannerRouteImport.update({
+  id: '/social-image-size-planner',
+  path: '/social-image-size-planner',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PrivacyRoute = PrivacyRouteImport.update({
@@ -66,6 +79,16 @@ const ContactRoute = ContactRouteImport.update({
 const ColorPaletteGeneratorRoute = ColorPaletteGeneratorRouteImport.update({
   id: '/color-palette-generator',
   path: '/color-palette-generator',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ColorContrastCheckerRoute = ColorContrastCheckerRouteImport.update({
+  id: '/color-contrast-checker',
+  path: '/color-contrast-checker',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AgencyPartnershipsRoute = AgencyPartnershipsRouteImport.update({
+  id: '/agency-partnerships',
+  path: '/agency-partnerships',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AboutRoute = AboutRouteImport.update({
@@ -110,9 +133,26 @@ const BlogRestaurantBrandingChecklistRoute =
     path: '/blog/restaurant-branding-checklist',
     getParentRoute: () => rootRouteImport,
   } as any)
+const BlogPrintReadyPackagingDesignRoute =
+  BlogPrintReadyPackagingDesignRouteImport.update({
+    id: '/blog/print-ready-packaging-design',
+    path: '/blog/print-ready-packaging-design',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const BlogPrepareADesignBriefRoute = BlogPrepareADesignBriefRouteImport.update({
   id: '/blog/prepare-a-design-brief',
   path: '/blog/prepare-a-design-brief',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BlogMotionGraphicsVsVideoEditingRoute =
+  BlogMotionGraphicsVsVideoEditingRouteImport.update({
+    id: '/blog/motion-graphics-vs-video-editing',
+    path: '/blog/motion-graphics-vs-video-editing',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const BlogMetaAdCreativeBriefRoute = BlogMetaAdCreativeBriefRouteImport.update({
+  id: '/blog/meta-ad-creative-brief',
+  path: '/blog/meta-ad-creative-brief',
   getParentRoute: () => rootRouteImport,
 } as any)
 const BlogLogoVsBrandIdentityRoute = BlogLogoVsBrandIdentityRouteImport.update({
@@ -120,10 +160,23 @@ const BlogLogoVsBrandIdentityRoute = BlogLogoVsBrandIdentityRouteImport.update({
   path: '/blog/logo-vs-brand-identity',
   getParentRoute: () => rootRouteImport,
 } as any)
+const BlogLogoDesignQuoteRoute = BlogLogoDesignQuoteRouteImport.update({
+  id: '/blog/logo-design-quote',
+  path: '/blog/logo-design-quote',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BlogFashionBrandLaunchDesignRoute =
+  BlogFashionBrandLaunchDesignRouteImport.update({
+    id: '/blog/fashion-brand-launch-design',
+    path: '/blog/fashion-brand-launch-design',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/agency-partnerships': typeof AgencyPartnershipsRoute
+  '/color-contrast-checker': typeof ColorContrastCheckerRoute
   '/color-palette-generator': typeof ColorPaletteGeneratorRoute
   '/contact': typeof ContactRoute
   '/faqs': typeof FaqsRoute
@@ -131,9 +184,15 @@ export interface FileRoutesByFullPath {
   '/portfolio': typeof PortfolioRouteWithChildren
   '/pricing': typeof PricingRoute
   '/privacy': typeof PrivacyRoute
+  '/social-image-size-planner': typeof SocialImageSizePlannerRoute
   '/tools': typeof ToolsRoute
+  '/blog/fashion-brand-launch-design': typeof BlogFashionBrandLaunchDesignRoute
+  '/blog/logo-design-quote': typeof BlogLogoDesignQuoteRoute
   '/blog/logo-vs-brand-identity': typeof BlogLogoVsBrandIdentityRoute
+  '/blog/meta-ad-creative-brief': typeof BlogMetaAdCreativeBriefRoute
+  '/blog/motion-graphics-vs-video-editing': typeof BlogMotionGraphicsVsVideoEditingRoute
   '/blog/prepare-a-design-brief': typeof BlogPrepareADesignBriefRoute
+  '/blog/print-ready-packaging-design': typeof BlogPrintReadyPackagingDesignRoute
   '/blog/restaurant-branding-checklist': typeof BlogRestaurantBrandingChecklistRoute
   '/blog/social-media-design-consistency': typeof BlogSocialMediaDesignConsistencyRoute
   '/portfolio/$project': typeof PortfolioProjectRoute
@@ -144,6 +203,8 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/agency-partnerships': typeof AgencyPartnershipsRoute
+  '/color-contrast-checker': typeof ColorContrastCheckerRoute
   '/color-palette-generator': typeof ColorPaletteGeneratorRoute
   '/contact': typeof ContactRoute
   '/faqs': typeof FaqsRoute
@@ -151,9 +212,15 @@ export interface FileRoutesByTo {
   '/portfolio': typeof PortfolioRouteWithChildren
   '/pricing': typeof PricingRoute
   '/privacy': typeof PrivacyRoute
+  '/social-image-size-planner': typeof SocialImageSizePlannerRoute
   '/tools': typeof ToolsRoute
+  '/blog/fashion-brand-launch-design': typeof BlogFashionBrandLaunchDesignRoute
+  '/blog/logo-design-quote': typeof BlogLogoDesignQuoteRoute
   '/blog/logo-vs-brand-identity': typeof BlogLogoVsBrandIdentityRoute
+  '/blog/meta-ad-creative-brief': typeof BlogMetaAdCreativeBriefRoute
+  '/blog/motion-graphics-vs-video-editing': typeof BlogMotionGraphicsVsVideoEditingRoute
   '/blog/prepare-a-design-brief': typeof BlogPrepareADesignBriefRoute
+  '/blog/print-ready-packaging-design': typeof BlogPrintReadyPackagingDesignRoute
   '/blog/restaurant-branding-checklist': typeof BlogRestaurantBrandingChecklistRoute
   '/blog/social-media-design-consistency': typeof BlogSocialMediaDesignConsistencyRoute
   '/portfolio/$project': typeof PortfolioProjectRoute
@@ -165,6 +232,8 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/agency-partnerships': typeof AgencyPartnershipsRoute
+  '/color-contrast-checker': typeof ColorContrastCheckerRoute
   '/color-palette-generator': typeof ColorPaletteGeneratorRoute
   '/contact': typeof ContactRoute
   '/faqs': typeof FaqsRoute
@@ -172,9 +241,15 @@ export interface FileRoutesById {
   '/portfolio': typeof PortfolioRouteWithChildren
   '/pricing': typeof PricingRoute
   '/privacy': typeof PrivacyRoute
+  '/social-image-size-planner': typeof SocialImageSizePlannerRoute
   '/tools': typeof ToolsRoute
+  '/blog/fashion-brand-launch-design': typeof BlogFashionBrandLaunchDesignRoute
+  '/blog/logo-design-quote': typeof BlogLogoDesignQuoteRoute
   '/blog/logo-vs-brand-identity': typeof BlogLogoVsBrandIdentityRoute
+  '/blog/meta-ad-creative-brief': typeof BlogMetaAdCreativeBriefRoute
+  '/blog/motion-graphics-vs-video-editing': typeof BlogMotionGraphicsVsVideoEditingRoute
   '/blog/prepare-a-design-brief': typeof BlogPrepareADesignBriefRoute
+  '/blog/print-ready-packaging-design': typeof BlogPrintReadyPackagingDesignRoute
   '/blog/restaurant-branding-checklist': typeof BlogRestaurantBrandingChecklistRoute
   '/blog/social-media-design-consistency': typeof BlogSocialMediaDesignConsistencyRoute
   '/portfolio/$project': typeof PortfolioProjectRoute
@@ -187,6 +262,8 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/about'
+    | '/agency-partnerships'
+    | '/color-contrast-checker'
     | '/color-palette-generator'
     | '/contact'
     | '/faqs'
@@ -194,9 +271,15 @@ export interface FileRouteTypes {
     | '/portfolio'
     | '/pricing'
     | '/privacy'
+    | '/social-image-size-planner'
     | '/tools'
+    | '/blog/fashion-brand-launch-design'
+    | '/blog/logo-design-quote'
     | '/blog/logo-vs-brand-identity'
+    | '/blog/meta-ad-creative-brief'
+    | '/blog/motion-graphics-vs-video-editing'
     | '/blog/prepare-a-design-brief'
+    | '/blog/print-ready-packaging-design'
     | '/blog/restaurant-branding-checklist'
     | '/blog/social-media-design-consistency'
     | '/portfolio/$project'
@@ -207,6 +290,8 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/about'
+    | '/agency-partnerships'
+    | '/color-contrast-checker'
     | '/color-palette-generator'
     | '/contact'
     | '/faqs'
@@ -214,9 +299,15 @@ export interface FileRouteTypes {
     | '/portfolio'
     | '/pricing'
     | '/privacy'
+    | '/social-image-size-planner'
     | '/tools'
+    | '/blog/fashion-brand-launch-design'
+    | '/blog/logo-design-quote'
     | '/blog/logo-vs-brand-identity'
+    | '/blog/meta-ad-creative-brief'
+    | '/blog/motion-graphics-vs-video-editing'
     | '/blog/prepare-a-design-brief'
+    | '/blog/print-ready-packaging-design'
     | '/blog/restaurant-branding-checklist'
     | '/blog/social-media-design-consistency'
     | '/portfolio/$project'
@@ -227,6 +318,8 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/about'
+    | '/agency-partnerships'
+    | '/color-contrast-checker'
     | '/color-palette-generator'
     | '/contact'
     | '/faqs'
@@ -234,9 +327,15 @@ export interface FileRouteTypes {
     | '/portfolio'
     | '/pricing'
     | '/privacy'
+    | '/social-image-size-planner'
     | '/tools'
+    | '/blog/fashion-brand-launch-design'
+    | '/blog/logo-design-quote'
     | '/blog/logo-vs-brand-identity'
+    | '/blog/meta-ad-creative-brief'
+    | '/blog/motion-graphics-vs-video-editing'
     | '/blog/prepare-a-design-brief'
+    | '/blog/print-ready-packaging-design'
     | '/blog/restaurant-branding-checklist'
     | '/blog/social-media-design-consistency'
     | '/portfolio/$project'
@@ -248,6 +347,8 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
+  AgencyPartnershipsRoute: typeof AgencyPartnershipsRoute
+  ColorContrastCheckerRoute: typeof ColorContrastCheckerRoute
   ColorPaletteGeneratorRoute: typeof ColorPaletteGeneratorRoute
   ContactRoute: typeof ContactRoute
   FaqsRoute: typeof FaqsRoute
@@ -255,9 +356,15 @@ export interface RootRouteChildren {
   PortfolioRoute: typeof PortfolioRouteWithChildren
   PricingRoute: typeof PricingRoute
   PrivacyRoute: typeof PrivacyRoute
+  SocialImageSizePlannerRoute: typeof SocialImageSizePlannerRoute
   ToolsRoute: typeof ToolsRoute
+  BlogFashionBrandLaunchDesignRoute: typeof BlogFashionBrandLaunchDesignRoute
+  BlogLogoDesignQuoteRoute: typeof BlogLogoDesignQuoteRoute
   BlogLogoVsBrandIdentityRoute: typeof BlogLogoVsBrandIdentityRoute
+  BlogMetaAdCreativeBriefRoute: typeof BlogMetaAdCreativeBriefRoute
+  BlogMotionGraphicsVsVideoEditingRoute: typeof BlogMotionGraphicsVsVideoEditingRoute
   BlogPrepareADesignBriefRoute: typeof BlogPrepareADesignBriefRoute
+  BlogPrintReadyPackagingDesignRoute: typeof BlogPrintReadyPackagingDesignRoute
   BlogRestaurantBrandingChecklistRoute: typeof BlogRestaurantBrandingChecklistRoute
   BlogSocialMediaDesignConsistencyRoute: typeof BlogSocialMediaDesignConsistencyRoute
   ServicesSlugRoute: typeof ServicesSlugRoute
@@ -272,6 +379,13 @@ declare module '@tanstack/react-router' {
       path: '/tools'
       fullPath: '/tools'
       preLoaderRoute: typeof ToolsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/social-image-size-planner': {
+      id: '/social-image-size-planner'
+      path: '/social-image-size-planner'
+      fullPath: '/social-image-size-planner'
+      preLoaderRoute: typeof SocialImageSizePlannerRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/privacy': {
@@ -321,6 +435,20 @@ declare module '@tanstack/react-router' {
       path: '/color-palette-generator'
       fullPath: '/color-palette-generator'
       preLoaderRoute: typeof ColorPaletteGeneratorRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/color-contrast-checker': {
+      id: '/color-contrast-checker'
+      path: '/color-contrast-checker'
+      fullPath: '/color-contrast-checker'
+      preLoaderRoute: typeof ColorContrastCheckerRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/agency-partnerships': {
+      id: '/agency-partnerships'
+      path: '/agency-partnerships'
+      fullPath: '/agency-partnerships'
+      preLoaderRoute: typeof AgencyPartnershipsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/about': {
@@ -379,6 +507,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BlogRestaurantBrandingChecklistRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/blog/print-ready-packaging-design': {
+      id: '/blog/print-ready-packaging-design'
+      path: '/blog/print-ready-packaging-design'
+      fullPath: '/blog/print-ready-packaging-design'
+      preLoaderRoute: typeof BlogPrintReadyPackagingDesignRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/blog/prepare-a-design-brief': {
       id: '/blog/prepare-a-design-brief'
       path: '/blog/prepare-a-design-brief'
@@ -386,11 +521,39 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BlogPrepareADesignBriefRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/blog/motion-graphics-vs-video-editing': {
+      id: '/blog/motion-graphics-vs-video-editing'
+      path: '/blog/motion-graphics-vs-video-editing'
+      fullPath: '/blog/motion-graphics-vs-video-editing'
+      preLoaderRoute: typeof BlogMotionGraphicsVsVideoEditingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blog/meta-ad-creative-brief': {
+      id: '/blog/meta-ad-creative-brief'
+      path: '/blog/meta-ad-creative-brief'
+      fullPath: '/blog/meta-ad-creative-brief'
+      preLoaderRoute: typeof BlogMetaAdCreativeBriefRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/blog/logo-vs-brand-identity': {
       id: '/blog/logo-vs-brand-identity'
       path: '/blog/logo-vs-brand-identity'
       fullPath: '/blog/logo-vs-brand-identity'
       preLoaderRoute: typeof BlogLogoVsBrandIdentityRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blog/logo-design-quote': {
+      id: '/blog/logo-design-quote'
+      path: '/blog/logo-design-quote'
+      fullPath: '/blog/logo-design-quote'
+      preLoaderRoute: typeof BlogLogoDesignQuoteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blog/fashion-brand-launch-design': {
+      id: '/blog/fashion-brand-launch-design'
+      path: '/blog/fashion-brand-launch-design'
+      fullPath: '/blog/fashion-brand-launch-design'
+      preLoaderRoute: typeof BlogFashionBrandLaunchDesignRouteImport
       parentRoute: typeof rootRouteImport
     }
   }
@@ -411,6 +574,8 @@ const PortfolioRouteWithChildren = PortfolioRoute._addFileChildren(
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
+  AgencyPartnershipsRoute: AgencyPartnershipsRoute,
+  ColorContrastCheckerRoute: ColorContrastCheckerRoute,
   ColorPaletteGeneratorRoute: ColorPaletteGeneratorRoute,
   ContactRoute: ContactRoute,
   FaqsRoute: FaqsRoute,
@@ -418,9 +583,15 @@ const rootRouteChildren: RootRouteChildren = {
   PortfolioRoute: PortfolioRouteWithChildren,
   PricingRoute: PricingRoute,
   PrivacyRoute: PrivacyRoute,
+  SocialImageSizePlannerRoute: SocialImageSizePlannerRoute,
   ToolsRoute: ToolsRoute,
+  BlogFashionBrandLaunchDesignRoute: BlogFashionBrandLaunchDesignRoute,
+  BlogLogoDesignQuoteRoute: BlogLogoDesignQuoteRoute,
   BlogLogoVsBrandIdentityRoute: BlogLogoVsBrandIdentityRoute,
+  BlogMetaAdCreativeBriefRoute: BlogMetaAdCreativeBriefRoute,
+  BlogMotionGraphicsVsVideoEditingRoute: BlogMotionGraphicsVsVideoEditingRoute,
   BlogPrepareADesignBriefRoute: BlogPrepareADesignBriefRoute,
+  BlogPrintReadyPackagingDesignRoute: BlogPrintReadyPackagingDesignRoute,
   BlogRestaurantBrandingChecklistRoute: BlogRestaurantBrandingChecklistRoute,
   BlogSocialMediaDesignConsistencyRoute: BlogSocialMediaDesignConsistencyRoute,
   ServicesSlugRoute: ServicesSlugRoute,

@@ -14,7 +14,11 @@ BASE = audit.BASE
 
 
 def html(path, title='Test', desc='Useful description', body='<h1>Useful heading</h1>'):
-    return f'<html><head><title>{title}</title><meta name="description" content="{desc}"><link rel="canonical" href="{BASE}{path}"><script type="application/ld+json">{{}}</script></head><body>{body}</body></html>'
+    return f'''<html lang="en"><head><title>{title}</title><meta name="description" content="{desc}"><link rel="canonical" href="{BASE}{path}">
+    <meta property="og:title" content="{title}"><meta name="twitter:title" content="{title}">
+    <meta property="og:description" content="{desc}"><meta name="twitter:description" content="{desc}">
+    <meta property="og:url" content="{BASE}{path}"><meta property="og:image" content="{BASE}/social.png"><meta name="twitter:image" content="{BASE}/social.png">
+    <script type="application/ld+json">{{}}</script></head><body><a href="#main-content">Skip to content</a><main id="main-content">{body}</main></body></html>'''
 
 
 def sitemap(paths):
@@ -33,6 +37,8 @@ class AuditTests(unittest.TestCase):
             (dist / 'about' / 'index.html').write_text(html('/about', title='About', desc='About the studio'))
             (dist / 'sitemap.xml').write_text(sitemap(['/', '/about']))
             (dist / 'robots.txt').write_text(f'User-agent: *\nAllow: /\nSitemap: {BASE}/sitemap.xml\n')
+            (dist / '404.html').write_text('<meta name="robots" content="noindex"><h1>Not found</h1>')
+            (dist / 'social.png').write_bytes(b'placeholder for fixture')
             result = audit.Results()
             audit.verify_build(dist, BASE, result)
             self.assertFalse(result.errors, result.report())
@@ -60,6 +66,51 @@ class AuditTests(unittest.TestCase):
         urls = audit.sitemap_urls(sitemap(['/']).replace('</urlset>', '<url><loc>https://example.com/</loc></url></urlset>'), BASE, result)
         self.assertEqual(urls, [BASE + '/'])
         self.assertTrue(result.errors)
+
+    def test_sitemap_excludes_legacy_admin(self):
+        result = audit.Results()
+        urls = audit.sitemap_urls(sitemap(['/', '/admin.html', '/update-bot']), BASE, result)
+        self.assertEqual(urls, [BASE + '/'])
+        self.assertEqual(len(result.errors), 2)
+
+    def test_accessibility_invariants(self):
+        result = audit.Results()
+        audit.check_page(BASE + '/', html('/', body='<h1>Heading</h1><input name="email"><img src="/x.png"><p id="duplicate">A</p><div id="duplicate" aria-labelledby="lost">B</div>'), result)
+        self.assertTrue(any('unlabeled input' in e for e in result.errors))
+        self.assertTrue(any('lack an alt' in e for e in result.errors))
+        self.assertTrue(any('duplicate id' in e for e in result.errors))
+        self.assertTrue(any('unresolved ARIA' in e for e in result.errors))
+
+    def test_accessible_form_controls(self):
+        result = audit.Results()
+        audit.check_page(BASE + '/', html('/', body='<h1>Heading</h1><label>Your name <input name="name"></label><label for="email">Your email</label><input id="email"><input type="hidden"><input aria-label="Telephone"><img src="/decorative.png" alt="">'), result)
+        self.assertFalse(result.errors, result.report())
+
+    def test_invalid_schema_and_social_metadata(self):
+        result = audit.Results()
+        audit.check_page(BASE + '/', html('/').replace('{}', '{broken').replace('property="og:title" content="Test"', 'property="og:title" content="Other"'), result)
+        self.assertTrue(any('invalid JSON-LD' in e for e in result.errors))
+        self.assertTrue(any('og:title' in e for e in result.errors))
+
+    def test_asset_checks_avoid_css_data_uri_false_positive(self):
+        with tempfile.TemporaryDirectory() as work:
+            dist = Path(work)
+            (dist / '404.html').write_text('<meta name="robots" content="noindex">')
+            (dist / 'style.css').write_text('body{background:url("data:image/svg+xml,<svg filter=\'url(%23id)\'/>")} img{background:url("font.woff2")}')
+            result = audit.Results()
+            audit.verify_assets_and_deployment(dist, BASE, result)
+            self.assertEqual(len(result.errors), 1, result.report())
+            self.assertIn('font.woff2', result.errors[0])
+
+    def test_spa_rewrite_rejected(self):
+        with tempfile.TemporaryDirectory() as work:
+            dist = Path(work)
+            (dist / '404.html').write_text('<meta name="robots" content="noindex">')
+            (dist / 'index.html').write_text(html('/'))
+            (dist / '_redirects').write_text('/* /index.html 200')
+            result = audit.Results()
+            audit.verify_assets_and_deployment(dist, BASE, result)
+            self.assertTrue(any('SPA rewrite' in e for e in result.errors))
 
 
 if __name__ == '__main__':

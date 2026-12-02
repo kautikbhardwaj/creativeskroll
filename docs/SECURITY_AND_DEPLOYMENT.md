@@ -14,3 +14,9 @@ The domain remains registered at Hostinger. Registry expiry is 24 March 2027. Ve
 - No payment flows, paid APIs, or new subscriptions.
 - No fake pricing, portfolio results, testimonials, or reviews.
 - Preview and validate before production, preserve previous commit as rollback.
+
+## Sprint 04 deployment safety
+- Pricing and agency partnership content use scoped enquiries, not binding prices or availability. No checkout or payment is activated.
+- Contrast and aspect-ratio tools use browser-local calculations. Contact service query values are allowlisted; invalid values are ignored.
+- Preserve originals when generating responsive previews. Review the new security headers on a real preview, including external motion embeds and WhatsApp navigation, before production.
+- GitHub write authorization is absent at this checkpoint. No production deploy, DNS change, credential rotation, billing change or external social publication has occurred.

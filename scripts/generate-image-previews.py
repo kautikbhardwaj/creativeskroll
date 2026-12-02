@@ -1,0 +1,40 @@
+"""Optional offline maintenance tool; requires Pillow. Keeps original artwork untouched."""
+import json
+from pathlib import Path
+from PIL import Image, ImageOps
+
+root = Path("public/assets")
+dest = root / "previews"
+mapping = {}
+total_original = total_preview = 0
+for source in sorted(root.rglob("*.jpg")):
+    if dest in source.parents:
+        continue
+    relative = source.relative_to(root)
+    original = ImageOps.exif_transpose(Image.open(source)).convert("RGB")
+    src = "/assets/" + relative.as_posix()
+    original_width = original.width
+    total_original += source.stat().st_size
+    variants = []
+    for width in (320, 768):
+        if width >= original_width:
+            continue
+        # Limit both dimensions; width descriptors must equal output width.
+        preview = original.copy()
+        preview.thumbnail((width, round(width * 1.65)), Image.Resampling.LANCZOS)
+        if any(item[0] == preview.width for item in variants):
+            continue
+        out = dest / relative.parent / f"{relative.stem}-{width}.webp"
+        out.parent.mkdir(parents=True, exist_ok=True)
+        preview.save(out, "WEBP", quality=82, method=6)
+        if out.stat().st_size >= source.stat().st_size:
+            out.unlink()
+            continue
+        total_preview += out.stat().st_size
+        variants.append([preview.width, "/assets/previews/" + out.relative_to(dest).as_posix()])
+    if variants:
+        variants.append([original_width, src])
+        mapping[src] = sorted(variants)
+path = Path("src/data/image-previews.json")
+path.write_text(json.dumps(mapping, ensure_ascii=False, separators=(",", ":")) + "\n")
+print(f"Generated responsive previews for {len(mapping)} images; originals {total_original:,} bytes, additional previews {total_preview:,} bytes")

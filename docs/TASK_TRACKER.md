@@ -38,3 +38,19 @@ No production changes, DNS changes, or payment commitments as of this checkpoint
 - [x] Project enquiry now previews text locally before an explicit WhatsApp navigation; added accurate website privacy notice and footer link.
 - [x] Build, typecheck, six regression tests and full static audit passed: 29/29, zero errors/warnings.
 - [ ] Runtime interactive browser QA remains pending because the environment lacks a working Chrome executable.
+
+## Autonomous parallel growth sprint — release 04, 2 December 2026
+- [x] Restore release 03 (8709fa1) and preserve existing design, privacy and accessibility improvements.
+- [x] Add five buyer guides with real portfolio evidence; Article/Breadcrumb schema, service and conversion cross-links.
+- [x] Add browser-only colour contrast checker and social image size planner; 3 math tests.
+- [x] Add agency partnership landing page and service-prefilled quote enquiry; expand package scope and connect portfolio projects to relevant services.
+- [x] Generate 203 WebP responsive variants for 107 original images. Retain originals; add image sitemap entries, social metadata and verified 1200×630 social share artwork.
+- [x] Enrich structured data for studio, founder, website, FAQ, articles and standalone free tools.
+- [x] Add host security header config and review runbooks. Test on actual preview before production.
+- [x] Add 4-month marketing strategy, 4-week calendar, 25 intent mappings, 12 social drafts; 4 competitor sources reviewed. No external posts.
+- [x] Expand CI/static audit: 37/37 HTML pages, 316 local asset references, 0 errors/warnings, 12 Python audit tests and 3 design math tests passed; typecheck/build passed.
+- [x] Sample production homepage; 11 errors, 2 warnings on existing deployed HTML (46 URLs listed by live sitemap). See SEO_AUDIT.md.
+- [ ] GitHub write authorization, commercial hosting eligibility, owner credential review, Search Console, Bing Webmaster Tools and runtime preview verification remain blocked/pending.
+- [ ] Confirm project pricing, cases, contract terms and digital product rights before activating those commercial features.
+- [ ] Manual runtime QA of tools, contact flow, navigation and Google Drive motion embeds under CSP: Chromium binary is absent in the execution environment.
+- [ ] Deploy validated release only with authenticated access and verified hosting eligibility; no DNS or account changes made.

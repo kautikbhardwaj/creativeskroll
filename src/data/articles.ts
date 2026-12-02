@@ -1,6 +1,123 @@
-export const articles = [
+export type Article = {
+  slug: string;
+  title: string;
+  description: string;
+  intro: string;
+  sections: [string, string][];
+  service: string;
+  examples?: string[];
+  showreel?: boolean;
+  checklist?: string[];
+  faqs?: { question: string; answer: string }[];
+};
+export const articles: Article[] = [
  {slug:'logo-vs-brand-identity',title:'Logo design vs brand identity: what does your business need?',description:'Understand the difference between a logo and a complete brand identity, with a practical checklist for choosing scope.',intro:'A logo is a recognisable mark. Brand identity is the broader visual system that makes a business recognisable and consistent across every customer touchpoint.',sections:[['When a logo is enough','A new business with a narrow initial launch may need a distinctive mark with basic colour and typography guidance. Consider where it must appear: storefront signs, invoices, packaging, profile icons and small screens.'],['When you need a brand identity','If multiple people will create marketing materials, or you sell across several channels, a documented visual system can help reduce inconsistent design. It can include permitted logo versions, spacing, type, colour and real usage examples.'],['What to include in your brief','Explain your audience, existing visual assets, competitor landscape, target applications, and business goals. Ask for a clear list of file formats, ownership terms and revision boundaries before work begins.']],service:'/services/brand-identity'},
  {slug:'restaurant-branding-checklist',title:'Restaurant branding checklist: before you open your doors',description:'A practical checklist for restaurant logo, menu, packaging and social media design.',intro:'Restaurant branding should make it easy for people to recognise, find and remember your restaurant, from the signboard to a takeaway order.',sections:[['Define the customer experience','Decide the audience, price positioning, food concept and atmosphere. A family restaurant and a premium tasting menu need different visual cues, even if they offer similar cuisines.'],['Design for real environments','Check logo legibility at small sizes and on signs; maintain clear menu hierarchy and readable typography. Confirm the printer’s dimensions, bleed and materials before finalising print assets.'],['Create a connected launch kit','Coordinate menu layouts, takeaway labels, social announcements, storefront graphics and ordering illustrations. Start with the most important customer touchpoints instead of designing every possible asset.']],service:'/services/brand-identity'},
  {slug:'prepare-a-design-brief',title:'How to prepare a graphic design brief',description:'Save time and communicate clearly with a designer using this brief structure.',intro:'A good design brief tells the designer what the business needs to achieve, who it needs to reach and what deliverables are required. It leaves room for creative solutions.',sections:[['Describe the business','Share what you sell, your primary audience, your brand values and current assets. Explain the context in which customers encounter your business.'],['Set measurable objectives','State whether you need awareness, clearer communication, a launch asset or a consistent identity. List the formats and channels you expect to use, alongside timing and constraints.'],['Agree the scope','Discuss review points, revision limits, file formats, usage rights and dependencies. Share references as inspiration rather than asking for an exact copy.']],service:'/services'},
- {slug:'social-media-design-consistency',title:'How to keep social media designs consistent',description:'Build recognisable campaign graphics through templates, typography, spacing and visual guidelines.',intro:'Consistency does not mean every post should look identical. A recognizable visual system allows variety while preserving the signals that make your brand distinct.',sections:[['Create a small template system','Start with recurring content types such as announcements, educational posts, product highlights and promotions. Establish text hierarchy, safe areas and adaptable layouts.'],['Design for the channel','Use the correct aspect ratio and check legibility on mobile. Keep important copy and branding away from areas that interface elements may cover.'],['Review and iterate','Check whether graphics are aligned with actual campaign objectives. Retain the components that serve the audience and refine layouts that are difficult to read.']],service:'/services/social-media-design'}
-] as const;
+ {slug:'social-media-design-consistency',title:'How to keep social media designs consistent',description:'Build recognisable campaign graphics through templates, typography, spacing and visual guidelines.',intro:'Consistency does not mean every post should look identical. A recognizable visual system allows variety while preserving the signals that make your brand distinct.',sections:[['Create a small template system','Start with recurring content types such as announcements, educational posts, product highlights and promotions. Establish text hierarchy, safe areas and adaptable layouts.'],['Design for the channel','Use the correct aspect ratio and check legibility on mobile. Keep important copy and branding away from areas that interface elements may cover.'],['Review and iterate','Check whether graphics are aligned with actual campaign objectives. Retain the components that serve the audience and refine layouts that are difficult to read.']],service:'/services/social-media-design'},
+  {
+    slug: "logo-design-quote",
+    title: "How much does logo design cost? Compare quotes without guessing",
+    description: "Learn which deliverables, revisions, research and handover requirements influence a logo design quote, and what to check before hiring a designer.",
+    intro: "There is no single useful price for a professional logo without understanding the scope. A fair quote compares the same set of deliverables, revision boundaries, usage needs and file formats. Creative Skroll prepares project-specific estimates after understanding the business brief.",
+    sections: [
+      ["Decide what you are actually buying", "Ask whether the scope covers an original primary logo, alternative arrangements, a simplified mark for small spaces, or a complete identity system. A logo and a brand identity are different projects. Starting with a precise list of needs makes otherwise similar quotes easier to compare."],
+      ["Consider the required design exploration", "A business launching in an established category may need research into competitors and audience expectations. A redesign may also require reviewing existing visual equity and documenting which visual elements should stay. Confirm that proposed concepts and review steps are included in the quote."],
+      ["Check the number and scope of revisions", "Agree which deliverables are reviewed, how feedback will be consolidated and what counts as a new concept. A change to an approved design direction is not the same as a small adjustment to a logo. Plan a final approval point before preparing production files."],
+      ["Compare file formats and ownership", "Vector files are useful for scalable applications such as signs and print. Raster exports serve other everyday uses, including web and social media. Ask for the required colour versions, file formats, source files, usage rights and any third-party font or asset licences. Confirm legal ownership in the actual agreement."],
+      ["Explain where the logo will be used", "A logo for a food outlet may need to work on stickers, packaging, menus and signage. A digital brand may prioritize app or profile icons and web graphics. List these examples in the request so the designer can scope realistic usage checks."],
+      ["Request a written, like-for-like comparison", "Instead of comparing one number alone, put deliverables, timeline, revision rounds, client-supplied assets, handover, and exclusions into the same table for each designer. A cheaper quote with different scope is not automatically better value."]
+    ],
+    service: "/services/logo-design",
+    examples: ["logo-1", "logo-4", "logo-7"],
+    checklist: ["Business name, audience and visual direction", "Primary mark, variants and intended applications", "Number of design directions and review steps", "Timeline, revision limits and payment terms", "Final export formats, source files and usage rights"],
+    faqs: [
+      { question: "Can Creative Skroll quote a logo price before seeing the brief?", answer: "Provide a short overview of the brand, intended applications and desired deliverables first. Creative Skroll does not publish a single fixed price for every logo project." },
+      { question: "Should I ask for a logo and brand identity together?", answer: "If you need a consistent visual system across multiple applications, scope the identity alongside the logo. If you only need the mark, discuss a smaller initial project and future requirements." }
+    ]
+  },
+  {
+    slug: "print-ready-packaging-design",
+    title: "Print-ready packaging design: what to prepare before the designer starts",
+    description: "Prepare product data, printer dielines, bleed, materials and approvals before designing retail packaging, tags or labels.",
+    intro: "Packaging design starts with production constraints as well as visual choices. Before commissioning artwork, the business should obtain the manufacturer's exact dimensions and production specifications and supply approved product information to the designer.",
+    sections: [
+      ["Get the finished dimensions and dieline", "Ask your packaging manufacturer for the actual dieline or layout template. A dieline indicates where the material is cut, folded or joined; artwork intended for those panels must respect the manufacturer's boundaries. Do not estimate dimensions from a photograph."],
+      ["Supply the product content", "Compile the approved product name, description, variants, instructions, barcode and any mandatory declarations your business is required to include. Keep a single approved text source to prevent different versions of the same package from contradicting each other."],
+      ["Choose materials and finishing requirements", "Paper, flexible film, tags and cartons may have different production constraints. Ask the manufacturer about bleed, safe areas, colour setup, coating and finishes. An on-screen preview is not a substitute for approving a physical proof."],
+      ["Plan the visual hierarchy", "Make the product identity, variant and important information easy to distinguish at its actual printed size. Test how the design reads at a shelf-viewing distance and in realistic lighting, rather than only when enlarged on a monitor."],
+      ["Build a design system for multiple variants", "Decide which design elements remain common and which change between flavors, sizes or product lines. A clear shared system helps the customer recognize a product family without confusing individual variants."],
+      ["Review and approve production artwork", "Ask your printer to confirm file requirements and perform a technical review of the artwork. The brand owner should separately verify the accuracy of product information and legal declarations, then approve the proof before authorizing production."]
+    ],
+    service: "/services/print-packaging",
+    examples: ["tag-1", "tag-2", "catalogue-1"],
+    checklist: ["Manufacturer-provided dieline and finished dimensions", "Approved text and product information", "Brand guidelines and licensed image assets", "Colour, bleed and finish specifications", "Variant list and physical proof review responsibility"],
+    faqs: [
+      { question: "Does a designer automatically know my printer's specifications?", answer: "No. Production tolerances and file requirements vary, so obtain them directly from the printer or packaging supplier." },
+      { question: "Who approves mandatory packaging information?", answer: "The business commissioning the design should approve required legal and product information. The designer can place supplied copy, but that is not a regulatory compliance certification." }
+    ]
+  },
+  {
+    slug: "meta-ad-creative-brief",
+    title: "How to write a Meta ad creative brief for a graphic designer",
+    description: "Prepare a campaign objective, offer, visual direction, copy, placements and creative variants for Facebook and Instagram advertising design.",
+    intro: "A Meta ad creative brief should tell the designer who the campaign is for, what it offers, what the audience should do and where the visual will run. That helps the designer create assets with purpose rather than simply making a graphic attractive.",
+    sections: [
+      ["Identify the campaign objective", "A new product introduction, an event registration and a promotional offer need different visual priorities. Explain the audience's existing knowledge of the brand and the action you want them to take after seeing the asset."],
+      ["Supply the offer and accurate copy", "Provide the approved headline, relevant price or offer terms, call to action, expiry details and a link to the destination. Specify whether the designer should use supplied wording exactly or explore layout-friendly alternatives for approval."],
+      ["List placements and output formats", "Tell the designer which assets the media team plans to use, such as feed posts, stories or other campaign placements. Check current platform requirements when exporting rather than assuming one composition can be cropped everywhere without loss."],
+      ["Prepare the brand assets", "Share current logos, colours, typography, product images, examples of approved recent graphics, and any restrictions on image usage. Asset ownership and permissions should be resolved before a campaign is published."],
+      ["Scope variants without confusing the test", "If the campaign needs several executions, decide what each version is intended to vary: imagery, visual hierarchy, message or format. Coordinate the testing approach with the media buyer rather than expecting design alone to prove campaign performance."],
+      ["Check the final creative before launch", "Review legibility on a small screen, consistency with the destination, accuracy of promotional details and the presence of any required disclosures. Confirm the approved exports, then hand them to the campaign team. Design work and media spending are separate scopes."]
+    ],
+    service: "/services/meta-ad-creatives",
+    examples: ["meta-1", "meta-2", "meta-5"],
+    checklist: ["Campaign goal, audience and intended next action", "Approved offer, headline and call to action", "Target placements and asset formats", "Brand and product images with usage permissions", "Creative variants, delivery deadline and approval owner"],
+    faqs: [
+      { question: "Does a graphic designer need access to my Meta Ads account?", answer: "Not necessarily for asset design. A designer can usually work from a clear brief and brand assets. Account management and ad deployment should be scoped separately." },
+      { question: "How many creative variants should I order?", answer: "The right number depends on the planned campaign, placement requirements, budget and testing approach. Agree the intended variations with your campaign team." }
+    ]
+  },
+  {
+    slug: "fashion-brand-launch-design",
+    title: "Fashion brand launch design: a practical visual asset checklist",
+    description: "Plan a cohesive visual launch for a fashion or retail business, including identity, product tags, collection banners and social posts.",
+    intro: "A fashion launch should communicate the collection's identity across product packaging, online listings, promotional banners and social content. Prioritize the assets shoppers actually encounter first, then extend the visual system as additional collections require it.",
+    sections: [
+      ["Define the brand positioning and customer", "Describe the audience, the product range, the price positioning and the customer experience you want to create. A collection of activewear, premium occasionwear or casual basics may require different visual treatment and messaging."],
+      ["Build identity around real touchpoints", "Decide how the visual identity needs to appear on garment tags, packaging, digital profile icons, storefronts and printed materials. Identify common constraints such as small tag sizes, limited colour production and image cropping."],
+      ["Plan the collection photography and visual direction", "Create a shared direction for the visual mood, styling, product photography and typography. Confirm that product images are accurate and cleared for use. The designer can then build artwork from consistent source material."],
+      ["Prepare hangtags and physical artwork", "Collect exact tag dimensions, approved product details and printer instructions. Plan a hierarchy that makes the brand and useful information readable without overwhelming a small printed surface."],
+      ["Make the digital launch kit", "Prepare a collection banner, launch announcement and product-focused social graphics around the same visual language. List the channels and formats needed before asking for a quote so versions and exports can be included in the scope."],
+      ["Create reusable design guidelines", "Record the approved colour references, typography, logo variants and image treatment. When a new promotion or seasonal collection launches, apply the underlying identity rather than inventing a new style for every campaign."]
+    ],
+    service: "/services/brand-identity",
+    examples: ["tag-1", "banner-5", "banner-6"],
+    checklist: ["Audience and collection positioning", "Logo variants, colours and typography", "Product photography and usage rights", "Hangtag and packaging dimensions", "Launch banners, announcements and product creatives"],
+    faqs: [
+      { question: "Can I order only launch graphics without a new logo?", answer: "Yes, a brand with an established identity can enquire about collection banners, campaign designs and social media assets using its existing guidelines." },
+      { question: "Can the same design be used on tags, banners and Instagram?", answer: "The visual system can be shared, but each format needs its own layout and production checks. Agree the required versions before work begins." }
+    ]
+  },
+  {
+    slug: "motion-graphics-vs-video-editing",
+    title: "Motion graphics vs video editing: which service does your project need?",
+    description: "Understand the difference between animation-led graphics and footage-led editing, and scope a promotional film, event recap or brand video.",
+    intro: "Motion graphics animate visual elements such as type, illustrations, logos or shapes. Video editing assembles and refines recorded footage and sound into a coherent sequence. Many promotional films combine both, but the work should be scoped around the message and final deliverable.",
+    sections: [
+      ["Choose the service based on your source material", "If your project has recorded footage from an event, interview or product shoot, editing may be the main requirement. If you need an animated explanatory message or a graphic-led sequence without footage, motion design may be a more suitable starting point."],
+      ["Define the viewer and message", "Identify who should watch the video and what they need to understand. A short promotional cut needs a clear central message, while an event recap may prioritize an authentic sequence and atmosphere. Decide what information must appear in captions or graphics."],
+      ["Confirm the creative inputs", "List available footage, brand assets, reference material, approved wording and music or voice assets. Agree who provides each item and who holds the rights. Do not assume that music popular on a social platform can be used in every client video."],
+      ["Discuss animation and editing complexity", "A straightforward footage edit differs from a sequence involving custom animated illustrations, complex typography or visual effects. Describe the expected treatment and provide references that explain style and pacing, without requiring imitation of another creator's work."],
+      ["Scope delivery length, formats and reviews", "Confirm the intended runtime, aspect ratios, channel requirements and any subtitle files. If you need short cutdowns from a longer video, specify how many and whether each version requires a separate message or layout. Agree on review and revision milestones before production."],
+      ["Review the intended channel", "Test whether the sequence remains understandable on the intended device and in contexts where viewers may not hear audio. Check text legibility, captions, brand treatment and final export quality. Request a quote based on the complete set of requirements."]
+    ],
+    service: "/services/motion-graphics",
+    showreel: true,
+    checklist: ["Objective and audience", "Runtime and target channels", "Footage and brand asset availability", "Animation, text, audio and subtitle needs", "Number of versions and feedback milestones"],
+    faqs: [
+      { question: "Can a brand film combine motion graphics with recorded footage?", answer: "Yes. A film may use footage editing as its foundation and motion graphics for titles, brand elements or explanatory sequences. Scope both parts of the work." },
+      { question: "How do I get a motion or editing quote from Creative Skroll?", answer: "Share your brief, target duration, available source material and a description of the desired visual treatment. Creative Skroll features event films and brand promotions in its motion portfolio." }
+    ]
+  },
+];

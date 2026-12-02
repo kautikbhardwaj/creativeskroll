@@ -1,3 +1,4 @@
+import { responsiveImage } from "@/lib/responsive-image";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { portfolio, categories, type PortfolioItem } from "@/data/portfolio";
 
@@ -195,6 +196,7 @@ export function PortfolioCarousel3D() {
                       >
                         <img
                           src={it.src}
+                          {...responsiveImage(it.src, "240px")}
                           alt={it.alt}
                           loading="lazy"
                           className="h-full w-full object-cover"

@@ -3,20 +3,26 @@
 from __future__ import annotations
 
 import argparse
+from collections import Counter
 import concurrent.futures
 from dataclasses import dataclass, field
 from html.parser import HTMLParser
+import json
 from pathlib import Path
 import re
 import sys
 from urllib.parse import unquote, urljoin, urlsplit, urlunsplit
 from urllib.request import HTTPRedirectHandler, Request, build_opener
+from urllib.error import HTTPError
 from urllib.robotparser import RobotFileParser
 import xml.etree.ElementTree as ET
 
 BASE = 'https://www.creativeskroll.com'
 USER_AGENT = 'CreativeSkroll-SiteHealth/1.0 (read-only site monitoring)'
 MAX_BYTES = 5_000_000
+MIB = 1024**2
+MAX_STATIC_FILE = 25 * MIB
+MAX_STATIC_FILES = 20_000
 
 
 def normalize(url: str) -> str:
@@ -44,6 +50,17 @@ class Page(HTMLParser):
         self.h1: list[str] = []
         self.links: list[str] = []
         self.schema = 0
+        self.schema_errors: list[str] = []
+        self.meta: dict[str, list[str]] = {}
+        self.assets: set[str] = set()
+        self.ids: Counter[str] = Counter()
+        self.main_ids: list[str] = []
+        self.label_targets: set[str] = set()
+        self.controls: list[tuple[str, dict[str, str], bool]] = []
+        self.aria_refs: set[str] = set()
+        self.lang = ''
+        self._label_depth = 0
+        self._json_text: list[str] | None = None
         self.images = 0
         self.missing_alt = 0
         self._capture: str | None = None
@@ -53,10 +70,38 @@ class Page(HTMLParser):
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]):
         a = {k.lower(): v or '' for k, v in attrs}
+        if a.get('id'):
+            self.ids[a['id']] += 1
+        if tag == 'html':
+            self.lang = a.get('lang', '')
+        if tag == 'main':
+            self.main_ids.append(a.get('id', ''))
+        if tag == 'label':
+            self._label_depth += 1
+            if a.get('for'):
+                self.label_targets.add(a['for'])
+        if tag in ('input', 'select', 'textarea') and a.get('type') not in ('hidden', 'submit', 'reset', 'button', 'image'):
+            self.controls.append((tag, a, self._label_depth > 0))
+        for name in ('aria-labelledby', 'aria-describedby'):
+            self.aria_refs.update(a.get(name, '').split())
+        # Asset references are checked only if local; external social links/media are not fetched.
+        if tag in ('img', 'source', 'video', 'audio', 'script', 'track', 'iframe') and a.get('src'):
+            self.assets.add(a['src'])
+        if tag in ('img', 'source') and a.get('srcset') and not a['srcset'].startswith('data:'):
+            self.assets.update(value.strip().split()[0] for value in a['srcset'].split(',') if value.strip())
+        if tag == 'video' and a.get('poster'):
+            self.assets.add(a['poster'])
+        if tag == 'link' and set(a.get('rel', '').lower().split()) & {'stylesheet', 'icon', 'preload', 'modulepreload', 'manifest', 'apple-touch-icon'} and a.get('href'):
+            self.assets.add(a['href'])
         if tag in ('title', 'h1'):
             self._capture, self._text = tag, []
         if tag == 'meta':
             name = a.get('name', '').lower()
+            key = name or a.get('property', '').lower()
+            if key:
+                self.meta.setdefault(key, []).append(a.get('content', ''))
+            if key in ('og:image', 'twitter:image') and a.get('content'):
+                self.assets.add(a['content'])
             if name == 'description':
                 self.descriptions.append(plain(a.get('content', '')))
             if name in ('robots', 'googlebot', 'bingbot'):
@@ -65,6 +110,7 @@ class Page(HTMLParser):
             self.canonicals.append(a.get('href', ''))
         elif tag == 'script' and a.get('type', '').lower() == 'application/ld+json':
             self.schema += 1
+            self._json_text = []
         elif tag == 'a' and a.get('href'):
             self.links.append(a['href'])
         elif tag == 'img':
@@ -73,11 +119,23 @@ class Page(HTMLParser):
                 self.missing_alt += 1
 
     def handle_endtag(self, tag: str):
+        if tag == 'label':
+            self._label_depth = max(0, self._label_depth - 1)
+        if tag == 'script' and self._json_text is not None:
+            try:
+                value = json.loads(''.join(self._json_text))
+                if not isinstance(value, (dict, list)):
+                    self.schema_errors.append('Expected JSON-LD object or array')
+            except ValueError as ex:
+                self.schema_errors.append(str(ex))
+            self._json_text = None
         if tag == self._capture:
             (self.titles if tag == 'title' else self.h1).append(plain(''.join(self._text)))
             self._capture, self._text = None, []
 
     def handle_data(self, data: str):
+        if self._json_text is not None:
+            self._json_text.append(data)
         if self._capture:
             self._text.append(data)
 
@@ -115,8 +173,8 @@ def sitemap_urls(xml: str, base: str, results: Results) -> list[str]:
         p = urlsplit(u)
         results.check(own(u, base) and p.scheme == 'https' and p.netloc == urlsplit(base).netloc and not p.query and not p.fragment,
                       f'Unexpected sitemap URL: {u}')
-        results.check(not re.search(r'/(?:admin(?:\.html)?|update-bot\.html)(?:/|$)', p.path), f'Private/admin URL in sitemap: {u}')
-    return [u for u in urls if own(u, base) and not re.search(r'/(?:admin(?:\.html)?|update-bot\.html)(?:/|$)', urlsplit(u).path)]
+        results.check(not re.search(r'/(?:admin|update-bot)(?:\.html)?(?:/|$)', p.path), f'Private/admin URL in sitemap: {u}')
+    return [u for u in urls if own(u, base) and not re.search(r'/(?:admin|update-bot)(?:\.html)?(?:/|$)', urlsplit(u).path)]
 
 
 def parse_robots(text: str, base: str, urls: list[str], results: Results):
@@ -145,6 +203,12 @@ def local_path(dist: Path, url: str) -> Path | None:
     return None
 
 
+def asset_path(dist: Path, url: str) -> Path | None:
+    path = unquote(urlsplit(url).path).lstrip('/')
+    item = dist / path
+    return item if path and item.is_file() and item.resolve().is_relative_to(dist.resolve()) else None
+
+
 def check_page(url: str, html: str, results: Results) -> Page:
     p = Page(html)
     label = urlsplit(url).path or '/'
@@ -153,6 +217,27 @@ def check_page(url: str, html: str, results: Results) -> Page:
     results.check(len(p.canonicals) == 1 and bool(p.canonicals) and normalize(p.canonicals[0]) == normalize(url), f'{label}: canonical URL missing or mismatch.')
     results.check(bool(p.h1) and any(p.h1), f'{label}: no readable H1 in initial HTML.')
     results.check(not any(re.search(r'\b(?:noindex|none)\b', value, re.I) for value in p.robots), f'{label}: indexable sitemap page includes a noindex directive.')
+    results.check(bool(p.lang), f'{label}: missing document lang.')
+    results.check(len(p.main_ids) == 1 and 'main-content' in p.main_ids, f'{label}: expected one main landmark with id main-content.')
+    results.check('#main-content' in p.links, f'{label}: missing skip-to-content link.')
+    for dup_id, count in p.ids.items():
+        results.check(count == 1, f'{label}: duplicate id {dup_id!r} ({count} occurrences).')
+    for ref in p.aria_refs | p.label_targets:
+        results.check(ref in p.ids, f'{label}: unresolved ARIA/label reference {ref!r}.')
+    for tag, attrs, enclosed in p.controls:
+        labelled = enclosed or bool(attrs.get('aria-label')) or bool(attrs.get('aria-labelledby')) or attrs.get('id') in p.label_targets
+        results.check(labelled, f'{label}: unlabeled {tag} control {attrs.get("name") or attrs.get("id") or attrs.get("type") or "(unnamed)"}.')
+    if p.titles:
+        for key in ('og:title', 'twitter:title'):
+            results.check(p.meta.get(key) == p.titles[:1], f'{label}: {key} missing or differs from page title.')
+    if p.descriptions:
+        for key in ('og:description', 'twitter:description'):
+            results.check([plain(v) for v in p.meta.get(key, [])] == p.descriptions[:1], f'{label}: {key} missing or differs from page description.')
+    results.check(len(p.meta.get('og:url', [])) == 1 and normalize(p.meta['og:url'][0]) == normalize(url), f'{label}: og:url missing or differs from canonical.')
+    for key in ('og:image', 'twitter:image'):
+        results.check(len(p.meta.get(key, [])) == 1 and urlsplit(p.meta[key][0]).scheme == 'https', f'{label}: {key} requires an HTTPS image URL.')
+    for schema_error in p.schema_errors:
+        results.errors.append(f'{label}: invalid JSON-LD: {schema_error}')
     if len(p.h1) > 1:
         results.warnings.append(f'{label}: multiple H1 headings ({len(p.h1)}).')
     if p.titles and len(p.titles[0]) > 65:
@@ -162,7 +247,7 @@ def check_page(url: str, html: str, results: Results) -> Page:
     if not p.schema:
         results.warnings.append(f'{label}: no JSON-LD structured data.')
     if p.missing_alt:
-        results.warnings.append(f'{label}: {p.missing_alt} of {p.images} images lack an alt attribute.')
+        results.errors.append(f'{label}: {p.missing_alt} of {p.images} images lack an alt attribute.')
     return p
 
 
@@ -186,8 +271,11 @@ def verify_build(dist: Path, base: str, results: Results):
     except OSError as ex:
         results.errors.append(f'Build audit cannot read sitemap/robots: {ex}')
         return
+    verify_assets_and_deployment(dist, base, results)
     pages = []
     missing_links: set[tuple[str, str]] = set()
+    fragments: set[tuple[str, str, str]] = set()
+    checked_assets: set[str] = set()
     for url in urls:
         path = local_path(dist, url)
         if path is None:
@@ -199,10 +287,75 @@ def verify_build(dist: Path, base: str, results: Results):
             joined = urljoin(url, href)
             if own(joined, base) and not local_path(dist, joined):
                 missing_links.add((urlsplit(url).path or '/', urlsplit(joined).path or '/'))
+            elif own(joined, base) and urlsplit(joined).fragment:
+                fragments.add((urlsplit(url).path or '/', normalize(joined), unquote(urlsplit(joined).fragment)))
+        for href in page.assets:
+            joined = urljoin(url, href)
+            if own(joined, base):
+                asset = normalize(joined)
+                if asset not in checked_assets:
+                    checked_assets.add(asset)
+                    results.check(bool(asset_path(dist, asset)), f'{urlsplit(url).path or "/"}: missing local asset {urlsplit(joined).path}.')
     for page, missing in sorted(missing_links):
         results.errors.append(f'{page}: broken internal link {missing}')
+    by_url = {normalize(url): page for url, page in pages}
+    for source, target, fragment in sorted(fragments):
+        if target in by_url and fragment not in by_url[target].ids:
+            results.warnings.append(f'{source}: fragment #{fragment} not found in static document {urlsplit(target).path}.')
     duplicates(pages, results)
-    results.notes.append(f'Checked {len(pages)} of {len(urls)} sitemap URLs and their internal links.')
+    results.notes.append(f'Checked {len(pages)} of {len(urls)} sitemap URLs, their internal links, and {len(checked_assets)} local HTML asset references.')
+
+
+def verify_assets_and_deployment(dist: Path, base: str, results: Results):
+    files = [p for p in dist.rglob('*') if p.is_file()]
+    results.check(len(files) <= MAX_STATIC_FILES, f'Build exceeds free-hosting file budget ({len(files)} files; limit {MAX_STATIC_FILES}).')
+    total = sum(p.stat().st_size for p in files)
+    results.notes.append(f'Static output: {len(files)} files, {total/MIB:.2f} MiB (not an estimate of transfer size).')
+    if total > 100 * MIB:
+        results.warnings.append('Static output exceeds project-size advisory budget of 100 MiB.')
+    for path in files:
+        size = path.stat().st_size
+        rel = path.relative_to(dist).as_posix()
+        results.check(size <= MAX_STATIC_FILE, f'{rel}: exceeds 25 MiB per-file free hosting budget.')
+        if path.suffix == '.js' and size > 600 * 1024:
+            results.warnings.append(f'{rel}: JavaScript bundle exceeds 600 KiB advisory budget.')
+        if path.suffix == '.css':
+            if size > 200 * 1024:
+                results.warnings.append(f'{rel}: CSS exceeds 200 KiB advisory budget.')
+            # Resolve CSS url() references (e.g. bundled webfonts) against stylesheet location.
+            for match in re.finditer(r'url\(\s*(?:"([^"]*)"|\'([^\']*)\'|([^)]*?))\s*\)', path.read_text(encoding='utf-8')):
+                reference = next((v for v in match.groups() if v is not None), '').strip()
+                if not reference or reference.startswith('#'):
+                    continue
+                joined = urljoin(base + '/' + rel, reference)
+                if own(joined, base):
+                    results.check(bool(asset_path(dist, joined)), f'{rel}: missing CSS asset {urlsplit(joined).path}.')
+    for name in ('404.html', 'admin.html', 'update-bot.html'):
+        path = dist / name
+        if name != '404.html' and not path.exists():
+            continue  # Retired admin URLs need not have placeholders.
+        results.check(path.is_file(), f'{name}: missing deployment error page.')
+        if not path.is_file():
+            continue
+        page = Page(path.read_text(encoding='utf-8'))
+        results.check(any(re.search(r'\b(?:noindex|none)\b', value, re.I) for value in page.robots), f'{name}: expected noindex directive.')
+        if name == '404.html':
+            results.check(not page.canonicals, '404.html: should not have an indexable canonical URL.')
+    redirects = dist / '_redirects'
+    if redirects.is_file():
+        for line in redirects.read_text(encoding='utf-8').splitlines():
+            line = line.strip()
+            if not line or line.startswith('#'):
+                continue
+            fields = line.split()
+            if len(fields) < 2:
+                results.errors.append(f'_redirects: malformed rule {line!r}.')
+                continue
+            source, target = fields[:2]
+            code = fields[2] if len(fields) >= 3 else '302'
+            results.check(not (source in ('/*', '/:splat') and code.startswith('200')), '_redirects: broad SPA rewrite would mask genuine 404 responses.')
+            if target.startswith('/') and '*' not in target and ':' not in target:
+                results.check(bool(local_path(dist, urljoin(base, target))), f'_redirects: target {target} is missing.')
 
 
 def get(url: str, base: str) -> tuple[str, str, str]:
@@ -257,6 +410,15 @@ def verify_live(base: str, full: bool, limit: int, results: Results):
             except Exception as ex:
                 results.errors.append(f'{url}: request failed: {ex}')
     duplicates(pages, results)
+    if full:
+        unknown = base + '/qa-nonexistent-page-check'
+        try:
+            get(unknown, base)
+            results.errors.append(f'{unknown}: expected genuine HTTP 404 but received success.')
+        except HTTPError as ex:
+            results.check(ex.code == 404, f'{unknown}: expected HTTP 404, received {ex.code}.')
+        except Exception as ex:
+            results.errors.append(f'{unknown}: 404 check failed: {ex}')
 
 
 def main() -> int:

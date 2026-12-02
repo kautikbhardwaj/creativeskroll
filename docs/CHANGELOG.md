@@ -8,3 +8,6 @@ Added standalone colour palette generator and private image compressor, cross-li
 
 ## 2026-12-02 — release 03: conversion privacy and accessibility
 Added skip navigation, focus styles, reduced-motion preference, keyboard modal focus and gallery state fix. Changed the contact form to a two-step local preview before WhatsApp, added privacy notice. 29 prerendered pages; build/typecheck, six regression tests and static audit pass. Live site remains the original deployment pending authorized GitHub access.
+
+## 2026-12-02 — release 04: autonomous growth sprint
+Added eight static destinations (five buyer guides, two free design utilities and an agency partnership page); 37 total indexable documents and six free tool capabilities. Added structured quote preselection, portfolio-to-service links and additional package scopes. Created 203 responsive WebP derivatives and landscape share artwork; enriched schema, image sitemap and security headers. Added marketing strategy, keyword intent map, four-week content calendar, 12 social drafts, QA and deployment runbooks. Build/typecheck, 12 Python audit tests, 3 Node design tests and 37-page audit passed with no errors or warnings. No deployment, paid dependency or additional spend.

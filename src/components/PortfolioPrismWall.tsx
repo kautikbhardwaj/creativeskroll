@@ -1,3 +1,4 @@
+import { responsiveImage } from "@/lib/responsive-image";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { portfolio, categories, type PortfolioItem } from "@/data/portfolio";
 
@@ -194,6 +195,7 @@ function PrismTile({
         >
           <img
             src={item.src}
+            {...responsiveImage(item.src, "(max-width: 768px) 46vw, 250px")}
             alt={item.alt}
             loading="lazy"
             className="h-full w-full object-cover"

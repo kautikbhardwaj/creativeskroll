@@ -77,14 +77,19 @@ function RootComponent() {
     setMeta("name", "robots", canonical ? "index, follow, max-image-preview:large" : "noindex, follow");
     setMeta("property", "og:title", seo.title);
     setMeta("property", "og:description", seo.description);
-    setMeta("property", "og:type", "website");
+    setMeta("property", "og:type", pathname.startsWith("/blog/") ? "article" : "website");
     setMeta("property", "og:site_name", "Creative Skroll");
     setMeta("property", "og:url", canonical);
     setMeta("property", "og:image", imageUrl(seo));
+    const imageAlt = seo.image ? seo.title : "Creative Skroll graphic design and brand identity studio";
+    setMeta("property", "og:image:alt", imageAlt);
+    setMeta("property", "og:image:width", seo.image ? undefined : "1200");
+    setMeta("property", "og:image:height", seo.image ? undefined : "630");
     setMeta("name", "twitter:card", "summary_large_image");
     setMeta("name", "twitter:title", seo.title);
     setMeta("name", "twitter:description", seo.description);
     setMeta("name", "twitter:image", imageUrl(seo));
+    setMeta("name", "twitter:image:alt", imageAlt);
     let canonicalLink = document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]');
     if (canonical) {
       if (!canonicalLink) {

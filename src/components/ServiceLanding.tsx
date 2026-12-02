@@ -1,7 +1,9 @@
+import { responsiveImage } from "@/lib/responsive-image";
 import { SiteNav } from "@/components/SiteNav";
 import { SiteFooter } from "@/components/SiteFooter";
 import { portfolio, socials } from "@/data/portfolio";
 import { servicePages, type ServicePage } from "@/data/services";
+import { articles } from "@/data/articles";
 
 const buttonStyle = "inline-flex items-center gap-3 rounded-full bg-primary px-7 py-3.5 text-xs uppercase tracking-[0.2em] text-primary-foreground shadow-[var(--shadow-gold)] hover:opacity-90";
 const outlineStyle = "inline-flex items-center gap-3 rounded-full border border-border/70 px-7 py-3.5 text-xs uppercase tracking-[0.2em] hover:border-primary";
@@ -39,7 +41,7 @@ export function QuestionList({ faqs }: { faqs: { question: string; answer: strin
   );
 }
 
-export function ProjectCta({ service }: { service?: string }) {
+export function ProjectCta({ service, serviceSlug }: { service?: string; serviceSlug?: string }) {
   const href = service
     ? `https://wa.me/917891447123?text=${encodeURIComponent(`Hi Sanchita, I found Creative Skroll and would like to discuss a ${service} project. Here are my requirements:`)}`
     : socials.whatsapp;
@@ -48,8 +50,8 @@ export function ProjectCta({ service }: { service?: string }) {
       <h2 className="font-serif text-3xl md:text-4xl">Let's discuss your <span className="italic text-gold">project.</span></h2>
       <p className="mt-4 max-w-2xl text-muted-foreground">Share your business, desired deliverables, budget range and expected timeline. We will discuss scope and availability before confirming a project quote.</p>
       <div className="mt-6 flex flex-wrap gap-3">
-        <a href={href} target="_blank" rel="noreferrer" className={buttonStyle}>Request a quote →</a>
-        <a href="/contact" className={outlineStyle}>Contact details</a>
+        <a href={serviceSlug ? `/contact?service=${serviceSlug}` : "/contact"} className={buttonStyle}>Request a quote →</a>
+        <a href={href} target="_blank" rel="noreferrer" className={outlineStyle}>Enquire on WhatsApp</a>
       </div>
     </section>
   );
@@ -81,7 +83,8 @@ export function ServiceLanding({ service }: { service: ServicePage }) {
         <h1 className="mt-4 max-w-4xl font-serif text-[clamp(2.5rem,6vw,5rem)] leading-[1.05] tracking-tight">{service.name}</h1>
         <p className="mt-6 max-w-3xl text-xl leading-relaxed text-muted-foreground">{service.introduction}</p>
         <div className="mt-8 flex flex-wrap gap-3">
-          <a href={href} target="_blank" rel="noreferrer" className={buttonStyle}>Request a quote →</a>
+          <a href={`/contact?service=${service.slug}`} className={buttonStyle}>Request a quote →</a>
+          <a href={href} target="_blank" rel="noreferrer" className={outlineStyle}>WhatsApp</a>
           <a href={service.motion ? "/#motion" : "#selected-work"} className={outlineStyle}>View examples</a>
         </div>
         <section className="mt-20">
@@ -108,7 +111,7 @@ export function ServiceLanding({ service }: { service: ServicePage }) {
               <div className="mt-8 grid grid-cols-2 gap-4 lg:grid-cols-4">
                 {examples.map(item => (
                   <figure key={item.id} className="overflow-hidden rounded-2xl border border-border/60 bg-card">
-                    <img src={item.src} alt={item.alt} loading="lazy" className="aspect-square w-full object-contain" />
+                    <img src={item.src} {...responsiveImage(item.src, "(max-width: 640px) 90vw, 320px")} alt={item.alt} loading="lazy" className="aspect-square w-full object-contain" />
                     <figcaption className="p-4 text-sm text-muted-foreground">{item.title}</figcaption>
                   </figure>
                 ))}
@@ -127,7 +130,21 @@ export function ServiceLanding({ service }: { service: ServicePage }) {
           <QuestionList faqs={service.faqs} />
           <a href="/faqs" className="mt-6 inline-block text-primary hover:underline">More frequently asked questions →</a>
         </section>
-        <ProjectCta service={service.name} />
+        {articles.some(article => article.service === `/services/${service.slug}`) && (
+          <section className="mt-16">
+            <h2 className="font-serif text-3xl md:text-4xl">Practical guides for your project</h2>
+            <div className="mt-6 grid gap-4 sm:grid-cols-2">
+              {articles.filter(article => article.service === `/services/${service.slug}`).map(article => (
+                <a key={article.slug} href={`/blog/${article.slug}`} className="rounded-2xl border border-border bg-card p-6 hover:border-primary">
+                  <h3 className="font-serif text-xl">{article.title}</h3>
+                  <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{article.description}</p>
+                  <span className="mt-4 inline-block text-primary text-sm">Read guide →</span>
+                </a>
+              ))}
+            </div>
+          </section>
+        )}
+        <ProjectCta service={service.name} serviceSlug={service.slug} />
         <section className="mt-20">
           <h2 className="font-serif text-3xl md:text-4xl">Related services</h2>
           <ServiceCards services={related} />
