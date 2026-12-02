@@ -23,3 +23,10 @@
 - [ ] Verify domain renewal before 24 March 2027.
 
 No production changes, DNS changes, or payment commitments as of this checkpoint.
+
+## Follow-up unattended development — 2 December 2026
+- [x] Added a dedicated brand colour palette generator and private WebP image compressor, entirely browser-based; no paid APIs, image uploads or credentials.
+- [x] Added links from free tools directory and unique SEO metadata.
+- [x] Build and typecheck passed; 28/28 static sitemap pages, zero audit errors/warnings.
+- [ ] Runtime browser interaction verification remains pending due to missing local Chrome binary.
+- [ ] GitHub write auth and deployment still pending.

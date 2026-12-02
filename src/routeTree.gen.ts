@@ -12,8 +12,10 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as ToolsRouteImport } from './routes/tools'
 import { Route as PricingRouteImport } from './routes/pricing'
 import { Route as PortfolioRouteImport } from './routes/portfolio'
+import { Route as ImageCompressorRouteImport } from './routes/image-compressor'
 import { Route as FaqsRouteImport } from './routes/faqs'
 import { Route as ContactRouteImport } from './routes/contact'
+import { Route as ColorPaletteGeneratorRouteImport } from './routes/color-palette-generator'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as ServicesIndexRouteImport } from './routes/services.index'
@@ -40,6 +42,11 @@ const PortfolioRoute = PortfolioRouteImport.update({
   path: '/portfolio',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ImageCompressorRoute = ImageCompressorRouteImport.update({
+  id: '/image-compressor',
+  path: '/image-compressor',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const FaqsRoute = FaqsRouteImport.update({
   id: '/faqs',
   path: '/faqs',
@@ -48,6 +55,11 @@ const FaqsRoute = FaqsRouteImport.update({
 const ContactRoute = ContactRouteImport.update({
   id: '/contact',
   path: '/contact',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ColorPaletteGeneratorRoute = ColorPaletteGeneratorRouteImport.update({
+  id: '/color-palette-generator',
+  path: '/color-palette-generator',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AboutRoute = AboutRouteImport.update({
@@ -106,8 +118,10 @@ const BlogLogoVsBrandIdentityRoute = BlogLogoVsBrandIdentityRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/color-palette-generator': typeof ColorPaletteGeneratorRoute
   '/contact': typeof ContactRoute
   '/faqs': typeof FaqsRoute
+  '/image-compressor': typeof ImageCompressorRoute
   '/portfolio': typeof PortfolioRouteWithChildren
   '/pricing': typeof PricingRoute
   '/tools': typeof ToolsRoute
@@ -123,8 +137,10 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/color-palette-generator': typeof ColorPaletteGeneratorRoute
   '/contact': typeof ContactRoute
   '/faqs': typeof FaqsRoute
+  '/image-compressor': typeof ImageCompressorRoute
   '/portfolio': typeof PortfolioRouteWithChildren
   '/pricing': typeof PricingRoute
   '/tools': typeof ToolsRoute
@@ -141,8 +157,10 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/color-palette-generator': typeof ColorPaletteGeneratorRoute
   '/contact': typeof ContactRoute
   '/faqs': typeof FaqsRoute
+  '/image-compressor': typeof ImageCompressorRoute
   '/portfolio': typeof PortfolioRouteWithChildren
   '/pricing': typeof PricingRoute
   '/tools': typeof ToolsRoute
@@ -160,8 +178,10 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/about'
+    | '/color-palette-generator'
     | '/contact'
     | '/faqs'
+    | '/image-compressor'
     | '/portfolio'
     | '/pricing'
     | '/tools'
@@ -177,8 +197,10 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/about'
+    | '/color-palette-generator'
     | '/contact'
     | '/faqs'
+    | '/image-compressor'
     | '/portfolio'
     | '/pricing'
     | '/tools'
@@ -194,8 +216,10 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/about'
+    | '/color-palette-generator'
     | '/contact'
     | '/faqs'
+    | '/image-compressor'
     | '/portfolio'
     | '/pricing'
     | '/tools'
@@ -212,8 +236,10 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
+  ColorPaletteGeneratorRoute: typeof ColorPaletteGeneratorRoute
   ContactRoute: typeof ContactRoute
   FaqsRoute: typeof FaqsRoute
+  ImageCompressorRoute: typeof ImageCompressorRoute
   PortfolioRoute: typeof PortfolioRouteWithChildren
   PricingRoute: typeof PricingRoute
   ToolsRoute: typeof ToolsRoute
@@ -249,6 +275,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PortfolioRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/image-compressor': {
+      id: '/image-compressor'
+      path: '/image-compressor'
+      fullPath: '/image-compressor'
+      preLoaderRoute: typeof ImageCompressorRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/faqs': {
       id: '/faqs'
       path: '/faqs'
@@ -261,6 +294,13 @@ declare module '@tanstack/react-router' {
       path: '/contact'
       fullPath: '/contact'
       preLoaderRoute: typeof ContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/color-palette-generator': {
+      id: '/color-palette-generator'
+      path: '/color-palette-generator'
+      fullPath: '/color-palette-generator'
+      preLoaderRoute: typeof ColorPaletteGeneratorRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/about': {
@@ -351,8 +391,10 @@ const PortfolioRouteWithChildren = PortfolioRoute._addFileChildren(
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
+  ColorPaletteGeneratorRoute: ColorPaletteGeneratorRoute,
   ContactRoute: ContactRoute,
   FaqsRoute: FaqsRoute,
+  ImageCompressorRoute: ImageCompressorRoute,
   PortfolioRoute: PortfolioRouteWithChildren,
   PricingRoute: PricingRoute,
   ToolsRoute: ToolsRoute,
