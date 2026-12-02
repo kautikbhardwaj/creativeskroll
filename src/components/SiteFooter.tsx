@@ -20,6 +20,7 @@ export function SiteFooter() {
           <a href="/about" className="hover:text-foreground">About</a>
           <a href="/portfolio" className="hover:text-foreground">Portfolio</a>
           <a href="/#motion" className="hover:text-foreground">Motion</a>
+          <a href="/privacy" className="hover:text-foreground">Privacy notice</a>
           <a href="/contact" className="hover:text-foreground">Contact</a>
         </div>
         <div className="flex flex-col gap-2 text-sm">

@@ -21,7 +21,7 @@ function Index() {
   return (
     <div className="relative min-h-screen">
       <SiteNav />
-      <main className="relative z-10">
+      <main id="main-content" tabIndex={-1} className="relative z-10">
         <Hero />
         <div className="mx-auto flex max-w-7xl justify-center px-6 pt-8 md:px-10">
           <div className="inline-flex items-center gap-1 rounded-full border border-border/60 bg-card/40 p-1 text-[10px] uppercase tracking-[0.3em] backdrop-blur">

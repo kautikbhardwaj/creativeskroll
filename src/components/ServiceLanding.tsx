@@ -10,7 +10,7 @@ export function PageFrame({ children }: { children: React.ReactNode }) {
   return (
     <div className="relative min-h-screen">
       <SiteNav />
-      <main className="relative z-10 pt-36 pb-24 md:pt-44">{children}</main>
+      <main id="main-content" tabIndex={-1} className="relative z-10 pt-36 pb-24 md:pt-44">{children}</main>
       <SiteFooter />
     </div>
   );

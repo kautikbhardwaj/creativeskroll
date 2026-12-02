@@ -10,6 +10,7 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as ToolsRouteImport } from './routes/tools'
+import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as PricingRouteImport } from './routes/pricing'
 import { Route as PortfolioRouteImport } from './routes/portfolio'
 import { Route as ImageCompressorRouteImport } from './routes/image-compressor'
@@ -30,6 +31,11 @@ import { Route as BlogLogoVsBrandIdentityRouteImport } from './routes/blog.logo-
 const ToolsRoute = ToolsRouteImport.update({
   id: '/tools',
   path: '/tools',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PrivacyRoute = PrivacyRouteImport.update({
+  id: '/privacy',
+  path: '/privacy',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PricingRoute = PricingRouteImport.update({
@@ -124,6 +130,7 @@ export interface FileRoutesByFullPath {
   '/image-compressor': typeof ImageCompressorRoute
   '/portfolio': typeof PortfolioRouteWithChildren
   '/pricing': typeof PricingRoute
+  '/privacy': typeof PrivacyRoute
   '/tools': typeof ToolsRoute
   '/blog/logo-vs-brand-identity': typeof BlogLogoVsBrandIdentityRoute
   '/blog/prepare-a-design-brief': typeof BlogPrepareADesignBriefRoute
@@ -143,6 +150,7 @@ export interface FileRoutesByTo {
   '/image-compressor': typeof ImageCompressorRoute
   '/portfolio': typeof PortfolioRouteWithChildren
   '/pricing': typeof PricingRoute
+  '/privacy': typeof PrivacyRoute
   '/tools': typeof ToolsRoute
   '/blog/logo-vs-brand-identity': typeof BlogLogoVsBrandIdentityRoute
   '/blog/prepare-a-design-brief': typeof BlogPrepareADesignBriefRoute
@@ -163,6 +171,7 @@ export interface FileRoutesById {
   '/image-compressor': typeof ImageCompressorRoute
   '/portfolio': typeof PortfolioRouteWithChildren
   '/pricing': typeof PricingRoute
+  '/privacy': typeof PrivacyRoute
   '/tools': typeof ToolsRoute
   '/blog/logo-vs-brand-identity': typeof BlogLogoVsBrandIdentityRoute
   '/blog/prepare-a-design-brief': typeof BlogPrepareADesignBriefRoute
@@ -184,6 +193,7 @@ export interface FileRouteTypes {
     | '/image-compressor'
     | '/portfolio'
     | '/pricing'
+    | '/privacy'
     | '/tools'
     | '/blog/logo-vs-brand-identity'
     | '/blog/prepare-a-design-brief'
@@ -203,6 +213,7 @@ export interface FileRouteTypes {
     | '/image-compressor'
     | '/portfolio'
     | '/pricing'
+    | '/privacy'
     | '/tools'
     | '/blog/logo-vs-brand-identity'
     | '/blog/prepare-a-design-brief'
@@ -222,6 +233,7 @@ export interface FileRouteTypes {
     | '/image-compressor'
     | '/portfolio'
     | '/pricing'
+    | '/privacy'
     | '/tools'
     | '/blog/logo-vs-brand-identity'
     | '/blog/prepare-a-design-brief'
@@ -242,6 +254,7 @@ export interface RootRouteChildren {
   ImageCompressorRoute: typeof ImageCompressorRoute
   PortfolioRoute: typeof PortfolioRouteWithChildren
   PricingRoute: typeof PricingRoute
+  PrivacyRoute: typeof PrivacyRoute
   ToolsRoute: typeof ToolsRoute
   BlogLogoVsBrandIdentityRoute: typeof BlogLogoVsBrandIdentityRoute
   BlogPrepareADesignBriefRoute: typeof BlogPrepareADesignBriefRoute
@@ -259,6 +272,13 @@ declare module '@tanstack/react-router' {
       path: '/tools'
       fullPath: '/tools'
       preLoaderRoute: typeof ToolsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/privacy': {
+      id: '/privacy'
+      path: '/privacy'
+      fullPath: '/privacy'
+      preLoaderRoute: typeof PrivacyRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/pricing': {
@@ -397,6 +417,7 @@ const rootRouteChildren: RootRouteChildren = {
   ImageCompressorRoute: ImageCompressorRoute,
   PortfolioRoute: PortfolioRouteWithChildren,
   PricingRoute: PricingRoute,
+  PrivacyRoute: PrivacyRoute,
   ToolsRoute: ToolsRoute,
   BlogLogoVsBrandIdentityRoute: BlogLogoVsBrandIdentityRoute,
   BlogPrepareADesignBriefRoute: BlogPrepareADesignBriefRoute,

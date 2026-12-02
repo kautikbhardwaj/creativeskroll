@@ -30,3 +30,11 @@ No production changes, DNS changes, or payment commitments as of this checkpoint
 - [x] Build and typecheck passed; 28/28 static sitemap pages, zero audit errors/warnings.
 - [ ] Runtime browser interaction verification remains pending due to missing local Chrome binary.
 - [ ] GitHub write auth and deployment still pending.
+
+## Immediate unattended run — 2 December 2026 (release 03)
+- [x] Rechecked live site: 46 sitemap entries; sampled homepage initial HTML has missing/mismatched canonical, no readable H1, no JSON-LD, and long title. New local version addresses these; deployment is still blocked.
+- [x] Added keyboard skip links, main landmarks, mobile menu semantics, focus indicators and reduced-motion styling.
+- [x] Fixed gallery category switching state, scoped arrow navigation and added modal focus containment/restoration.
+- [x] Project enquiry now previews text locally before an explicit WhatsApp navigation; added accurate website privacy notice and footer link.
+- [x] Build, typecheck, six regression tests and full static audit passed: 29/29, zero errors/warnings.
+- [ ] Runtime interactive browser QA remains pending because the environment lacks a working Chrome executable.

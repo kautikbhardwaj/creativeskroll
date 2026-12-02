@@ -27,12 +27,13 @@ export function SiteNav() {
         scrolled ? "backdrop-blur-xl bg-background/70 border-b border-border/60" : "bg-transparent"
       }`}
     >
+      <a href="#main-content" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-md focus:bg-background focus:px-4 focus:py-3 focus:text-foreground">Skip to content</a>
       <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4 md:px-10">
         <Link to="/" className="group flex items-center gap-2">
           <span className="font-serif text-2xl tracking-tight text-gold">Creativeskroll</span>
         </Link>
 
-        <nav className="hidden items-center gap-8 md:flex">
+        <nav aria-label="Main navigation" className="hidden items-center gap-8 md:flex">
           {links.map((l) => (
             <a
               key={l.label}
@@ -55,7 +56,9 @@ export function SiteNav() {
             Hire
           </a>
           <button
-            aria-label="Toggle menu"
+            aria-label={open ? "Close menu" : "Open menu"}
+            aria-expanded={open}
+            aria-controls="mobile-navigation"
             className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-border/60 md:hidden"
             onClick={() => setOpen((o) => !o)}
           >
@@ -68,7 +71,7 @@ export function SiteNav() {
       </div>
 
       {open && (
-        <div className="md:hidden border-t border-border/60 bg-background/95 backdrop-blur-xl">
+        <nav id="mobile-navigation" aria-label="Mobile navigation" className="md:hidden border-t border-border/60 bg-background/95 backdrop-blur-xl">
           <div className="mx-auto flex max-w-7xl flex-col gap-4 px-6 py-6">
             {links.map((l) => (
               <a
@@ -89,7 +92,7 @@ export function SiteNav() {
               Hire on WhatsApp
             </a>
           </div>
-        </div>
+        </nav>
       )}
     </header>
   );

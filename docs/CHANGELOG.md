@@ -5,3 +5,6 @@ Added crawlable static output, accurate generated sitemap, route metadata, struc
 
 ## 2026-12-02 — follow-up free tools expansion
 Added standalone colour palette generator and private image compressor, cross-linked from tools directory. Browser-native colour math and Canvas WebP encoding; no external API or uploads. 28 indexable pages; static build/typecheck/audit passed. Interactive runtime testing pending.
+
+## 2026-12-02 — release 03: conversion privacy and accessibility
+Added skip navigation, focus styles, reduced-motion preference, keyboard modal focus and gallery state fix. Changed the contact form to a two-step local preview before WhatsApp, added privacy notice. 29 prerendered pages; build/typecheck, six regression tests and static audit pass. Live site remains the original deployment pending authorized GitHub access.

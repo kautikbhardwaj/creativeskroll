@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { portfolio, categories, type PortfolioItem } from "@/data/portfolio";
+import { useModalFocus } from "@/hooks/use-modal-focus";
 
 export function PortfolioGallery() {
   const [cat, setCat] = useState<string>("All");
@@ -14,9 +15,8 @@ export function PortfolioGallery() {
     return list;
   }, [cat]);
 
-  useEffect(() => setActive(0), [cat]);
 
-  const current = items[active];
+  const current = items[active] ?? items[0];
   const total = items.length;
 
   const next = () => setActive((i) => (i + 1) % Math.max(total, 1));
@@ -26,7 +26,7 @@ export function PortfolioGallery() {
   useEffect(() => {
     const stage = stageRef.current;
     const card = cardRef.current;
-    if (!stage || !card) return;
+    if (!stage || !card || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     let raf = 0;
     const onMove = (e: MouseEvent) => {
       const r = stage.getBoundingClientRect();
@@ -50,17 +50,6 @@ export function PortfolioGallery() {
     };
   }, []);
 
-  // Keyboard
-  useEffect(() => {
-    const on = (e: KeyboardEvent) => {
-      if (zoom || showAll) return;
-      if (e.key === "ArrowRight") next();
-      if (e.key === "ArrowLeft") prev();
-    };
-    window.addEventListener("keydown", on);
-    return () => window.removeEventListener("keydown", on);
-  });
-
   // Coverflow indices (5 visible)
   const rail = useMemo(() => {
     const out: { item: PortfolioItem; offset: number; idx: number }[] = [];
@@ -73,7 +62,7 @@ export function PortfolioGallery() {
   }, [items, active, total]);
 
   return (
-    <section id="work" className="relative py-24 md:py-28">
+    <section id="work" aria-label="Portfolio gallery" onKeyDown={(e) => { if (zoom || showAll || (e.target as HTMLElement).matches("input, textarea, select, [contenteditable]")) return; if (e.key === "ArrowRight") { e.preventDefault(); next(); } if (e.key === "ArrowLeft") { e.preventDefault(); prev(); } }} className="relative py-24 md:py-28">
       <div className="mx-auto max-w-7xl px-6 md:px-10">
         <div className="mb-4 flex items-center gap-3 text-xs uppercase tracking-[0.35em] text-primary">
           <span className="h-px w-8 bg-primary/60" /> Selected work
@@ -93,7 +82,8 @@ export function PortfolioGallery() {
           {categories.map((c) => (
             <button
               key={c}
-              onClick={() => setCat(c)}
+              onClick={() => { setCat(c); setActive(0); }}
+              aria-pressed={cat === c}
               className={`shrink-0 rounded-full border px-4 py-2 text-[11px] uppercase tracking-[0.22em] transition-all ${
                 cat === c
                   ? "border-primary bg-primary text-primary-foreground shadow-[var(--shadow-gold)]"
@@ -251,6 +241,7 @@ export function PortfolioGallery() {
                   key={`${item.id}-${offset}`}
                   onClick={() => setActive(idx)}
                   aria-label={item.title}
+                  aria-pressed={isActive}
                   className="shrink-0 overflow-hidden rounded-xl border transition-all duration-500"
                   style={{
                     width: isActive ? 96 : 68,
@@ -304,21 +295,11 @@ function Lightbox({
   onNav: (d: number) => void;
 }) {
   const item = items[index];
-  useEffect(() => {
-    const on = (e: KeyboardEvent) => {
-      if (e.key === "Escape") onClose();
-      if (e.key === "ArrowRight") onNav(1);
-      if (e.key === "ArrowLeft") onNav(-1);
-    };
-    document.addEventListener("keydown", on);
-    document.body.style.overflow = "hidden";
-    return () => {
-      document.removeEventListener("keydown", on);
-      document.body.style.overflow = "";
-    };
-  }, [onClose, onNav]);
+  const dialogRef = useModalFocus(onClose, onNav);
   return (
     <div
+      ref={dialogRef}
+      tabIndex={-1}
       role="dialog"
       aria-modal="true"
       aria-label={item.title}
@@ -371,19 +352,14 @@ function GridOverlay({
   onClose: () => void;
   onPick: (i: number) => void;
 }) {
-  useEffect(() => {
-    const on = (e: KeyboardEvent) => e.key === "Escape" && onClose();
-    document.addEventListener("keydown", on);
-    document.body.style.overflow = "hidden";
-    return () => {
-      document.removeEventListener("keydown", on);
-      document.body.style.overflow = "";
-    };
-  }, [onClose]);
+  const dialogRef = useModalFocus(onClose);
   return (
     <div
+      ref={dialogRef}
+      tabIndex={-1}
       role="dialog"
       aria-modal="true"
+      aria-label="All portfolio work"
       className="fixed inset-0 z-[100] overflow-y-auto bg-background/97 backdrop-blur-xl animate-in fade-in duration-300"
       onClick={onClose}
     >

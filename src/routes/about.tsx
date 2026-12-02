@@ -34,7 +34,7 @@ function AboutPage() {
   return (
     <div className="relative min-h-screen">
       <SiteNav />
-      <main className="relative z-10 pt-40 pb-24 md:pt-48">
+      <main id="main-content" tabIndex={-1} className="relative z-10 pt-40 pb-24 md:pt-48">
         <div className="mx-auto max-w-4xl px-6 md:px-10">
           <div className="mb-4 text-xs uppercase tracking-[0.35em] text-primary">About</div>
           <h1 className="font-serif text-[clamp(2.5rem,6vw,5rem)] leading-[1.02] tracking-tight">
