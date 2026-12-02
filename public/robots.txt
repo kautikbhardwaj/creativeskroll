@@ -1,6 +1,11 @@
 User-agent: *
 Allow: /
-Disallow: /admin.html
-Disallow: /update-bot.html
+Disallow: /admin
+Disallow: /update-bot
+
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /admin
+Disallow: /update-bot
 
 Sitemap: https://www.creativeskroll.com/sitemap.xml

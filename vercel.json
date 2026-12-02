@@ -1,3 +1,56 @@
 {
-  "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }]
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "headers": [
+    {
+      "source": "/admin",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    },
+    {
+      "source": "/update-bot",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/hire",
+      "destination": "/contact",
+      "permanent": true
+    },
+    {
+      "source": "/hire-graphic-designer-jaipur",
+      "destination": "/services",
+      "permanent": true
+    },
+    {
+      "source": "/services/logo-design-jaipur",
+      "destination": "/services/logo-design",
+      "permanent": true
+    },
+    {
+      "source": "/services/brand-identity-design-india",
+      "destination": "/services/brand-identity",
+      "permanent": true
+    },
+    {
+      "source": "/services/social-media-design-india",
+      "destination": "/services/social-media-design",
+      "permanent": true
+    },
+    {
+      "source": "/services/motion-graphics-designer-india",
+      "destination": "/services/motion-graphics",
+      "permanent": true
+    }
+  ]
 }

@@ -3,11 +3,11 @@ import { useEffect, useState } from "react";
 import { socials } from "@/data/portfolio";
 
 const links = [
-  { to: "/", label: "Work", hash: "#work" },
+  { to: "/portfolio", label: "Work" },
   { to: "/", label: "Motion", hash: "#motion" },
-  { to: "/", label: "Services", hash: "#services" },
+  { to: "/services", label: "Services" },
   { to: "/about", label: "About" },
-  { to: "/", label: "Contact", hash: "#contact" },
+  { to: "/contact", label: "Contact" },
 ];
 
 export function SiteNav() {
@@ -54,7 +54,6 @@ export function SiteNav() {
           >
             Hire
           </a>
-          <a href="/admin.html" className="hidden md:inline-flex h-8 w-8 items-center justify-center rounded-full border border-border/40 text-muted-foreground/40 hover:text-primary hover:border-primary/40 transition-all text-xs" title="Admin">⚙</a>
           <button
             aria-label="Toggle menu"
             className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-border/60 md:hidden"

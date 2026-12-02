@@ -1,0 +1,4 @@
+/admin*
+  X-Robots-Tag: noindex, nofollow
+/update-bot*
+  X-Robots-Tag: noindex, nofollow

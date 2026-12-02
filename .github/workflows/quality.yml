@@ -1,0 +1,33 @@
+name: Site quality
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: quality-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  checks:
+    name: Build and static SEO audit
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - run: npm run build
+      - run: npm run typecheck
+      - name: Test audit logic
+        run: python3 -m unittest discover -s scripts -p 'test_audit_site.py'
+      - name: Validate static website output
+        run: python3 scripts/audit-site.py --dist dist --summary "$GITHUB_STEP_SUMMARY"
+      - name: Check dependency advisory information
+        # Non-blocking: npm may report current transitive advisories or an unavailable registry.
+        # This is not a vulnerability scan of the deployed website and never changes lockfiles.
+        continue-on-error: true
+        run: npm audit --omit=dev --audit-level=high

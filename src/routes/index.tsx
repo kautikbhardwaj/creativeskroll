@@ -1,3 +1,4 @@
+import { homeSeo } from "@/lib/seo";
 import { createFileRoute } from "@tanstack/react-router";
 import { SiteNav } from "@/components/SiteNav";
 import { SiteFooter } from "@/components/SiteFooter";
@@ -11,6 +12,7 @@ import { ServicesSection } from "@/components/ServicesSection";
 import { ContactSection } from "@/components/ContactSection";
 
 export const Route = createFileRoute("/")({
+  staticData: { seo: homeSeo },
   component: Index,
 });
 

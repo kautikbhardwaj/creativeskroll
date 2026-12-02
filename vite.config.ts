@@ -4,7 +4,8 @@ import { TanStackRouterVite } from "@tanstack/router-plugin/vite";
 import tailwindcss from "@tailwindcss/vite";
 import path from "path";
 
-export default defineConfig({
+export default defineConfig(({ isPreview }) => ({
+  appType: isPreview ? "mpa" : "spa",
   plugins: [
     TanStackRouterVite({ autoCodeSplitting: true }),
     react(),
@@ -19,4 +20,4 @@ export default defineConfig({
     outDir: "dist",
     sourcemap: false,
   },
-});
+}));

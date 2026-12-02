@@ -4,6 +4,7 @@ const services = [
   {
     n: "01",
     title: "Brand Identity Design",
+    slug: "brand-identity",
     body:
       "Logos, brand systems, guidelines and applications built on strategy — designed to feel inevitable, timeless and unmistakably yours.",
     tags: ["Logo", "Brand Guidelines", "Applications"],
@@ -11,6 +12,7 @@ const services = [
   {
     n: "02",
     title: "Social Media Design",
+    slug: "social-media-design",
     body:
       "Editorial Instagram grids, campaign creatives, Meta & PR ads that convert while keeping your brand voice sharp and cohesive.",
     tags: ["Instagram", "Meta Ads", "Campaigns"],
@@ -18,6 +20,7 @@ const services = [
   {
     n: "03",
     title: "Print & Packaging",
+    slug: "print-packaging",
     body:
       "Menus, catalogues, letterheads, tags and packaging — considered typography, refined print production and premium finishes.",
     tags: ["Menus", "Catalogues", "Packaging"],
@@ -25,6 +28,7 @@ const services = [
   {
     n: "04",
     title: "Motion Graphics & Video",
+    slug: "motion-graphics",
     body:
       "Brand films, event recaps and product promos with a cinematic, editorial hand. Story-first motion that moves people to act.",
     tags: ["Brand Films", "Event", "Promos"],
@@ -56,9 +60,7 @@ export function ServicesSection() {
           {services.map((s) => (
             <a
               key={s.n}
-              href={socials.whatsapp}
-              target="_blank"
-              rel="noreferrer"
+              href={`/services/${s.slug}`}
               className="group relative overflow-hidden rounded-3xl border border-border/60 bg-card p-8 transition-all hover:-translate-y-1 hover:border-primary/40 md:p-10"
               style={{ boxShadow: "var(--shadow-card)" }}
             >
@@ -71,7 +73,7 @@ export function ServicesSection() {
                   {s.n}
                 </span>
                 <span className="text-xs uppercase tracking-[0.3em] text-muted-foreground group-hover:text-primary">
-                  Inquire →
+                  Explore →
                 </span>
               </div>
               <h3 className="relative mt-8 font-serif text-3xl">{s.title}</h3>
@@ -89,6 +91,7 @@ export function ServicesSection() {
             </a>
           ))}
         </div>
+        <a href="/services" className="mt-8 inline-block text-sm uppercase tracking-[0.2em] text-primary hover:underline">View all services →</a>
       </div>
     </section>
   );

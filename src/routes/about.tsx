@@ -1,9 +1,11 @@
+import { aboutSeo } from "@/lib/seo";
 import { createFileRoute } from "@tanstack/react-router";
 import { SiteNav } from "@/components/SiteNav";
 import { SiteFooter } from "@/components/SiteFooter";
 import { socials } from "@/data/portfolio";
 
 export const Route = createFileRoute("/about")({
+  staticData: { seo: aboutSeo },
   component: AboutPage,
 });
 
@@ -47,7 +49,7 @@ function AboutPage() {
         <section className="mx-auto mt-24 grid max-w-6xl gap-16 px-6 md:grid-cols-[1fr_1.3fr] md:px-10">
           <div>
             <div className="tilt-card overflow-hidden rounded-3xl border border-primary/20" style={{ boxShadow: "var(--shadow-luxe)" }}>
-              <img src="/assets/sanchita.png" alt="Sanchita Bhatia, founder of Creativeskroll" className="w-full" />
+              <img src="/assets/sanchita.webp" alt="Sanchita Bhatia, founder of Creativeskroll" className="w-full" />
             </div>
             <div className="mt-8 grid grid-cols-3 gap-6 border-t border-border/50 pt-6">
               {[{ n: "8+", l: "Years" }, { n: "60+", l: "Brands" }, { n: "∞", l: "Ideas" }].map((s) => (

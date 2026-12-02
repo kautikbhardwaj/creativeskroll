@@ -1,4 +1,3 @@
-import { socials } from "@/data/portfolio";
 
 const floatingTags = [
   "Brand Identity",
@@ -36,19 +35,17 @@ export function Hero() {
 
           <div className="mt-10 flex flex-wrap items-center gap-4">
             <a
-              href="#work"
+              href="/portfolio"
               className="group inline-flex items-center gap-3 rounded-full bg-primary px-7 py-3.5 text-sm uppercase tracking-[0.2em] text-primary-foreground shadow-[var(--shadow-gold)] transition-all hover:-translate-y-0.5"
             >
               View my work
               <span className="transition-transform group-hover:translate-x-1">→</span>
             </a>
             <a
-              href={socials.whatsapp}
-              target="_blank"
-              rel="noreferrer"
+              href="/contact"
               className="inline-flex items-center gap-3 rounded-full border border-border/80 px-7 py-3.5 text-sm uppercase tracking-[0.2em] text-foreground transition-all hover:border-primary hover:text-primary"
             >
-              Hire on WhatsApp
+              Start a project
             </a>
             <a href="/about" className="text-sm uppercase tracking-[0.3em] text-muted-foreground hover:text-primary">
               My story →
@@ -79,7 +76,7 @@ export function Hero() {
               style={{ boxShadow: "var(--shadow-luxe)" }}
             >
               <img
-                src="/assets/sanchita.png"
+                src="/assets/sanchita.webp"
                 alt="Sanchita Bhatia — Founder of Creativeskroll, graphic designer in Jaipur"
                 className="h-full w-full object-cover"
                 fetchPriority="high"

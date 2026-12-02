@@ -1,16 +1,19 @@
-import { createRouter, createBrowserHistory } from "@tanstack/react-router";
+import { createRouter, createBrowserHistory, createMemoryHistory } from "@tanstack/react-router";
+import { QueryClient } from "@tanstack/react-query";
 import { routeTree } from "./routeTree.gen";
 
-export const router = createRouter({
-  routeTree,
-  history: createBrowserHistory(),
-  context: {
-    queryClient: undefined!,
-  },
-});
-
+export function makeRouter(pathname?: string) {
+  return createRouter({
+    routeTree,
+    history: pathname === undefined
+      ? createBrowserHistory()
+      : createMemoryHistory({ initialEntries: [pathname] }),
+    context: { queryClient: new QueryClient() },
+    trailingSlash: "never",
+  });
+}
 declare module "@tanstack/react-router" {
   interface Register {
-    router: typeof router;
+    router: ReturnType<typeof makeRouter>;
   }
 }

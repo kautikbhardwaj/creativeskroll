@@ -9,9 +9,47 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as ToolsRouteImport } from './routes/tools'
+import { Route as PricingRouteImport } from './routes/pricing'
+import { Route as PortfolioRouteImport } from './routes/portfolio'
+import { Route as FaqsRouteImport } from './routes/faqs'
+import { Route as ContactRouteImport } from './routes/contact'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as ServicesIndexRouteImport } from './routes/services.index'
+import { Route as BlogIndexRouteImport } from './routes/blog.index'
+import { Route as ServicesSlugRouteImport } from './routes/services.$slug'
+import { Route as PortfolioProjectRouteImport } from './routes/portfolio.$project'
+import { Route as BlogSocialMediaDesignConsistencyRouteImport } from './routes/blog.social-media-design-consistency'
+import { Route as BlogRestaurantBrandingChecklistRouteImport } from './routes/blog.restaurant-branding-checklist'
+import { Route as BlogPrepareADesignBriefRouteImport } from './routes/blog.prepare-a-design-brief'
+import { Route as BlogLogoVsBrandIdentityRouteImport } from './routes/blog.logo-vs-brand-identity'
 
+const ToolsRoute = ToolsRouteImport.update({
+  id: '/tools',
+  path: '/tools',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PricingRoute = PricingRouteImport.update({
+  id: '/pricing',
+  path: '/pricing',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PortfolioRoute = PortfolioRouteImport.update({
+  id: '/portfolio',
+  path: '/portfolio',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FaqsRoute = FaqsRouteImport.update({
+  id: '/faqs',
+  path: '/faqs',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ContactRoute = ContactRouteImport.update({
+  id: '/contact',
+  path: '/contact',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AboutRoute = AboutRouteImport.update({
   id: '/about',
   path: '/about',
@@ -22,35 +60,209 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ServicesIndexRoute = ServicesIndexRouteImport.update({
+  id: '/services/',
+  path: '/services/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BlogIndexRoute = BlogIndexRouteImport.update({
+  id: '/blog/',
+  path: '/blog/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ServicesSlugRoute = ServicesSlugRouteImport.update({
+  id: '/services/$slug',
+  path: '/services/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PortfolioProjectRoute = PortfolioProjectRouteImport.update({
+  id: '/$project',
+  path: '/$project',
+  getParentRoute: () => PortfolioRoute,
+} as any)
+const BlogSocialMediaDesignConsistencyRoute =
+  BlogSocialMediaDesignConsistencyRouteImport.update({
+    id: '/blog/social-media-design-consistency',
+    path: '/blog/social-media-design-consistency',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const BlogRestaurantBrandingChecklistRoute =
+  BlogRestaurantBrandingChecklistRouteImport.update({
+    id: '/blog/restaurant-branding-checklist',
+    path: '/blog/restaurant-branding-checklist',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const BlogPrepareADesignBriefRoute = BlogPrepareADesignBriefRouteImport.update({
+  id: '/blog/prepare-a-design-brief',
+  path: '/blog/prepare-a-design-brief',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BlogLogoVsBrandIdentityRoute = BlogLogoVsBrandIdentityRouteImport.update({
+  id: '/blog/logo-vs-brand-identity',
+  path: '/blog/logo-vs-brand-identity',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/contact': typeof ContactRoute
+  '/faqs': typeof FaqsRoute
+  '/portfolio': typeof PortfolioRouteWithChildren
+  '/pricing': typeof PricingRoute
+  '/tools': typeof ToolsRoute
+  '/blog/logo-vs-brand-identity': typeof BlogLogoVsBrandIdentityRoute
+  '/blog/prepare-a-design-brief': typeof BlogPrepareADesignBriefRoute
+  '/blog/restaurant-branding-checklist': typeof BlogRestaurantBrandingChecklistRoute
+  '/blog/social-media-design-consistency': typeof BlogSocialMediaDesignConsistencyRoute
+  '/portfolio/$project': typeof PortfolioProjectRoute
+  '/services/$slug': typeof ServicesSlugRoute
+  '/blog/': typeof BlogIndexRoute
+  '/services/': typeof ServicesIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/contact': typeof ContactRoute
+  '/faqs': typeof FaqsRoute
+  '/portfolio': typeof PortfolioRouteWithChildren
+  '/pricing': typeof PricingRoute
+  '/tools': typeof ToolsRoute
+  '/blog/logo-vs-brand-identity': typeof BlogLogoVsBrandIdentityRoute
+  '/blog/prepare-a-design-brief': typeof BlogPrepareADesignBriefRoute
+  '/blog/restaurant-branding-checklist': typeof BlogRestaurantBrandingChecklistRoute
+  '/blog/social-media-design-consistency': typeof BlogSocialMediaDesignConsistencyRoute
+  '/portfolio/$project': typeof PortfolioProjectRoute
+  '/services/$slug': typeof ServicesSlugRoute
+  '/blog': typeof BlogIndexRoute
+  '/services': typeof ServicesIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/contact': typeof ContactRoute
+  '/faqs': typeof FaqsRoute
+  '/portfolio': typeof PortfolioRouteWithChildren
+  '/pricing': typeof PricingRoute
+  '/tools': typeof ToolsRoute
+  '/blog/logo-vs-brand-identity': typeof BlogLogoVsBrandIdentityRoute
+  '/blog/prepare-a-design-brief': typeof BlogPrepareADesignBriefRoute
+  '/blog/restaurant-branding-checklist': typeof BlogRestaurantBrandingChecklistRoute
+  '/blog/social-media-design-consistency': typeof BlogSocialMediaDesignConsistencyRoute
+  '/portfolio/$project': typeof PortfolioProjectRoute
+  '/services/$slug': typeof ServicesSlugRoute
+  '/blog/': typeof BlogIndexRoute
+  '/services/': typeof ServicesIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/about'
+  fullPaths:
+    | '/'
+    | '/about'
+    | '/contact'
+    | '/faqs'
+    | '/portfolio'
+    | '/pricing'
+    | '/tools'
+    | '/blog/logo-vs-brand-identity'
+    | '/blog/prepare-a-design-brief'
+    | '/blog/restaurant-branding-checklist'
+    | '/blog/social-media-design-consistency'
+    | '/portfolio/$project'
+    | '/services/$slug'
+    | '/blog/'
+    | '/services/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/about'
-  id: '__root__' | '/' | '/about'
+  to:
+    | '/'
+    | '/about'
+    | '/contact'
+    | '/faqs'
+    | '/portfolio'
+    | '/pricing'
+    | '/tools'
+    | '/blog/logo-vs-brand-identity'
+    | '/blog/prepare-a-design-brief'
+    | '/blog/restaurant-branding-checklist'
+    | '/blog/social-media-design-consistency'
+    | '/portfolio/$project'
+    | '/services/$slug'
+    | '/blog'
+    | '/services'
+  id:
+    | '__root__'
+    | '/'
+    | '/about'
+    | '/contact'
+    | '/faqs'
+    | '/portfolio'
+    | '/pricing'
+    | '/tools'
+    | '/blog/logo-vs-brand-identity'
+    | '/blog/prepare-a-design-brief'
+    | '/blog/restaurant-branding-checklist'
+    | '/blog/social-media-design-consistency'
+    | '/portfolio/$project'
+    | '/services/$slug'
+    | '/blog/'
+    | '/services/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
+  ContactRoute: typeof ContactRoute
+  FaqsRoute: typeof FaqsRoute
+  PortfolioRoute: typeof PortfolioRouteWithChildren
+  PricingRoute: typeof PricingRoute
+  ToolsRoute: typeof ToolsRoute
+  BlogLogoVsBrandIdentityRoute: typeof BlogLogoVsBrandIdentityRoute
+  BlogPrepareADesignBriefRoute: typeof BlogPrepareADesignBriefRoute
+  BlogRestaurantBrandingChecklistRoute: typeof BlogRestaurantBrandingChecklistRoute
+  BlogSocialMediaDesignConsistencyRoute: typeof BlogSocialMediaDesignConsistencyRoute
+  ServicesSlugRoute: typeof ServicesSlugRoute
+  BlogIndexRoute: typeof BlogIndexRoute
+  ServicesIndexRoute: typeof ServicesIndexRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/tools': {
+      id: '/tools'
+      path: '/tools'
+      fullPath: '/tools'
+      preLoaderRoute: typeof ToolsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/pricing': {
+      id: '/pricing'
+      path: '/pricing'
+      fullPath: '/pricing'
+      preLoaderRoute: typeof PricingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/portfolio': {
+      id: '/portfolio'
+      path: '/portfolio'
+      fullPath: '/portfolio'
+      preLoaderRoute: typeof PortfolioRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/faqs': {
+      id: '/faqs'
+      path: '/faqs'
+      fullPath: '/faqs'
+      preLoaderRoute: typeof FaqsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/contact': {
+      id: '/contact'
+      path: '/contact'
+      fullPath: '/contact'
+      preLoaderRoute: typeof ContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/about': {
       id: '/about'
       path: '/about'
@@ -65,12 +277,92 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/services/': {
+      id: '/services/'
+      path: '/services'
+      fullPath: '/services/'
+      preLoaderRoute: typeof ServicesIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blog/': {
+      id: '/blog/'
+      path: '/blog'
+      fullPath: '/blog/'
+      preLoaderRoute: typeof BlogIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/services/$slug': {
+      id: '/services/$slug'
+      path: '/services/$slug'
+      fullPath: '/services/$slug'
+      preLoaderRoute: typeof ServicesSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/portfolio/$project': {
+      id: '/portfolio/$project'
+      path: '/$project'
+      fullPath: '/portfolio/$project'
+      preLoaderRoute: typeof PortfolioProjectRouteImport
+      parentRoute: typeof PortfolioRoute
+    }
+    '/blog/social-media-design-consistency': {
+      id: '/blog/social-media-design-consistency'
+      path: '/blog/social-media-design-consistency'
+      fullPath: '/blog/social-media-design-consistency'
+      preLoaderRoute: typeof BlogSocialMediaDesignConsistencyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blog/restaurant-branding-checklist': {
+      id: '/blog/restaurant-branding-checklist'
+      path: '/blog/restaurant-branding-checklist'
+      fullPath: '/blog/restaurant-branding-checklist'
+      preLoaderRoute: typeof BlogRestaurantBrandingChecklistRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blog/prepare-a-design-brief': {
+      id: '/blog/prepare-a-design-brief'
+      path: '/blog/prepare-a-design-brief'
+      fullPath: '/blog/prepare-a-design-brief'
+      preLoaderRoute: typeof BlogPrepareADesignBriefRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blog/logo-vs-brand-identity': {
+      id: '/blog/logo-vs-brand-identity'
+      path: '/blog/logo-vs-brand-identity'
+      fullPath: '/blog/logo-vs-brand-identity'
+      preLoaderRoute: typeof BlogLogoVsBrandIdentityRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
+
+interface PortfolioRouteChildren {
+  PortfolioProjectRoute: typeof PortfolioProjectRoute
+}
+
+const PortfolioRouteChildren: PortfolioRouteChildren = {
+  PortfolioProjectRoute: PortfolioProjectRoute,
+}
+
+const PortfolioRouteWithChildren = PortfolioRoute._addFileChildren(
+  PortfolioRouteChildren,
+)
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
+  ContactRoute: ContactRoute,
+  FaqsRoute: FaqsRoute,
+  PortfolioRoute: PortfolioRouteWithChildren,
+  PricingRoute: PricingRoute,
+  ToolsRoute: ToolsRoute,
+  BlogLogoVsBrandIdentityRoute: BlogLogoVsBrandIdentityRoute,
+  BlogPrepareADesignBriefRoute: BlogPrepareADesignBriefRoute,
+  BlogRestaurantBrandingChecklistRoute: BlogRestaurantBrandingChecklistRoute,
+  BlogSocialMediaDesignConsistencyRoute: BlogSocialMediaDesignConsistencyRoute,
+  ServicesSlugRoute: ServicesSlugRoute,
+  BlogIndexRoute: BlogIndexRoute,
+  ServicesIndexRoute: ServicesIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

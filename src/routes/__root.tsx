@@ -1,7 +1,8 @@
+import { useEffect } from "react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { createRootRouteWithContext, Outlet, Link } from "@tanstack/react-router";
+import { createRootRouteWithContext, Outlet, Link, useRouter, useRouterState } from "@tanstack/react-router";
 
-const queryClient = new QueryClient();
+import { getSeoForPath, imageUrl, safeJson } from "@/lib/seo";
 
 function NotFoundComponent() {
   return (
@@ -56,6 +57,54 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 });
 
 function RootComponent() {
+  const { queryClient } = Route.useRouteContext();
+  const router = useRouter();
+  const pathname = useRouterState({ select: (state) => state.location.pathname });
+  useEffect(() => {
+    const { seo, canonical } = getSeoForPath(router, pathname);
+    document.title = seo.title;
+    const setMeta = (key: "name" | "property", name: string, content?: string) => {
+      let element = document.head.querySelector<HTMLMetaElement>(`meta[${key}="${name}"]`);
+      if (content === undefined) { element?.remove(); return; }
+      if (!element) {
+        element = document.createElement("meta");
+        element.setAttribute(key, name);
+        document.head.append(element);
+      }
+      element.content = content;
+    };
+    setMeta("name", "description", seo.description);
+    setMeta("name", "robots", canonical ? "index, follow, max-image-preview:large" : "noindex, follow");
+    setMeta("property", "og:title", seo.title);
+    setMeta("property", "og:description", seo.description);
+    setMeta("property", "og:type", "website");
+    setMeta("property", "og:site_name", "Creative Skroll");
+    setMeta("property", "og:url", canonical);
+    setMeta("property", "og:image", imageUrl(seo));
+    setMeta("name", "twitter:card", "summary_large_image");
+    setMeta("name", "twitter:title", seo.title);
+    setMeta("name", "twitter:description", seo.description);
+    setMeta("name", "twitter:image", imageUrl(seo));
+    let canonicalLink = document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+    if (canonical) {
+      if (!canonicalLink) {
+        canonicalLink = document.createElement("link");
+        canonicalLink.rel = "canonical";
+        document.head.append(canonicalLink);
+      }
+      canonicalLink.href = canonical;
+    } else canonicalLink?.remove();
+    let schema = document.getElementById("page-structured-data");
+    if (seo.schema) {
+      if (!schema) {
+        schema = document.createElement("script");
+        schema.id = "page-structured-data";
+        schema.setAttribute("type", "application/ld+json");
+        document.head.append(schema);
+      }
+      schema.textContent = safeJson(seo.schema);
+    } else schema?.remove();
+  }, [router, pathname]);
   return (
     <QueryClientProvider client={queryClient}>
       <Outlet />

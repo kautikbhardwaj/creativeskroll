@@ -1,14 +1,25 @@
-import "@fontsource/inter";
-import "@fontsource/playfair-display";
+import "@fontsource/inter/300.css";
+import "@fontsource/inter/400.css";
+import "@fontsource/inter/500.css";
+import "@fontsource/inter/600.css";
+import "@fontsource/inter/700.css";
+import "@fontsource/playfair-display/400.css";
+import "@fontsource/playfair-display/500.css";
+import "@fontsource/playfair-display/600.css";
+import "@fontsource/playfair-display/700.css";
+import "@fontsource/playfair-display/500-italic.css";
 import "./styles.css";
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { RouterProvider } from "@tanstack/react-router";
-import { router } from "./router";
+import { makeRouter } from "./router";
 
+const router = makeRouter();
 const rootEl = document.getElementById("root")!;
-createRoot(rootEl).render(
-  <StrictMode>
-    <RouterProvider router={router} />
-  </StrictMode>,
-);
+// Load the matched route before replacing the static markup, to avoid a blank
+// screen during module loading. The prerendered HTML is also fully crawlable.
+router.load().then(() => {
+  createRoot(rootEl).render(
+    <StrictMode><RouterProvider router={router} /></StrictMode>,
+  );
+});

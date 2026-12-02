@@ -23,6 +23,7 @@ export function ContactSection() {
             </p>
 
             <div className="mt-10 flex flex-wrap gap-4">
+              <a href="/contact" className="inline-flex items-center gap-3 rounded-full border border-primary px-8 py-4 text-sm uppercase tracking-[0.25em] text-primary hover:bg-primary hover:text-primary-foreground">Get a project quote</a>
               <a
                 href={socials.whatsapp}
                 target="_blank"

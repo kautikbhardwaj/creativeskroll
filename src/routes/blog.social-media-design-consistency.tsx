@@ -1,0 +1,3 @@
+import {createFileRoute} from '@tanstack/react-router';import {ArticlePage} from '@/components/ArticlePage';import {articles} from '@/data/articles';
+const a=articles[3];
+export const Route=createFileRoute('/blog/social-media-design-consistency')({staticData:{seo:{title:a.title+' | Creativeskroll',description:a.description,schema:{'@context':'https://schema.org','@type':'Article',headline:a.title,description:a.description,author:{'@type':'Organization',name:'Creativeskroll',url:'https://www.creativeskroll.com/'},publisher:{'@type':'Organization',name:'Creativeskroll'}}}},component:()=> <ArticlePage index={3}/>});

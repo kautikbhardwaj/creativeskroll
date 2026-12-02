@@ -12,10 +12,15 @@ export function SiteFooter() {
         </div>
         <div className="flex flex-col gap-2 text-sm text-muted-foreground">
           <a href="/" className="hover:text-foreground">Home</a>
+          <a href="/services" className="hover:text-foreground">Services</a>
+          <a href="/faqs" className="hover:text-foreground">FAQs</a>
+          <a href="/pricing" className="hover:text-foreground">Packages & pricing</a>
+          <a href="/blog" className="hover:text-foreground">Design journal</a>
+          <a href="/tools" className="hover:text-foreground">Free tools</a>
           <a href="/about" className="hover:text-foreground">About</a>
-          <a href="/#work" className="hover:text-foreground">Portfolio</a>
+          <a href="/portfolio" className="hover:text-foreground">Portfolio</a>
           <a href="/#motion" className="hover:text-foreground">Motion</a>
-          <a href="/#contact" className="hover:text-foreground">Contact</a>
+          <a href="/contact" className="hover:text-foreground">Contact</a>
         </div>
         <div className="flex flex-col gap-2 text-sm">
           <a href={socials.whatsapp} target="_blank" rel="noreferrer" className="text-foreground hover:text-primary">WhatsApp · +91 78914 47123</a>

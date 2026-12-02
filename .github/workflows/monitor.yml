@@ -1,0 +1,27 @@
+name: Live site monitoring
+on:
+  schedule:
+    # Daily health probe (UTC) and weekly bounded SEO sample.
+    - cron: '17 2 * * *'
+    - cron: '38 3 * * 0'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: live-site-audit
+  cancel-in-progress: false
+jobs:
+  monitor:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check live site, crawler policy, metadata and indexability
+        env:
+          FULL: ${{ github.event_name == 'workflow_dispatch' || github.event.schedule == '38 3 * * 0' }}
+        run: |
+          if [ "$FULL" = 'true' ]; then
+            python3 scripts/audit-site.py --live-full --summary "$GITHUB_STEP_SUMMARY"
+          else
+            python3 scripts/audit-site.py --live --summary "$GITHUB_STEP_SUMMARY"
+          fi

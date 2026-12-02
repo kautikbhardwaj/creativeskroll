@@ -1,0 +1,16 @@
+# Security and deployment checkpoint
+
+The original public admin page used client-side hardcoded credentials and sessionStorage as access control. Anyone with access to its source could discover those credentials. Legacy admin and update-bot public files are replaced by an unavailable notice; prior versions remain in Git history. The existing Firebase project must be reviewed by the owner for security rules/billing and any reused credentials rotated. Do not assume removing the assets revokes exposed credentials or fixes Firestore rules. Do not probe the database or change project permissions without authorized access.
+
+The update utility attempted a paid third-party AI endpoint; it is not needed for the zero-budget plan. Public links to the legacy admin screen are removed. A future private admin must use verified backend authentication and restrictive Firestore rules or another authorized provider. Do not commit credentials, tokens, analytics identifiers containing secrets, or customer information.
+
+## Hosting
+The domain remains registered at Hostinger. Registry expiry is 24 March 2027. Vercel Hobby is non-commercial under its published terms; verify the current plan. For a free commercial setup, evaluate Cloudflare Pages Free and its service terms, static build compatibility and asset limits. Preview on a temporary hosting URL before touching DNS. Preserve all existing MX/TXT/CNAME records and back up DNS. Use the exact provider-specified target, verify TLS and redirects, and preserve rollback. If the current nameservers need to change, do not change them until the complete DNS record inventory and migration plan are verified.
+
+## Release gates
+- Successful build and crawlable static HTML with unique metadata and correct sitemap.
+- All public route and asset tests pass.
+- Contact form only prepares a WhatsApp message; it does not transmit data automatically or claim a lead is stored.
+- No payment flows, paid APIs, or new subscriptions.
+- No fake pricing, portfolio results, testimonials, or reviews.
+- Preview and validate before production, preserve previous commit as rollback.
