@@ -62,3 +62,12 @@ No production changes, DNS changes, or payment commitments as of this checkpoint
 - [x] Build, TypeScript and static output regression tests.
 - [ ] Interactive browser QA on Cloudflare preview (local browser executable unavailable).
 - [ ] Push verified release checkpoint, verify Cloudflare deployment and submit updated sitemap in Search Console.
+
+## Post Release 05 production follow-up — 3 December 2026
+- [x] GitHub PR #1 merged (production commit 2d7296e); Cloudflare production toolkit confirmed on main domain.
+- [x] Search Console sitemap success, 42 discovered pages; incorrect sitemap entries removed.
+- [x] Priority crawl requests accepted for /tools and all six core image tool URLs; compressor already indexed.
+- [x] Cloudflare Web Analytics enabled in Pages settings; next deployment required.
+- [ ] Deploy narrow analytics CSP compatibility update and privacy notice; verify beacon loads and collects visits without image uploads.
+- [ ] Investigate historical soft-404 exclusions (17) and crawled/not indexed (11) using current live statuses. No mass redirects.
+- [ ] Measure qualified conversions separately; Cloudflare traffic metrics alone do not prove leads or revenue.
