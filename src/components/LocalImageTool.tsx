@@ -251,6 +251,27 @@ export function LocalImageTool({ tool }: { tool: ImageToolInfo }) {
       <p><strong>Practical example:</strong> {tool.useCase}</p>
       <ul className="list-disc space-y-2 pl-5 text-muted-foreground">{tool.tips.map(tip=><li key={tip}>{tip}</li>)}</ul>
     </section>
+    {converter && <section className="mt-10 space-y-5" aria-labelledby="format-guide-heading">
+      <h2 id="format-guide-heading" className="font-serif text-3xl">JPG vs PNG vs WebP vs AVIF: which image format should you choose?</h2>
+      <p className="text-muted-foreground">Choose JPG for ordinary photos and broad compatibility, PNG for sharp graphics or transparent backgrounds, and WebP or AVIF for efficient website imagery when the destination supports them. Use BMP only when a specific workflow requires it.</p>
+      <div className="overflow-x-auto rounded-xl border border-border"><table className="w-full min-w-[36rem] text-left text-sm"><caption className="sr-only">Image format comparison</caption><thead className="bg-card"><tr><th scope="col" className="p-3">Format</th><th scope="col" className="p-3">Best for</th><th scope="col" className="p-3">Transparency</th><th scope="col" className="p-3">Compression</th></tr></thead><tbody className="divide-y divide-border">{[
+        ['JPG / JPEG','Photos and compatibility','No','Lossy'],
+        ['PNG','Logos, screenshots and graphics','Yes','Lossless'],
+        ['WebP','Website photos and graphics','Yes','Lossy or lossless'],
+        ['AVIF','Efficient web imagery','Yes','Lossy or lossless'],
+        ['BMP','Specific legacy workflows','No in this tool','Uncompressed export in this tool']
+      ].map(([formatName,use,alpha,compression])=><tr key={formatName}><th scope="row" className="p-3 font-medium">{formatName}</th><td className="p-3">{use}</td><td className="p-3">{alpha}</td><td className="p-3">{compression}</td></tr>)}</tbody></table></div>
+      <p className="text-sm text-muted-foreground">These are format capabilities, not a promise that every browser encoder supports every option. SkrollKit exports still images only. File sizes and visual quality vary by source image and export settings.</p>
+      <h3 className="font-serif text-2xl">Common conversion tasks</h3>
+      <div className="grid gap-4 sm:grid-cols-2">
+        <article className="rounded-xl border border-border p-4"><h4 className="font-medium">PNG to JPG</h4><p className="mt-2 text-muted-foreground">Choose a PNG, select JPG and set a background colour if the original has transparency. Preview before downloading.</p></article>
+        <article className="rounded-xl border border-border p-4"><h4 className="font-medium">JPG to PNG</h4><p className="mt-2 text-muted-foreground">Choose a JPG and select PNG. The conversion does not restore lost photo detail or remove an existing background.</p></article>
+        <article className="rounded-xl border border-border p-4"><h4 className="font-medium">WebP to JPG</h4><p className="mt-2 text-muted-foreground">Select a WebP image and export as JPG when an application does not accept WebP. Transparent pixels become a solid background.</p></article>
+        <article className="rounded-xl border border-border p-4"><h4 className="font-medium">PNG or JPG to WebP</h4><p className="mt-2 text-muted-foreground">Select WebP, compare the preview and output file size with your original, and keep the original as a backup.</p></article>
+      </div>
+      <p className="text-muted-foreground">Need a smaller file instead of a different format? Try the <a href="/image-compressor" className="text-primary underline">free image compressor</a>. Need exact pixel dimensions? Use the <a href="/image-resizer" className="text-primary underline">image resizer</a>.</p>
+      <p className="text-sm text-muted-foreground">Further reading: <a href="https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Formats/Image_types" className="text-primary underline" target="_blank" rel="noreferrer">MDN image file type and format guide</a>.</p>
+    </section>}
     <section className="mt-10 space-y-4"><h2 className="font-serif text-3xl">Frequently asked questions</h2>{tool.faqs.map(faq=><article key={faq.question}><h3 className="font-serif text-xl">{faq.question}</h3><p className="mt-2 text-muted-foreground">{faq.answer}</p></article>)}</section>
     <section className="mt-10"><h2 className="font-serif text-3xl">Related free image tools</h2><ul className="mt-4 grid gap-3 sm:grid-cols-2">{imageTools.filter(item=>item.path!==tool.path).map(item=><li key={item.path}><a href={item.path} className="block rounded-xl border border-border p-4 text-primary underline">{item.name} →</a></li>)}<li><a className="block rounded-xl border border-border p-4 text-primary underline" href="/image-compressor">Image compressor →</a></li></ul></section>
     {tool.mode !== 'document' && <section className="mt-10 rounded-3xl border border-primary/25 bg-card p-6 md:p-9" aria-labelledby="design-support-heading">
