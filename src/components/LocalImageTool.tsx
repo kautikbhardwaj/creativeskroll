@@ -253,6 +253,15 @@ export function LocalImageTool({ tool }: { tool: ImageToolInfo }) {
     </section>
     <section className="mt-10 space-y-4"><h2 className="font-serif text-3xl">Frequently asked questions</h2>{tool.faqs.map(faq=><article key={faq.question}><h3 className="font-serif text-xl">{faq.question}</h3><p className="mt-2 text-muted-foreground">{faq.answer}</p></article>)}</section>
     <section className="mt-10"><h2 className="font-serif text-3xl">Related free image tools</h2><ul className="mt-4 grid gap-3 sm:grid-cols-2">{imageTools.filter(item=>item.path!==tool.path).map(item=><li key={item.path}><a href={item.path} className="block rounded-xl border border-border p-4 text-primary underline">{item.name} →</a></li>)}<li><a className="block rounded-xl border border-border p-4 text-primary underline" href="/image-compressor">Image compressor →</a></li></ul></section>
-    <section className="mt-10"><h2 className="font-serif text-3xl">Need custom design work?</h2><p className="mt-3 text-muted-foreground">Creative Skroll helps businesses prepare original artwork, social media campaigns and coordinated brand imagery.</p><a href="/services/social-media-design" className="mt-4 inline-block text-primary underline">Explore social media design services →</a></section>
+    {tool.mode !== 'document' && <section className="mt-10 rounded-3xl border border-primary/25 bg-card p-6 md:p-9" aria-labelledby="design-support-heading">
+      <p className="text-xs uppercase tracking-widest text-primary">Optional professional design support</p>
+      <h2 id="design-support-heading" className="mt-3 font-serif text-3xl">{tool.mode === 'youtube' ? 'Need a custom thumbnail?' : tool.mode === 'reel' ? 'Need original reel or campaign artwork?' : 'Need original artwork for your brand?'}</h2>
+      <p className="mt-3 max-w-2xl text-muted-foreground">{tool.mode === 'youtube' ? 'Resizing changes dimensions; it does not create a thumbnail concept, typography or visual hierarchy. Discuss original creator graphics with Creative Skroll.' : tool.mode === 'reel' ? 'This tool prepares still images. For original branded covers, campaign artwork or motion graphics, discuss your brief with Creative Skroll.' : 'Free tools help prepare existing images. If you need new artwork, coordinated campaign graphics or brand assets, Creative Skroll can discuss a project-specific or recurring design scope.'} Your free downloads remain available without an enquiry.</p>
+      <div className="mt-5 flex flex-wrap gap-3">
+        <a href={`/contact?service=${tool.mode === 'youtube' ? 'youtube-thumbnail-design' : 'social-media-design'}`} className="rounded-full bg-primary px-6 py-3 text-primary-foreground">Request a design quote →</a>
+        <a href={tool.mode === 'youtube' ? '/services/youtube-thumbnail-design' : tool.mode === 'reel' ? '/services/motion-graphics' : '/services/monthly-design-support'} className="rounded-full border border-border px-6 py-3">Explore {tool.mode === 'youtube' ? 'thumbnail design' : tool.mode === 'reel' ? 'motion design' : 'monthly design support'}</a>
+      </div>
+      <p className="mt-4 text-xs text-muted-foreground">Enquiries are optional; your selected images are never attached or transmitted by these links.</p>
+    </section>}
   </main><SiteFooter/></>;
 }
