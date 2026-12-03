@@ -74,3 +74,10 @@ Each site probe has an 8-second timeout and limited response size; weekly pages 
 Use Search Console and, if authorized, Bing Webmaster Tools/Google Analytics data. Track indexed canonical pages, sitemap errors, impressions, clicks, qualified inbound enquiries, search referrals including AI referrals when identifiable, and real project/retainer revenue. Record date ranges and actual measurement source; report unavailable data as unavailable. No invented figures or guarantees. Do not create tracking integrations or store personal lead data without verified consent/privacy rules.
 
 Official reference links: [Actions billing](https://docs.github.com/en/actions/concepts/billing-and-usage), [schedule semantics](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule), [Cloudflare Pages limits](https://developers.cloudflare.com/pages/platform/limits/), [Google Search Console](https://search.google.com/search-console/).
+
+## SkrollKit interactive preview checks
+- Upload a non-square PNG; convert to JPG, PNG, WebP and BMP, and try AVIF only when the browser supports encoding.
+- Verify 1080×1080 and 1080×1920 downloads, contain/cover/stretch, transparency, custom backgrounds and constrained dimensions.
+- Try compression target KB, unsupported or oversized files, a ten-image batch, keyboard-only controls, clear/reset and navigation away.
+- Download and verify the temporary result disappears after ten minutes while the page is active. Check the downloaded file remains on disk; verify no image bytes are uploaded or stored server-side.
+- Test on a mobile and desktop browser before production promotion.

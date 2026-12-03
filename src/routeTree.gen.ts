@@ -10,15 +10,20 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as ToolsRouteImport } from './routes/tools'
+import { Route as SquareImageMakerRouteImport } from './routes/square-image-maker'
 import { Route as SocialImageSizePlannerRouteImport } from './routes/social-image-size-planner'
+import { Route as ReelSizeMakerRouteImport } from './routes/reel-size-maker'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as PricingRouteImport } from './routes/pricing'
 import { Route as PortfolioRouteImport } from './routes/portfolio'
+import { Route as ImageResizerRouteImport } from './routes/image-resizer'
+import { Route as ImageFormatConverterRouteImport } from './routes/image-format-converter'
 import { Route as ImageCompressorRouteImport } from './routes/image-compressor'
 import { Route as FaqsRouteImport } from './routes/faqs'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as ColorPaletteGeneratorRouteImport } from './routes/color-palette-generator'
 import { Route as ColorContrastCheckerRouteImport } from './routes/color-contrast-checker'
+import { Route as BulkImageResizerRouteImport } from './routes/bulk-image-resizer'
 import { Route as AgencyPartnershipsRouteImport } from './routes/agency-partnerships'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as IndexRouteImport } from './routes/index'
@@ -41,9 +46,19 @@ const ToolsRoute = ToolsRouteImport.update({
   path: '/tools',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SquareImageMakerRoute = SquareImageMakerRouteImport.update({
+  id: '/square-image-maker',
+  path: '/square-image-maker',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SocialImageSizePlannerRoute = SocialImageSizePlannerRouteImport.update({
   id: '/social-image-size-planner',
   path: '/social-image-size-planner',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ReelSizeMakerRoute = ReelSizeMakerRouteImport.update({
+  id: '/reel-size-maker',
+  path: '/reel-size-maker',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PrivacyRoute = PrivacyRouteImport.update({
@@ -59,6 +74,16 @@ const PricingRoute = PricingRouteImport.update({
 const PortfolioRoute = PortfolioRouteImport.update({
   id: '/portfolio',
   path: '/portfolio',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ImageResizerRoute = ImageResizerRouteImport.update({
+  id: '/image-resizer',
+  path: '/image-resizer',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ImageFormatConverterRoute = ImageFormatConverterRouteImport.update({
+  id: '/image-format-converter',
+  path: '/image-format-converter',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ImageCompressorRoute = ImageCompressorRouteImport.update({
@@ -84,6 +109,11 @@ const ColorPaletteGeneratorRoute = ColorPaletteGeneratorRouteImport.update({
 const ColorContrastCheckerRoute = ColorContrastCheckerRouteImport.update({
   id: '/color-contrast-checker',
   path: '/color-contrast-checker',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BulkImageResizerRoute = BulkImageResizerRouteImport.update({
+  id: '/bulk-image-resizer',
+  path: '/bulk-image-resizer',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AgencyPartnershipsRoute = AgencyPartnershipsRouteImport.update({
@@ -176,15 +206,20 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/agency-partnerships': typeof AgencyPartnershipsRoute
+  '/bulk-image-resizer': typeof BulkImageResizerRoute
   '/color-contrast-checker': typeof ColorContrastCheckerRoute
   '/color-palette-generator': typeof ColorPaletteGeneratorRoute
   '/contact': typeof ContactRoute
   '/faqs': typeof FaqsRoute
   '/image-compressor': typeof ImageCompressorRoute
+  '/image-format-converter': typeof ImageFormatConverterRoute
+  '/image-resizer': typeof ImageResizerRoute
   '/portfolio': typeof PortfolioRouteWithChildren
   '/pricing': typeof PricingRoute
   '/privacy': typeof PrivacyRoute
+  '/reel-size-maker': typeof ReelSizeMakerRoute
   '/social-image-size-planner': typeof SocialImageSizePlannerRoute
+  '/square-image-maker': typeof SquareImageMakerRoute
   '/tools': typeof ToolsRoute
   '/blog/fashion-brand-launch-design': typeof BlogFashionBrandLaunchDesignRoute
   '/blog/logo-design-quote': typeof BlogLogoDesignQuoteRoute
@@ -204,15 +239,20 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/agency-partnerships': typeof AgencyPartnershipsRoute
+  '/bulk-image-resizer': typeof BulkImageResizerRoute
   '/color-contrast-checker': typeof ColorContrastCheckerRoute
   '/color-palette-generator': typeof ColorPaletteGeneratorRoute
   '/contact': typeof ContactRoute
   '/faqs': typeof FaqsRoute
   '/image-compressor': typeof ImageCompressorRoute
+  '/image-format-converter': typeof ImageFormatConverterRoute
+  '/image-resizer': typeof ImageResizerRoute
   '/portfolio': typeof PortfolioRouteWithChildren
   '/pricing': typeof PricingRoute
   '/privacy': typeof PrivacyRoute
+  '/reel-size-maker': typeof ReelSizeMakerRoute
   '/social-image-size-planner': typeof SocialImageSizePlannerRoute
+  '/square-image-maker': typeof SquareImageMakerRoute
   '/tools': typeof ToolsRoute
   '/blog/fashion-brand-launch-design': typeof BlogFashionBrandLaunchDesignRoute
   '/blog/logo-design-quote': typeof BlogLogoDesignQuoteRoute
@@ -233,15 +273,20 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/agency-partnerships': typeof AgencyPartnershipsRoute
+  '/bulk-image-resizer': typeof BulkImageResizerRoute
   '/color-contrast-checker': typeof ColorContrastCheckerRoute
   '/color-palette-generator': typeof ColorPaletteGeneratorRoute
   '/contact': typeof ContactRoute
   '/faqs': typeof FaqsRoute
   '/image-compressor': typeof ImageCompressorRoute
+  '/image-format-converter': typeof ImageFormatConverterRoute
+  '/image-resizer': typeof ImageResizerRoute
   '/portfolio': typeof PortfolioRouteWithChildren
   '/pricing': typeof PricingRoute
   '/privacy': typeof PrivacyRoute
+  '/reel-size-maker': typeof ReelSizeMakerRoute
   '/social-image-size-planner': typeof SocialImageSizePlannerRoute
+  '/square-image-maker': typeof SquareImageMakerRoute
   '/tools': typeof ToolsRoute
   '/blog/fashion-brand-launch-design': typeof BlogFashionBrandLaunchDesignRoute
   '/blog/logo-design-quote': typeof BlogLogoDesignQuoteRoute
@@ -263,15 +308,20 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/agency-partnerships'
+    | '/bulk-image-resizer'
     | '/color-contrast-checker'
     | '/color-palette-generator'
     | '/contact'
     | '/faqs'
     | '/image-compressor'
+    | '/image-format-converter'
+    | '/image-resizer'
     | '/portfolio'
     | '/pricing'
     | '/privacy'
+    | '/reel-size-maker'
     | '/social-image-size-planner'
+    | '/square-image-maker'
     | '/tools'
     | '/blog/fashion-brand-launch-design'
     | '/blog/logo-design-quote'
@@ -291,15 +341,20 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/agency-partnerships'
+    | '/bulk-image-resizer'
     | '/color-contrast-checker'
     | '/color-palette-generator'
     | '/contact'
     | '/faqs'
     | '/image-compressor'
+    | '/image-format-converter'
+    | '/image-resizer'
     | '/portfolio'
     | '/pricing'
     | '/privacy'
+    | '/reel-size-maker'
     | '/social-image-size-planner'
+    | '/square-image-maker'
     | '/tools'
     | '/blog/fashion-brand-launch-design'
     | '/blog/logo-design-quote'
@@ -319,15 +374,20 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/agency-partnerships'
+    | '/bulk-image-resizer'
     | '/color-contrast-checker'
     | '/color-palette-generator'
     | '/contact'
     | '/faqs'
     | '/image-compressor'
+    | '/image-format-converter'
+    | '/image-resizer'
     | '/portfolio'
     | '/pricing'
     | '/privacy'
+    | '/reel-size-maker'
     | '/social-image-size-planner'
+    | '/square-image-maker'
     | '/tools'
     | '/blog/fashion-brand-launch-design'
     | '/blog/logo-design-quote'
@@ -348,15 +408,20 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
   AgencyPartnershipsRoute: typeof AgencyPartnershipsRoute
+  BulkImageResizerRoute: typeof BulkImageResizerRoute
   ColorContrastCheckerRoute: typeof ColorContrastCheckerRoute
   ColorPaletteGeneratorRoute: typeof ColorPaletteGeneratorRoute
   ContactRoute: typeof ContactRoute
   FaqsRoute: typeof FaqsRoute
   ImageCompressorRoute: typeof ImageCompressorRoute
+  ImageFormatConverterRoute: typeof ImageFormatConverterRoute
+  ImageResizerRoute: typeof ImageResizerRoute
   PortfolioRoute: typeof PortfolioRouteWithChildren
   PricingRoute: typeof PricingRoute
   PrivacyRoute: typeof PrivacyRoute
+  ReelSizeMakerRoute: typeof ReelSizeMakerRoute
   SocialImageSizePlannerRoute: typeof SocialImageSizePlannerRoute
+  SquareImageMakerRoute: typeof SquareImageMakerRoute
   ToolsRoute: typeof ToolsRoute
   BlogFashionBrandLaunchDesignRoute: typeof BlogFashionBrandLaunchDesignRoute
   BlogLogoDesignQuoteRoute: typeof BlogLogoDesignQuoteRoute
@@ -381,11 +446,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ToolsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/square-image-maker': {
+      id: '/square-image-maker'
+      path: '/square-image-maker'
+      fullPath: '/square-image-maker'
+      preLoaderRoute: typeof SquareImageMakerRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/social-image-size-planner': {
       id: '/social-image-size-planner'
       path: '/social-image-size-planner'
       fullPath: '/social-image-size-planner'
       preLoaderRoute: typeof SocialImageSizePlannerRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/reel-size-maker': {
+      id: '/reel-size-maker'
+      path: '/reel-size-maker'
+      fullPath: '/reel-size-maker'
+      preLoaderRoute: typeof ReelSizeMakerRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/privacy': {
@@ -407,6 +486,20 @@ declare module '@tanstack/react-router' {
       path: '/portfolio'
       fullPath: '/portfolio'
       preLoaderRoute: typeof PortfolioRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/image-resizer': {
+      id: '/image-resizer'
+      path: '/image-resizer'
+      fullPath: '/image-resizer'
+      preLoaderRoute: typeof ImageResizerRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/image-format-converter': {
+      id: '/image-format-converter'
+      path: '/image-format-converter'
+      fullPath: '/image-format-converter'
+      preLoaderRoute: typeof ImageFormatConverterRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/image-compressor': {
@@ -442,6 +535,13 @@ declare module '@tanstack/react-router' {
       path: '/color-contrast-checker'
       fullPath: '/color-contrast-checker'
       preLoaderRoute: typeof ColorContrastCheckerRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/bulk-image-resizer': {
+      id: '/bulk-image-resizer'
+      path: '/bulk-image-resizer'
+      fullPath: '/bulk-image-resizer'
+      preLoaderRoute: typeof BulkImageResizerRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/agency-partnerships': {
@@ -575,15 +675,20 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
   AgencyPartnershipsRoute: AgencyPartnershipsRoute,
+  BulkImageResizerRoute: BulkImageResizerRoute,
   ColorContrastCheckerRoute: ColorContrastCheckerRoute,
   ColorPaletteGeneratorRoute: ColorPaletteGeneratorRoute,
   ContactRoute: ContactRoute,
   FaqsRoute: FaqsRoute,
   ImageCompressorRoute: ImageCompressorRoute,
+  ImageFormatConverterRoute: ImageFormatConverterRoute,
+  ImageResizerRoute: ImageResizerRoute,
   PortfolioRoute: PortfolioRouteWithChildren,
   PricingRoute: PricingRoute,
   PrivacyRoute: PrivacyRoute,
+  ReelSizeMakerRoute: ReelSizeMakerRoute,
   SocialImageSizePlannerRoute: SocialImageSizePlannerRoute,
+  SquareImageMakerRoute: SquareImageMakerRoute,
   ToolsRoute: ToolsRoute,
   BlogFashionBrandLaunchDesignRoute: BlogFashionBrandLaunchDesignRoute,
   BlogLogoDesignQuoteRoute: BlogLogoDesignQuoteRoute,

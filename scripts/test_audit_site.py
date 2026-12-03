@@ -1,5 +1,7 @@
 """Small offline regression suite for the dependency-free site audit."""
 import importlib.util
+import json
+import re
 from pathlib import Path
 import sys
 import tempfile
@@ -111,6 +113,65 @@ class AuditTests(unittest.TestCase):
             result = audit.Results()
             audit.verify_assets_and_deployment(dist, BASE, result)
             self.assertTrue(any('SPA rewrite' in e for e in result.errors))
+
+
+# CI runs this after npm run build. Checking generated HTML (not source text)
+# catches missing routes, accidental noindex, and absent directory links.
+class GeneratedToolSeoTests(unittest.TestCase):
+    dist = Path(__file__).resolve().parents[1] / 'dist'
+    tool_paths = (
+        '/color-palette-generator', '/image-compressor',
+        '/color-contrast-checker', '/social-image-size-planner',
+        '/image-format-converter', '/square-image-maker',
+        '/reel-size-maker', '/bulk-image-resizer', '/image-resizer',
+    )
+
+    def setUp(self):
+        if not (self.dist / 'sitemap.xml').is_file():
+            self.skipTest('Build first with npm run build to verify generated tool pages.')
+
+    def test_tools_are_in_sitemap_and_discoverable(self):
+        result = audit.Results()
+        urls = audit.sitemap_urls((self.dist / 'sitemap.xml').read_text(), BASE, result)
+        self.assertFalse(result.errors, result.report())
+        directory = audit.local_path(self.dist, BASE + '/tools')
+        self.assertIsNotNone(directory, 'Missing standalone tool directory')
+        hub = audit.Page(directory.read_text())
+        self.assertTrue(set(self.tool_paths).issubset(hub.links), 'Tool directory omits a dedicated tool link')
+        for path in self.tool_paths:
+            with self.subTest(path=path):
+                self.assertIn(BASE + path, urls, 'Tool must be discoverable in sitemap')
+                self.assertIsNotNone(audit.local_path(self.dist, BASE + path), 'Tool must have a standalone HTML file')
+
+    def test_generated_tool_seo_and_structured_data(self):
+        all_pages = []
+        for path in self.tool_paths:
+            with self.subTest(path=path):
+                file = audit.local_path(self.dist, BASE + path)
+                self.assertIsNotNone(file)
+                markup = file.read_text()
+                result = audit.Results()
+                page = audit.check_page(BASE + path, markup, result)
+                self.assertFalse(result.errors, result.report())
+                self.assertIn('/tools', page.links, 'Tool needs a crawlable link back to the directory')
+                self.assertEqual(len(page.h1), 1)
+                all_pages.append((BASE + path, page))
+                script = re.search(r'<script[^>]*id="page-structured-data"[^>]*>(.*?)</script>', markup, re.S)
+                self.assertIsNotNone(script)
+                schema = json.loads(script.group(1))
+                app = next((item for item in schema if item.get('@type') == 'WebApplication'), None)
+                self.assertIsNotNone(app)
+                self.assertEqual(app['url'], BASE + path)
+                self.assertTrue(app['isAccessibleForFree'])
+                self.assertEqual(app['offers']['price'], 0)
+                self.assertNotIn('review', app)
+                self.assertNotIn('aggregateRating', app)
+                breadcrumb = next((item for item in schema if item.get('@type') == 'BreadcrumbList'), None)
+                self.assertIsNotNone(breadcrumb)
+                self.assertEqual([item['item'] for item in breadcrumb['itemListElement']], [BASE + '/', BASE + '/tools', BASE + path])
+        result = audit.Results()
+        audit.duplicates(all_pages, result)
+        self.assertFalse(result.errors, result.report())
 
 
 if __name__ == '__main__':

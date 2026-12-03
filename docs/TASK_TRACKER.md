@@ -54,3 +54,11 @@ No production changes, DNS changes, or payment commitments as of this checkpoint
 - [ ] Confirm project pricing, cases, contract terms and digital product rights before activating those commercial features.
 - [ ] Manual runtime QA of tools, contact flow, navigation and Google Drive motion embeds under CSP: Chromium binary is absent in the execution environment.
 - [ ] Deploy validated release only with authenticated access and verified hosting eligibility; no DNS or account changes made.
+
+## SkrollKit release 05 — 3 December 2026
+- [x] Homepage and menu tool discovery and branded directory.
+- [x] Five new dedicated image tool URLs; existing compression and design tools retained.
+- [x] Browser-only image processing, temporary download cleanup and privacy copy; no new paid dependencies.
+- [x] Build, TypeScript and static output regression tests.
+- [ ] Interactive browser QA on Cloudflare preview (local browser executable unavailable).
+- [ ] Push verified release checkpoint, verify Cloudflare deployment and submit updated sitemap in Search Console.

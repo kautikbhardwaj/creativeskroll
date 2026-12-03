@@ -6,6 +6,7 @@ const links = [
   { to: "/portfolio", label: "Work" },
   { to: "/", label: "Motion", hash: "#motion" },
   { to: "/services", label: "Services" },
+  { to: "/tools", label: "Free Tools" },
   { to: "/about", label: "About" },
   { to: "/contact", label: "Contact" },
 ];
@@ -33,7 +34,7 @@ export function SiteNav() {
           <span className="font-serif text-2xl tracking-tight text-gold">Creativeskroll</span>
         </Link>
 
-        <nav aria-label="Main navigation" className="hidden items-center gap-8 md:flex">
+        <nav aria-label="Main navigation" className="hidden items-center gap-4 lg:gap-7 lg:flex">
           {links.map((l) => (
             <a
               key={l.label}
@@ -51,7 +52,7 @@ export function SiteNav() {
             href={socials.whatsapp}
             target="_blank"
             rel="noreferrer"
-            className="hidden md:inline-flex items-center gap-2 rounded-full border border-primary/40 bg-primary/10 px-5 py-2 text-xs uppercase tracking-[0.2em] text-primary transition-all hover:bg-primary hover:text-primary-foreground hover:shadow-[var(--shadow-gold)]"
+            className="hidden lg:inline-flex items-center gap-2 rounded-full border border-primary/40 bg-primary/10 px-5 py-2 text-xs uppercase tracking-[0.2em] text-primary transition-all hover:bg-primary hover:text-primary-foreground hover:shadow-[var(--shadow-gold)]"
           >
             Hire
           </a>
@@ -59,7 +60,7 @@ export function SiteNav() {
             aria-label={open ? "Close menu" : "Open menu"}
             aria-expanded={open}
             aria-controls="mobile-navigation"
-            className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-border/60 md:hidden"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-border/60 lg:hidden"
             onClick={() => setOpen((o) => !o)}
           >
             <span className="relative block h-2.5 w-4">
@@ -71,7 +72,7 @@ export function SiteNav() {
       </div>
 
       {open && (
-        <nav id="mobile-navigation" aria-label="Mobile navigation" className="md:hidden border-t border-border/60 bg-background/95 backdrop-blur-xl">
+        <nav id="mobile-navigation" aria-label="Mobile navigation" className="lg:hidden border-t border-border/60 bg-background/95 backdrop-blur-xl">
           <div className="mx-auto flex max-w-7xl flex-col gap-4 px-6 py-6">
             {links.map((l) => (
               <a

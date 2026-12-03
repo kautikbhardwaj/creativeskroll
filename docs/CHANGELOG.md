@@ -11,3 +11,9 @@ Added skip navigation, focus styles, reduced-motion preference, keyboard modal f
 
 ## 2026-12-02 — release 04: autonomous growth sprint
 Added eight static destinations (five buyer guides, two free design utilities and an agency partnership page); 37 total indexable documents and six free tool capabilities. Added structured quote preselection, portfolio-to-service links and additional package scopes. Created 203 responsive WebP derivatives and landscape share artwork; enriched schema, image sitemap and security headers. Added marketing strategy, keyword intent map, four-week content calendar, 12 social drafts, QA and deployment runbooks. Build/typecheck, 12 Python audit tests, 3 Node design tests and 37-page audit passed with no errors or warnings. No deployment, paid dependency or additional spend.
+
+## Release 05 — 3 December 2026
+- Introduced SkrollKit by Creative Skroll with homepage and navigation discovery, nine tool entries, and five new dedicated image utility routes.
+- Added browser-only format conversion, square and 9:16 still-image layouts, resizer/crop modes and bulk resizing; upgraded image compression with a best-effort target size.
+- Added automatic temporary result cleanup after download clicks, manual clearing and a privacy notice; no server/database uploads.
+- Added crawlable links, unique tool metadata, practical instructions, FAQ content, WebApplication/breadcrumb JSON-LD and generated-output regression coverage.
