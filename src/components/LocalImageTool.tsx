@@ -14,16 +14,19 @@ const sizeLabel = (bytes: number) => bytes >= 1024 * 1024 ? `${(bytes / (1024 * 
 export function LocalImageTool({ tool }: { tool: ImageToolInfo }) {
   const multiple = tool.mode === 'bulk';
   const converter = tool.mode === 'convert';
-  const preset = tool.mode === 'square' || tool.mode === 'reel';
+  const youtube = tool.mode === 'youtube';
+  const documentPhoto = tool.mode === 'document';
+  const preset = tool.mode === 'square' || tool.mode === 'reel' || youtube;
+  const presets = youtube ? [[640,360],[1280,720],[1920,1080],[2560,1440]] : tool.mode === 'square' ? [[512,512],[800,800],[1080,1080],[1200,1200],[2048,2048]] : [[540,960],[720,1280],[1080,1920],[1440,2560],[2160,3840]];
   const [files, setFiles] = useState<File[]>([]);
-  const [width, setWidth] = useState(tool.mode === 'reel' || tool.mode === 'square' ? 1080 : 1200);
-  const [height, setHeight] = useState(tool.mode === 'reel' ? 1920 : tool.mode === 'square' ? 1080 : 1200);
-  const [format, setFormat] = useState<OutputFormat>('image/webp');
+  const [width, setWidth] = useState(youtube ? 1280 : documentPhoto ? 300 : tool.mode === 'reel' || tool.mode === 'square' ? 1080 : 1200);
+  const [height, setHeight] = useState(youtube ? 720 : documentPhoto ? 400 : tool.mode === 'reel' ? 1920 : tool.mode === 'square' ? 1080 : 1200);
+  const [format, setFormat] = useState<OutputFormat>(youtube || documentPhoto ? 'image/jpeg' : 'image/webp');
   const [quality, setQuality] = useState(85);
-  const [fit, setFit] = useState<ImageFit>('contain');
-  const [background, setBackground] = useState('transparent');
+  const [fit, setFit] = useState<ImageFit>(youtube ? 'cover' : 'contain');
+  const [background, setBackground] = useState(documentPhoto ? '#ffffff' : 'transparent');
   const [customBackground, setCustomBackground] = useState('#ffffff');
-  const [constrain, setConstrain] = useState(!preset && !converter);
+  const [constrain, setConstrain] = useState(!preset && !converter && !documentPhoto);
   const [keepSize, setKeepSize] = useState(converter);
   const [results, setResults] = useState<Result[]>([]);
   const [busy, setBusy] = useState(false);
@@ -190,14 +193,15 @@ export function LocalImageTool({ tool }: { tool: ImageToolInfo }) {
       <label className="grid gap-2">Choose {multiple ? 'images' : 'an image'}<input ref={inputRef} type="file" className={fieldClass} disabled={busy} multiple={multiple} accept="image/*,.avif,.heic,.heif,.tif,.tiff" onChange={event=>selectFiles(Array.from(event.target.files ?? []))}/></label>
       {files.length>0&&<ul className="space-y-1 break-words text-xs text-muted-foreground" aria-label="Selected files">{files.map((file,i)=><li key={i}>{file.name} · {sizeLabel(file.size)}</li>)}</ul>}
 
-      {preset && <label className="grid gap-2">Select {tool.mode==='square'?'square':'vertical'} size
+      {preset && <label className="grid gap-2">Select {youtube?'16:9 thumbnail':tool.mode==='square'?'square':'vertical'} size
         <select className={fieldClass} value={`${width}x${height}`} disabled={busy} onChange={event=>choosePreset(event.target.value)}>
-          {(tool.mode==='square'?[[512,512],[800,800],[1080,1080],[1200,1200],[2048,2048]]:[[540,960],[720,1280],[1080,1920],[1440,2560],[2160,3840]]).map(([w,h])=><option key={w} value={`${w}x${h}`}>{w} × {h} px</option>)}
+          {presets.map(([w,h])=><option key={w} value={`${w}x${h}`}>{w} × {h} px</option>)}
         </select>
       </label>}
       {converter&&<label className="flex items-start gap-3"><input type="checkbox" checked={keepSize} disabled={busy} onChange={event=>setKeepSize(event.target.checked)} className="mt-1 accent-primary"/> Keep original dimensions (up to 4096 px per side)</label>}
+      {documentPhoto&&<aside className="rounded-xl border border-border p-4 text-sm text-muted-foreground"><strong>Match your form’s instructions:</strong> Enter its exact dimensions below, choose an output format and check the preview and file size before submitting. The initial dimensions are examples, not official requirements. Use an existing photograph or signature image that you have permission to use.</aside>}
       {dimensionInputs&&<>
-        {!converter&&<label className="grid gap-2">Resize mode
+        {!converter&&!documentPhoto&&<label className="grid gap-2">Resize mode
           <select value={constrain?'max':'exact'} disabled={busy} className={fieldClass} onChange={event=>setConstrain(event.target.value==='max')}>
             <option value="max">Maximum dimensions (keep proportions; no enlargement)</option>
             <option value="exact">Exact size (fit, crop or stretch)</option>
@@ -212,7 +216,7 @@ export function LocalImageTool({ tool }: { tool: ImageToolInfo }) {
         <select value={fit} disabled={busy} className={fieldClass} onChange={event=>setFit(event.target.value as ImageFit)}>
           <option value="contain">Fit entire image (padding; preserve proportions)</option>
           <option value="cover">Fill canvas (centre crop; preserve proportions)</option>
-          {!preset&&<option value="stretch">Stretch to exact size (may distort image)</option>}
+          {!preset&&!documentPhoto&&<option value="stretch">Stretch to exact size (may distort image)</option>}
         </select>
       </label>}
       <div className="grid gap-4 sm:grid-cols-2">

@@ -17,3 +17,9 @@ Added eight static destinations (five buyer guides, two free design utilities an
 - Added browser-only format conversion, square and 9:16 still-image layouts, resizer/crop modes and bulk resizing; upgraded image compression with a best-effort target size.
 - Added automatic temporary result cleanup after download clicks, manual clearing and a privacy notice; no server/database uploads.
 - Added crawlable links, unique tool metadata, practical instructions, FAQ content, WebApplication/breadcrumb JSON-LD and generated-output regression coverage.
+
+## Release 06 (2026-12-03, local checkpoint)
+
+- Added two image resizing tools and their searchable static pages.
+- Added ten legacy URL redirects and anonymous, opt-out-aware CTA click instrumentation. The analytics dataset binding is not yet configured.
+- No paid dependencies or server-side image uploads.

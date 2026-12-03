@@ -145,6 +145,8 @@ export function getSeoForPath(router: AnyRouter, pathname: string): { seo: PageS
     "/reel-size-maker": "Reel Size Maker",
     "/bulk-image-resizer": "Bulk Image Resizer",
     "/image-resizer": "Image Resizer",
+    "/youtube-thumbnail-resizer": "YouTube Thumbnail Resizer",
+    "/photo-signature-resizer": "Photo and Signature Resizer",
   };
   if (tools[page.path]) extra.push({
     "@context": "https://schema.org", "@type": "BreadcrumbList",
