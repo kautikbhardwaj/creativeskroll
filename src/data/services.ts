@@ -72,7 +72,7 @@ export const servicePages: ServicePage[] = [
       { question: "Can I enquire about ongoing monthly graphic design?", answer: "Yes. Share the expected number of designs, formats, turnaround requirements and platforms for recurring-work discussion. The final scope and quote are agreed before work begins." },
       { question: "Does social media design include running my social accounts?", answer: "Graphic design focuses on creating visual assets. Posting, community management, copywriting and advertising management are separate activities and should be clarified when requesting a quote." }
     ],
-    related: ["meta-ad-creatives", "brand-identity", "youtube-thumbnail-design"]
+    related: ["monthly-design-support", "meta-ad-creatives", "brand-identity", "youtube-thumbnail-design"]
   },
   {
     slug: "print-packaging",
@@ -174,6 +174,28 @@ export const servicePages: ServicePage[] = [
       { question: "Do thumbnails guarantee more YouTube views?", answer: "No. A clear thumbnail helps communicate a video's subject, but views also depend on content, audience, title, distribution and other factors." }
     ],
     related: ["social-media-design", "motion-graphics", "meta-ad-creatives"]
+  },
+  {
+    slug: "monthly-design-support",
+    name: "Monthly Graphic Design Support",
+    title: "Monthly Graphic Design Support | Creative Skroll",
+    description: "Enquire about recurring graphic design support for social posts, campaign assets, ad creative and brand collateral. Jaipur-based Creative Skroll works remotely.",
+    introduction: "Monthly graphic design support is a way to plan recurring creative requirements with one designer rather than briefing a new designer for every asset. Creative Skroll discusses a defined monthly scope for businesses and agencies that need consistent social graphics, advertising creative, launch collateral or other brand assets. The deliverable mix, review process, availability and quote are agreed before work starts.",
+    audience: "Small businesses with regular campaigns, marketing teams, founders, creators and agencies looking for a consistent design partner in India or remotely. A one-off logo or identity project may be a better fit if you do not need recurring production.",
+    deliverables: [
+      { title: "Plan the monthly scope", body: "Start with your content calendar, brand guidelines, expected number of assets, platforms and priority dates. Agree which formats and revisions are included, and how additional requests will be scoped." },
+      { title: "Create coordinated assets", body: "Discuss social post artwork, campaign variations, advertising visuals and updates to existing brand collateral. Supply approved messaging, images and feedback to keep production focused." },
+      { title: "Review and hand over", body: "Agree a review rhythm, a single point of contact and the required export or source-file formats. Confirm timelines, usage rights, confidentiality and commercial terms in writing." }
+    ],
+    examples: ["social-10", "social-15", "meta-1", "yt-4"],
+    faqs: [
+      { question: "How much does monthly graphic design support cost?", answer: "The quote depends on the number and complexity of assets, formats, revision allowances and turnaround expectations. Share an estimated monthly workload to receive a scope-specific quote. There is no advertised fixed monthly price." },
+      { question: "What is the difference between a monthly design retainer and a one-off project?", answer: "A retainer is an agreed recurring scope for ongoing creative requirements. A one-off project is normally better for a defined deliverable, such as a logo redesign or a single launch campaign. Neither implies unlimited design requests." },
+      { question: "Can overseas businesses work with Creative Skroll?", answer: "Remote enquiries are welcome. Share your time zone, preferred currency, communication preferences and approval deadlines so working arrangements can be discussed before a project is confirmed." },
+      { question: "Does monthly design support include social posting or advertising management?", answer: "The core service is design production. Content writing, account management, advertising spend, publishing and performance reporting are separate activities unless explicitly included in the agreed scope." },
+      { question: "What should I include in my monthly design brief?", answer: "List your typical monthly deliverables, platforms, existing brand assets, target audience, planned campaigns, review contacts, deadlines and budget range. Include a few examples of the visual direction you want." }
+    ],
+    related: ["social-media-design", "meta-ad-creatives", "brand-identity", "youtube-thumbnail-design"]
   }
 ];
 
