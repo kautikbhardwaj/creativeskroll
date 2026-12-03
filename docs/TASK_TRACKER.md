@@ -78,3 +78,7 @@ No production changes, DNS changes, or payment commitments as of this checkpoint
 - [x] Added ten permanent redirects to closely related current content. Four obsolete URLs with no sufficiently close replacement remain genuine 404s: Mumbai and Delhi logo-designer city articles, how-to-choose-graphic-designer-india and graphic-designer-vs-canva-india. Do not redirect these indiscriminately.
 - [ ] Deploy and verify all seventeen live HTTP responses; then request Search Console validation.
 - [x] Analytics PR #2 merged into production branch; Cloudflare deployment 41b077c succeeded, privacy notice verified live. Collection still needs dashboard verification.
+
+- [x] Live HTTP checks: all 17 historical soft-404 examples currently return 301 (three) or 404 (fourteen); Google validation started 3 December 2026. The proposed ten additional redirects remain unpublished.
+- [x] Live homepage contains the Cloudflare beacon; dashboard shows one page view and zero visits at initial verification.
+- [ ] Custom conversion events: Cloudflare Web Analytics does not support them (https://developers.cloudflare.com/web-analytics/faq/). Do not disguise page visits as enquiries. Evaluate a strictly free, privacy-preserving event collector separately; use aggregate manual lead counts meanwhile.
