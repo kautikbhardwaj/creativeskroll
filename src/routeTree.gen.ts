@@ -18,11 +18,14 @@ import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as PricingRouteImport } from './routes/pricing'
 import { Route as PortfolioRouteImport } from './routes/portfolio'
 import { Route as PhotoSignatureResizerRouteImport } from './routes/photo-signature-resizer'
+import { Route as PhotoCollageMakerRouteImport } from './routes/photo-collage-maker'
 import { Route as ImageWatermarkMakerRouteImport } from './routes/image-watermark-maker'
 import { Route as ImageResizerRouteImport } from './routes/image-resizer'
 import { Route as ImageFormatConverterRouteImport } from './routes/image-format-converter'
 import { Route as ImageDpiCalculatorRouteImport } from './routes/image-dpi-calculator'
 import { Route as ImageCompressorRouteImport } from './routes/image-compressor'
+import { Route as GradientGeneratorRouteImport } from './routes/gradient-generator'
+import { Route as FaviconGeneratorRouteImport } from './routes/favicon-generator'
 import { Route as FaqsRouteImport } from './routes/faqs'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as ColorPaletteGeneratorRouteImport } from './routes/color-palette-generator'
@@ -90,6 +93,11 @@ const PhotoSignatureResizerRoute = PhotoSignatureResizerRouteImport.update({
   path: '/photo-signature-resizer',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PhotoCollageMakerRoute = PhotoCollageMakerRouteImport.update({
+  id: '/photo-collage-maker',
+  path: '/photo-collage-maker',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ImageWatermarkMakerRoute = ImageWatermarkMakerRouteImport.update({
   id: '/image-watermark-maker',
   path: '/image-watermark-maker',
@@ -113,6 +121,16 @@ const ImageDpiCalculatorRoute = ImageDpiCalculatorRouteImport.update({
 const ImageCompressorRoute = ImageCompressorRouteImport.update({
   id: '/image-compressor',
   path: '/image-compressor',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GradientGeneratorRoute = GradientGeneratorRouteImport.update({
+  id: '/gradient-generator',
+  path: '/gradient-generator',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FaviconGeneratorRoute = FaviconGeneratorRouteImport.update({
+  id: '/favicon-generator',
+  path: '/favicon-generator',
   getParentRoute: () => rootRouteImport,
 } as any)
 const FaqsRoute = FaqsRouteImport.update({
@@ -235,11 +253,14 @@ export interface FileRoutesByFullPath {
   '/color-palette-generator': typeof ColorPaletteGeneratorRoute
   '/contact': typeof ContactRoute
   '/faqs': typeof FaqsRoute
+  '/favicon-generator': typeof FaviconGeneratorRoute
+  '/gradient-generator': typeof GradientGeneratorRoute
   '/image-compressor': typeof ImageCompressorRoute
   '/image-dpi-calculator': typeof ImageDpiCalculatorRoute
   '/image-format-converter': typeof ImageFormatConverterRoute
   '/image-resizer': typeof ImageResizerRoute
   '/image-watermark-maker': typeof ImageWatermarkMakerRoute
+  '/photo-collage-maker': typeof PhotoCollageMakerRoute
   '/photo-signature-resizer': typeof PhotoSignatureResizerRoute
   '/portfolio': typeof PortfolioRouteWithChildren
   '/pricing': typeof PricingRoute
@@ -272,11 +293,14 @@ export interface FileRoutesByTo {
   '/color-palette-generator': typeof ColorPaletteGeneratorRoute
   '/contact': typeof ContactRoute
   '/faqs': typeof FaqsRoute
+  '/favicon-generator': typeof FaviconGeneratorRoute
+  '/gradient-generator': typeof GradientGeneratorRoute
   '/image-compressor': typeof ImageCompressorRoute
   '/image-dpi-calculator': typeof ImageDpiCalculatorRoute
   '/image-format-converter': typeof ImageFormatConverterRoute
   '/image-resizer': typeof ImageResizerRoute
   '/image-watermark-maker': typeof ImageWatermarkMakerRoute
+  '/photo-collage-maker': typeof PhotoCollageMakerRoute
   '/photo-signature-resizer': typeof PhotoSignatureResizerRoute
   '/portfolio': typeof PortfolioRouteWithChildren
   '/pricing': typeof PricingRoute
@@ -310,11 +334,14 @@ export interface FileRoutesById {
   '/color-palette-generator': typeof ColorPaletteGeneratorRoute
   '/contact': typeof ContactRoute
   '/faqs': typeof FaqsRoute
+  '/favicon-generator': typeof FaviconGeneratorRoute
+  '/gradient-generator': typeof GradientGeneratorRoute
   '/image-compressor': typeof ImageCompressorRoute
   '/image-dpi-calculator': typeof ImageDpiCalculatorRoute
   '/image-format-converter': typeof ImageFormatConverterRoute
   '/image-resizer': typeof ImageResizerRoute
   '/image-watermark-maker': typeof ImageWatermarkMakerRoute
+  '/photo-collage-maker': typeof PhotoCollageMakerRoute
   '/photo-signature-resizer': typeof PhotoSignatureResizerRoute
   '/portfolio': typeof PortfolioRouteWithChildren
   '/pricing': typeof PricingRoute
@@ -349,11 +376,14 @@ export interface FileRouteTypes {
     | '/color-palette-generator'
     | '/contact'
     | '/faqs'
+    | '/favicon-generator'
+    | '/gradient-generator'
     | '/image-compressor'
     | '/image-dpi-calculator'
     | '/image-format-converter'
     | '/image-resizer'
     | '/image-watermark-maker'
+    | '/photo-collage-maker'
     | '/photo-signature-resizer'
     | '/portfolio'
     | '/pricing'
@@ -386,11 +416,14 @@ export interface FileRouteTypes {
     | '/color-palette-generator'
     | '/contact'
     | '/faqs'
+    | '/favicon-generator'
+    | '/gradient-generator'
     | '/image-compressor'
     | '/image-dpi-calculator'
     | '/image-format-converter'
     | '/image-resizer'
     | '/image-watermark-maker'
+    | '/photo-collage-maker'
     | '/photo-signature-resizer'
     | '/portfolio'
     | '/pricing'
@@ -423,11 +456,14 @@ export interface FileRouteTypes {
     | '/color-palette-generator'
     | '/contact'
     | '/faqs'
+    | '/favicon-generator'
+    | '/gradient-generator'
     | '/image-compressor'
     | '/image-dpi-calculator'
     | '/image-format-converter'
     | '/image-resizer'
     | '/image-watermark-maker'
+    | '/photo-collage-maker'
     | '/photo-signature-resizer'
     | '/portfolio'
     | '/pricing'
@@ -461,11 +497,14 @@ export interface RootRouteChildren {
   ColorPaletteGeneratorRoute: typeof ColorPaletteGeneratorRoute
   ContactRoute: typeof ContactRoute
   FaqsRoute: typeof FaqsRoute
+  FaviconGeneratorRoute: typeof FaviconGeneratorRoute
+  GradientGeneratorRoute: typeof GradientGeneratorRoute
   ImageCompressorRoute: typeof ImageCompressorRoute
   ImageDpiCalculatorRoute: typeof ImageDpiCalculatorRoute
   ImageFormatConverterRoute: typeof ImageFormatConverterRoute
   ImageResizerRoute: typeof ImageResizerRoute
   ImageWatermarkMakerRoute: typeof ImageWatermarkMakerRoute
+  PhotoCollageMakerRoute: typeof PhotoCollageMakerRoute
   PhotoSignatureResizerRoute: typeof PhotoSignatureResizerRoute
   PortfolioRoute: typeof PortfolioRouteWithChildren
   PricingRoute: typeof PricingRoute
@@ -554,6 +593,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PhotoSignatureResizerRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/photo-collage-maker': {
+      id: '/photo-collage-maker'
+      path: '/photo-collage-maker'
+      fullPath: '/photo-collage-maker'
+      preLoaderRoute: typeof PhotoCollageMakerRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/image-watermark-maker': {
       id: '/image-watermark-maker'
       path: '/image-watermark-maker'
@@ -587,6 +633,20 @@ declare module '@tanstack/react-router' {
       path: '/image-compressor'
       fullPath: '/image-compressor'
       preLoaderRoute: typeof ImageCompressorRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/gradient-generator': {
+      id: '/gradient-generator'
+      path: '/gradient-generator'
+      fullPath: '/gradient-generator'
+      preLoaderRoute: typeof GradientGeneratorRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/favicon-generator': {
+      id: '/favicon-generator'
+      path: '/favicon-generator'
+      fullPath: '/favicon-generator'
+      preLoaderRoute: typeof FaviconGeneratorRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/faqs': {
@@ -760,11 +820,14 @@ const rootRouteChildren: RootRouteChildren = {
   ColorPaletteGeneratorRoute: ColorPaletteGeneratorRoute,
   ContactRoute: ContactRoute,
   FaqsRoute: FaqsRoute,
+  FaviconGeneratorRoute: FaviconGeneratorRoute,
+  GradientGeneratorRoute: GradientGeneratorRoute,
   ImageCompressorRoute: ImageCompressorRoute,
   ImageDpiCalculatorRoute: ImageDpiCalculatorRoute,
   ImageFormatConverterRoute: ImageFormatConverterRoute,
   ImageResizerRoute: ImageResizerRoute,
   ImageWatermarkMakerRoute: ImageWatermarkMakerRoute,
+  PhotoCollageMakerRoute: PhotoCollageMakerRoute,
   PhotoSignatureResizerRoute: PhotoSignatureResizerRoute,
   PortfolioRoute: PortfolioRouteWithChildren,
   PricingRoute: PricingRoute,
