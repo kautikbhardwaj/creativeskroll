@@ -1,4 +1,4 @@
-import { ArrowUpRight, ImageDown, RefreshCw, Square, Smartphone, Images, Maximize2, MonitorPlay, Signature, Palette, Contrast, Ruler, Stamp, Printer } from 'lucide-react';
+import { ArrowUpRight, ImageDown, RefreshCw, Square, Smartphone, Images, Maximize2, MonitorPlay, Signature, Palette, Contrast, Ruler, Stamp, Printer, LayoutGrid, Blend, Image } from 'lucide-react';
 
 const tools = [
   {href:'/image-compressor', title:'Image compressor', description:'Reduce image file size for quicker uploads and websites.', icon:ImageDown},
@@ -11,6 +11,9 @@ const tools = [
   {href:'/photo-signature-resizer', title:'Photo & signature resizer', description:'Prepare an existing photo or signature image to exact pixel dimensions.', icon:Signature},
   {href:'/image-watermark-maker', title:'Image watermark maker', description:'Add a custom text watermark and download your image privately.', icon:Stamp},
   {href:'/image-dpi-calculator', title:'Image DPI & print pixel calculator', description:'Calculate print pixel dimensions, effective PPI and aspect ratios.', icon:Printer},
+  {href:'/photo-collage-maker', title:'Photo collage maker', description:'Combine two to four photos in a custom layout.', icon:LayoutGrid},
+  {href:'/favicon-generator', title:'Favicon generator', description:'Create six downloadable PNG favicon and icon sizes.', icon:Image},
+  {href:'/gradient-generator', title:'CSS gradient generator', description:'Create custom colour gradients and copy CSS.', icon:Blend},
   {href:'/color-palette-generator', title:'Colour palette generator', description:'Generate coordinated brand colours and copy HEX codes.', icon:Palette},
   {href:'/color-contrast-checker', title:'Colour contrast checker', description:'Check text and background colours against WCAG thresholds.', icon:Contrast},
   {href:'/social-image-size-planner', title:'Social image size planner', description:'Calculate dimensions for common social aspect ratios.', icon:Ruler},
