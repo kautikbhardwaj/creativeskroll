@@ -47,3 +47,6 @@ The development branch addresses missing static HTML, metadata, headings, schema
 - Build directory: `dist`
 - Static output: 502 files, 22.11 MiB (not an estimate of transfer size).
 - Checked 37 of 37 sitemap URLs, their internal links, and 316 local HTML asset references.
+
+## Release 05: SkrollKit
+Five new unique static tool pages carry self-canonical URLs, titles, descriptions, user instructions, FAQs and appropriate structured data. Homepage and site menu link to the free toolkit. Sitemap grows from 37 to 42 pages. Google indexing and ranking are not guaranteed; verify each URL in Search Console after deploying.

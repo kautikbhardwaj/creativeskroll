@@ -127,7 +127,7 @@ export function getSeoForPath(router: AnyRouter, pathname: string): { seo: PageS
     publisher: { "@id": organization["@id"] },
   } : node);
   const extra: StructuredData[] = [];
-  const crumbs: Record<string, string> = { "/services": "Services", "/faqs": "FAQs", "/agency-partnerships": "Agency partnerships" };
+  const crumbs: Record<string, string> = { "/services": "Services", "/faqs": "FAQs", "/agency-partnerships": "Agency partnerships", "/tools": "Free tools" };
   if (crumbs[page.path]) extra.push({
     "@context": "https://schema.org", "@type": "BreadcrumbList",
     itemListElement: [
@@ -135,11 +135,29 @@ export function getSeoForPath(router: AnyRouter, pathname: string): { seo: PageS
       { "@type": "ListItem", position: 2, name: crumbs[page.path], item: canonical },
     ],
   });
-  const tools: Record<string, string> = { "/color-palette-generator": "Color Palette Generator", "/image-compressor": "Image Compressor", "/color-contrast-checker": "Color Contrast Checker", "/social-image-size-planner": "Social Image Size Planner" };
+  const tools: Record<string, string> = {
+    "/color-palette-generator": "Color Palette Generator",
+    "/image-compressor": "Image Compressor",
+    "/color-contrast-checker": "Color Contrast Checker",
+    "/social-image-size-planner": "Social Image Size Planner",
+    "/image-format-converter": "Image Format Converter",
+    "/square-image-maker": "Square Image Maker",
+    "/reel-size-maker": "Reel Size Maker",
+    "/bulk-image-resizer": "Bulk Image Resizer",
+    "/image-resizer": "Image Resizer",
+  };
   if (tools[page.path]) extra.push({
+    "@context": "https://schema.org", "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL + "/" },
+      { "@type": "ListItem", position: 2, name: "Free tools", item: SITE_URL + "/tools" },
+      { "@type": "ListItem", position: 3, name: tools[page.path], item: canonical },
+    ],
+  }, {
     "@context": "https://schema.org", "@type": "WebApplication", "@id": canonical + "#application",
     name: tools[page.path], url: canonical, description: page.description, applicationCategory: "DesignApplication",
-    operatingSystem: "Any", browserRequirements: "Requires a modern web browser",
+    operatingSystem: "Any", browserRequirements: "Requires a modern web browser", isAccessibleForFree: true,
+    mainEntityOfPage: { "@id": canonical + "#webpage" },
     offers: { "@type": "Offer", price: 0, priceCurrency: "INR" }, publisher: { "@id": organization["@id"] },
   });
   return { seo: { ...page, schema: [organization, founder, website, ...enriched, ...extra, basicData] }, canonical };

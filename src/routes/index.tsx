@@ -9,6 +9,7 @@ import { PortfolioCarousel3D } from "@/components/PortfolioCarousel3D";
 import { PortfolioPrismWall } from "@/components/PortfolioPrismWall";
 import { MotionShowcase } from "@/components/MotionShowcase";
 import { ServicesSection } from "@/components/ServicesSection";
+import { ToolkitSection } from "@/components/ToolkitSection";
 import { ContactSection } from "@/components/ContactSection";
 
 export const Route = createFileRoute("/")({
@@ -50,6 +51,7 @@ function Index() {
         {variant === "prism" && <PortfolioPrismWall />}
         <MotionShowcase />
         <ServicesSection />
+        <ToolkitSection />
         <ContactSection />
       </main>
       <SiteFooter />

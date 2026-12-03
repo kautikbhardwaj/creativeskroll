@@ -43,3 +43,16 @@
 | Remote collaboration | How to brief a designer when collaborating remotely | /contact |
 
 Map each query cluster to one best-fit page. If existing FAQ/service content already resolves a topic, improve that page first. Avoid duplicate articles and templated location pages. Do not target services, locations, legal compliance offerings or turnaround guarantees not supported by the studio.
+
+## SkrollKit organic search targets
+These are intended search phrases, not measured volume or ranking claims.
+
+| Page | Search intent |
+|---|---|
+| /tools | free online image and design tools |
+| /image-compressor | compress image online, reduce photo size in KB |
+| /image-format-converter | convert JPG PNG WebP BMP online |
+| /square-image-maker | make image square online, 1:1 photo |
+| /reel-size-maker | 1080x1920 image resizer, reel cover size |
+| /image-resizer | resize and crop image to pixels |
+| /bulk-image-resizer | bulk resize images online |

@@ -1,0 +1,254 @@
+import { useEffect, useRef, useState } from 'react';
+import { SiteNav } from '@/components/SiteNav';
+import { SiteFooter } from '@/components/SiteFooter';
+import { imageTools, type ImageToolInfo } from '@/data/image-tools';
+import { EXPIRY_MS, MAX_BATCH_BYTES, MAX_INPUT_BYTES, formats, processImage, type ImageFit, type OutputFormat, type ProcessedImage } from '@/lib/image-toolkit';
+
+const fieldClass = 'w-full rounded-xl border border-border bg-background px-4 py-3 text-foreground';
+const buttonClass = 'rounded-full bg-primary px-6 py-3 text-primary-foreground disabled:cursor-not-allowed disabled:opacity-50';
+
+type Result = Omit<ProcessedImage, 'blob'> & { id: string; url: string; size: number; downloaded: boolean };
+const MAX_RESULT_BYTES = 100 * 1024 * 1024;
+const sizeLabel = (bytes: number) => bytes >= 1024 * 1024 ? `${(bytes / (1024 * 1024)).toFixed(2)} MB` : `${(bytes / 1024).toFixed(1)} KB`;
+
+export function LocalImageTool({ tool }: { tool: ImageToolInfo }) {
+  const multiple = tool.mode === 'bulk';
+  const converter = tool.mode === 'convert';
+  const preset = tool.mode === 'square' || tool.mode === 'reel';
+  const [files, setFiles] = useState<File[]>([]);
+  const [width, setWidth] = useState(tool.mode === 'reel' || tool.mode === 'square' ? 1080 : 1200);
+  const [height, setHeight] = useState(tool.mode === 'reel' ? 1920 : tool.mode === 'square' ? 1080 : 1200);
+  const [format, setFormat] = useState<OutputFormat>('image/webp');
+  const [quality, setQuality] = useState(85);
+  const [fit, setFit] = useState<ImageFit>('contain');
+  const [background, setBackground] = useState('transparent');
+  const [customBackground, setCustomBackground] = useState('#ffffff');
+  const [constrain, setConstrain] = useState(!preset && !converter);
+  const [keepSize, setKeepSize] = useState(converter);
+  const [results, setResults] = useState<Result[]>([]);
+  const [busy, setBusy] = useState(false);
+  const [status, setStatus] = useState('');
+  const [errors, setErrors] = useState<string[]>([]);
+  const inputRef = useRef<HTMLInputElement>(null);
+  const urls = useRef(new Map<string, string>());
+  const timers = useRef(new Map<string, ReturnType<typeof setTimeout>>());
+  const expiry = useRef(new Map<string, number>());
+  const generation = useRef(0);
+
+  function clearResources() {
+    for (const timer of timers.current.values()) clearTimeout(timer);
+    timers.current.clear();
+    expiry.current.clear();
+    for (const url of urls.current.values()) URL.revokeObjectURL(url);
+    urls.current.clear();
+  }
+
+  function expireResult(id: string) {
+    const url = urls.current.get(id);
+    if (url) URL.revokeObjectURL(url);
+    urls.current.delete(id);
+    const timer = timers.current.get(id);
+    if (timer) clearTimeout(timer);
+    timers.current.delete(id);
+    expiry.current.delete(id);
+    setResults(previous => previous.filter(item => item.id !== id));
+    setStatus('A downloaded result was cleared after ten minutes.');
+  }
+
+  useEffect(() => {
+    function expireOverdue() {
+      for (const [id, deadline] of expiry.current.entries()) {
+        if (deadline <= Date.now()) expireResult(id);
+      }
+    }
+    function clearOnPageHide() {
+      generation.current++;
+      clearResources();
+      setFiles([]);
+      setResults([]);
+      setBusy(false);
+      if (inputRef.current) inputRef.current.value = '';
+    }
+    window.addEventListener('focus', expireOverdue);
+    window.addEventListener('pagehide', clearOnPageHide);
+    document.addEventListener('visibilitychange', expireOverdue);
+    return () => {
+      generation.current++;
+      clearResources();
+      window.removeEventListener('focus', expireOverdue);
+      window.removeEventListener('pagehide', clearOnPageHide);
+      document.removeEventListener('visibilitychange', expireOverdue);
+    };
+  }, []);
+
+  function clearOutputs() {
+    clearResources();
+    setResults([]);
+    setErrors([]);
+    setStatus('');
+  }
+
+  function resetAll() {
+    generation.current++;
+    clearOutputs();
+    setFiles([]);
+    setBusy(false);
+    if (inputRef.current) inputRef.current.value = '';
+    setStatus('All selected files and results cleared.');
+  }
+
+  function selectFiles(selected: File[]) {
+    generation.current++;
+    clearOutputs();
+    setFiles([]);
+    if (!selected.length) return;
+    if (selected.length > 10 || (!multiple && selected.length > 1)) {
+      setErrors([multiple ? 'Choose at most ten images.' : 'Choose one image.']);
+      if (inputRef.current) inputRef.current.value = '';
+      return;
+    }
+    if (selected.some(file => !file.size || file.size > MAX_INPUT_BYTES)) {
+      setErrors(['Each file must be non-empty and no larger than 25 MB.']);
+      if (inputRef.current) inputRef.current.value = '';
+      return;
+    }
+    if (selected.reduce((bytes, file) => bytes + file.size, 0) > MAX_BATCH_BYTES) {
+      setErrors(['The combined file size must be 60 MB or less.']);
+      if (inputRef.current) inputRef.current.value = '';
+      return;
+    }
+    setFiles(selected);
+    setStatus(`${selected.length} image${selected.length === 1 ? '' : 's'} selected.`);
+  }
+
+  async function run() {
+    if (!files.length || busy) return;
+    const runId = ++generation.current;
+    const inputFiles = [...files];
+    clearOutputs();
+    setBusy(true);
+    setStatus('Preparing image processing…');
+    const failures: string[] = [];
+    let bytes = 0;
+    let count = 0;
+    for (const [index, file] of inputFiles.entries()) {
+      if (generation.current !== runId) return;
+      setStatus(`Processing ${index + 1} of ${inputFiles.length}…`);
+      try {
+        const output = await processImage(file, {
+          width, height, format, quality, fit,
+          background: background === 'custom' ? customBackground : background,
+          keepOriginalSize: converter && keepSize,
+          constrain: converter ? !keepSize : !preset && constrain,
+        }, tool.mode);
+        if (generation.current !== runId) return;
+        if (bytes + output.blob.size > MAX_RESULT_BYTES) throw new Error('Result would exceed this session’s combined 100 MB output limit. Try fewer files or smaller dimensions.');
+        const id = `${runId}-${index}`;
+        const url = URL.createObjectURL(output.blob);
+        urls.current.set(id, url);
+        bytes += output.blob.size;
+        count++;
+        const { blob, ...properties } = output;
+        setResults(previous => [...previous, { ...properties, id, url, size: blob.size, downloaded: false }]);
+      } catch (error) {
+        if (generation.current !== runId) return;
+        failures.push(`${file.name}: ${error instanceof Error ? error.message : 'Unable to process this image.'}`);
+      }
+    }
+    if (generation.current !== runId) return;
+    setErrors(failures);
+    setBusy(false);
+    setStatus(count ? `${count} image${count === 1 ? '' : 's'} ready to download.` : 'No results created. Check the error and try another file.');
+  }
+
+  function onDownload(result: Result) {
+    if (timers.current.has(result.id)) return;
+    setFiles([]);
+    if (inputRef.current) inputRef.current.value = '';
+    setResults(previous => previous.map(item => item.id === result.id ? { ...item, downloaded: true } : item));
+    expiry.current.set(result.id, Date.now() + EXPIRY_MS);
+    timers.current.set(result.id, setTimeout(() => expireResult(result.id), EXPIRY_MS));
+  }
+
+  function choosePreset(value: string) {
+    const [w, h] = value.split('x').map(Number);
+    setWidth(w);
+    setHeight(h);
+  }
+  const dimensionInputs = (!converter || !keepSize) && !preset;
+  const lossy = formats.find(item => item.value === format)?.lossy;
+  const opaque = format === 'image/jpeg' || format === 'image/bmp';
+
+  return <><SiteNav/><main id="main-content" tabIndex={-1} className="mx-auto max-w-5xl px-6 pt-36 pb-24 md:px-10">
+    <a href="/tools" className="text-primary underline">All free design tools</a>
+    <p className="mt-5 text-xs uppercase tracking-widest text-primary">Free online image tool · No sign-up</p>
+    <h1 className="mt-4 font-serif text-5xl md:text-7xl">{tool.name}</h1>
+    <p className="mt-5 max-w-3xl text-lg text-muted-foreground">{tool.intro}</p>
+    <section className="mt-9 grid gap-6 rounded-3xl border border-border bg-card p-6 md:p-9" aria-labelledby="image-editor-heading">
+      <h2 id="image-editor-heading" className="font-serif text-3xl">Make your image</h2>
+      <p className="text-sm text-muted-foreground">Files are processed on your device, not uploaded to a server. Select {multiple ? 'up to ten raster images (60 MB total)' : 'one raster image'}; 25 MB per file, 40 megapixels per input. The maximum output size is 4096 × 4096 pixels.</p>
+      <label className="grid gap-2">Choose {multiple ? 'images' : 'an image'}<input ref={inputRef} type="file" className={fieldClass} disabled={busy} multiple={multiple} accept="image/*,.avif,.heic,.heif,.tif,.tiff" onChange={event=>selectFiles(Array.from(event.target.files ?? []))}/></label>
+      {files.length>0&&<ul className="space-y-1 break-words text-xs text-muted-foreground" aria-label="Selected files">{files.map((file,i)=><li key={i}>{file.name} · {sizeLabel(file.size)}</li>)}</ul>}
+
+      {preset && <label className="grid gap-2">Select {tool.mode==='square'?'square':'vertical'} size
+        <select className={fieldClass} value={`${width}x${height}`} disabled={busy} onChange={event=>choosePreset(event.target.value)}>
+          {(tool.mode==='square'?[[512,512],[800,800],[1080,1080],[1200,1200],[2048,2048]]:[[540,960],[720,1280],[1080,1920],[1440,2560],[2160,3840]]).map(([w,h])=><option key={w} value={`${w}x${h}`}>{w} × {h} px</option>)}
+        </select>
+      </label>}
+      {converter&&<label className="flex items-start gap-3"><input type="checkbox" checked={keepSize} disabled={busy} onChange={event=>setKeepSize(event.target.checked)} className="mt-1 accent-primary"/> Keep original dimensions (up to 4096 px per side)</label>}
+      {dimensionInputs&&<>
+        {!converter&&<label className="grid gap-2">Resize mode
+          <select value={constrain?'max':'exact'} disabled={busy} className={fieldClass} onChange={event=>setConstrain(event.target.value==='max')}>
+            <option value="max">Maximum dimensions (keep proportions; no enlargement)</option>
+            <option value="exact">Exact size (fit, crop or stretch)</option>
+          </select>
+        </label>}
+        <div className="grid gap-4 sm:grid-cols-2">
+          <label className="grid gap-2">{constrain||converter?'Maximum width':'Width'} (px)<input type="number" min={1} max={4096} step={1} disabled={busy} value={width} onChange={event=>setWidth(Number(event.target.value))} className={fieldClass}/></label>
+          <label className="grid gap-2">{constrain||converter?'Maximum height':'Height'} (px)<input type="number" min={1} max={4096} step={1} disabled={busy} value={height} onChange={event=>setHeight(Number(event.target.value))} className={fieldClass}/></label>
+        </div>
+      </>}
+      {(preset||(!converter&&!constrain))&&<label className="grid gap-2">How should the image fit?
+        <select value={fit} disabled={busy} className={fieldClass} onChange={event=>setFit(event.target.value as ImageFit)}>
+          <option value="contain">Fit entire image (padding; preserve proportions)</option>
+          <option value="cover">Fill canvas (centre crop; preserve proportions)</option>
+          {!preset&&<option value="stretch">Stretch to exact size (may distort image)</option>}
+        </select>
+      </label>}
+      <div className="grid gap-4 sm:grid-cols-2">
+        <label className="grid gap-2">Output format<select value={format} disabled={busy} className={fieldClass} onChange={event=>setFormat(event.target.value as OutputFormat)}>{formats.map(item=><option key={item.value} value={item.value}>{item.label}</option>)}</select></label>
+        <label className="grid gap-2">Background / padding<select value={background} disabled={busy} className={fieldClass} onChange={event=>setBackground(event.target.value)}>
+          <option value="transparent">{opaque?'White when transparency exists':'Transparent'}</option>
+          <option value="#ffffff">White</option><option value="#000000">Black</option><option value="custom">Custom colour</option>
+        </select></label>
+      </div>
+      {background==='custom'&&<label className="grid gap-2">Custom background colour <input type="color" disabled={busy} value={customBackground} onChange={event=>setCustomBackground(event.target.value)} className="h-12 w-full"/></label>}
+      {lossy&&<label className="grid gap-2">Export quality: {quality}%<input type="range" value={quality} min={10} max={100} step={5} disabled={busy} onChange={event=>setQuality(Number(event.target.value))} className="accent-primary"/></label>}
+      <p className="text-sm text-muted-foreground">Only browser-supported raster images are accepted. GIF and animated formats export as still images. Original metadata is not intentionally retained, and SVG, PDF and videos are unsupported.</p>
+      <div className="flex flex-wrap gap-3"><button type="button" onClick={run} disabled={busy||!files.length||(dimensionInputs&&(!Number.isInteger(width)||!Number.isInteger(height)||width<1||height<1||width>4096||height>4096))} className={buttonClass}>{busy?'Processing…':converter?'Convert image':multiple?'Resize images':'Create image'}</button><button type="button" onClick={resetAll} className="rounded-full border border-border px-6 py-3">Clear all</button></div>
+      <p role="status" aria-live="polite" className="text-sm text-muted-foreground">{status}</p>
+      {errors.length>0&&<ul role="alert" className="list-disc space-y-2 pl-5 text-sm text-destructive">{errors.map((error,i)=><li className="break-words" key={i}>{error}</li>)}</ul>}
+      {results.length>0&&<div className="grid gap-4 sm:grid-cols-2" aria-label="Processed images">{results.map(result=><article key={result.id} className="min-w-0 rounded-xl border border-border bg-background p-4">
+        <img src={result.url} alt={`Processed preview, ${result.width} × ${result.height} pixels`} loading="lazy" decoding="async" className="h-56 w-full rounded-lg object-contain"/>
+        <p className="mt-3 break-words font-medium">{result.filename}</p>
+        <p className="mt-2 text-sm text-muted-foreground">{result.width} × {result.height} px · {sizeLabel(result.size)}<br/>Original: {sizeLabel(result.originalSize)}</p>
+        {busy?<p className="mt-4 text-sm text-muted-foreground">Waiting for the rest of the batch…</p>:<a href={result.url} download={result.filename} onClick={()=>onDownload(result)} className="mt-4 inline-block rounded-full bg-primary px-5 py-3 text-primary-foreground">Download image</a>}
+        {result.downloaded&&<p className="mt-2 text-xs text-muted-foreground">Preview will be cleared ten minutes after the first download click, or sooner if you leave or reset.</p>}
+      </article>)}</div>}
+    </section>
+
+    <section className="mt-10 rounded-2xl border border-border p-6">
+      <h2 className="font-serif text-3xl">Private processing and automatic cleanup</h2>
+      <p className="mt-3 text-muted-foreground">We do not send or store your image in a database. It stays in your browser’s temporary memory. The source selection is cleared on the first download click. Each downloadable preview and its temporary object URL are cleared ten minutes after its first download click, or sooner when you clear the editor, select a replacement file, or leave the page. Timers may be deferred by your browser while the tab is suspended. Downloaded copies remain on your device; we cannot delete them.</p>
+      <p className="mt-3"><a href="/privacy" className="text-primary underline">Read our privacy notice</a></p>
+    </section>
+    <section className="mt-10 space-y-4"><h2 className="font-serif text-3xl">How to use this tool</h2>
+      <ol className="list-decimal space-y-2 pl-5 text-muted-foreground"><li>Choose {multiple?'your images':'an image'} from your device.</li><li>Select the output dimensions, format and any fitting or quality options.</li><li>Create the result, check its preview and download it.</li></ol>
+      <p><strong>Practical example:</strong> {tool.useCase}</p>
+      <ul className="list-disc space-y-2 pl-5 text-muted-foreground">{tool.tips.map(tip=><li key={tip}>{tip}</li>)}</ul>
+    </section>
+    <section className="mt-10 space-y-4"><h2 className="font-serif text-3xl">Frequently asked questions</h2>{tool.faqs.map(faq=><article key={faq.question}><h3 className="font-serif text-xl">{faq.question}</h3><p className="mt-2 text-muted-foreground">{faq.answer}</p></article>)}</section>
+    <section className="mt-10"><h2 className="font-serif text-3xl">Related free image tools</h2><ul className="mt-4 grid gap-3 sm:grid-cols-2">{imageTools.filter(item=>item.path!==tool.path).map(item=><li key={item.path}><a href={item.path} className="block rounded-xl border border-border p-4 text-primary underline">{item.name} →</a></li>)}<li><a className="block rounded-xl border border-border p-4 text-primary underline" href="/image-compressor">Image compressor →</a></li></ul></section>
+    <section className="mt-10"><h2 className="font-serif text-3xl">Need custom design work?</h2><p className="mt-3 text-muted-foreground">Creative Skroll helps businesses prepare original artwork, social media campaigns and coordinated brand imagery.</p><a href="/services/social-media-design" className="mt-4 inline-block text-primary underline">Explore social media design services →</a></section>
+  </main><SiteFooter/></>;
+}
