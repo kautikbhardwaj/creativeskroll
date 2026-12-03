@@ -1,0 +1,32 @@
+// Only anonymous, allowlisted click categories; never read or persist enquiry text,
+// file contents, client identifiers, query strings or request headers.
+const events = new Set(['whatsapp','enquiry_link']);
+const sections = new Set(['home','services','portfolio','tools','journal','contact','other']);
+export async function onRequestPost({request,env}) {
+  const headers = {'Cache-Control':'no-store','X-Content-Type-Options':'nosniff'};
+  const result = status => new Response(null,{status,headers});
+  const origin = new URL(request.url).origin;
+  if (request.headers.get('Origin') !== origin) return result(403);
+  if (request.headers.get('Content-Type') !== 'text/plain;charset=UTF-8') return result(415);
+  if (!request.body) return result(400);
+  // Bound the amount read even when Content-Length is absent or untrusted.
+  const reader = request.body.getReader();
+  let bytes = new Uint8Array(0);
+  try {
+    for (;;) {
+      const {done,value} = await reader.read();
+      if (done) break;
+      if (bytes.length + value.length > 64) { await reader.cancel(); return result(413); }
+      const next = new Uint8Array(bytes.length+value.length);
+      next.set(bytes); next.set(value,bytes.length); bytes=next;
+    }
+  } catch { return result(400); }
+  const parts = new TextDecoder().decode(bytes).split(':');
+  if (parts.length !== 2 || !events.has(parts[0]) || !sections.has(parts[1])) return result(400);
+  if (!env?.CONVERSIONS) return result(503);
+  try {
+    env.CONVERSIONS.writeDataPoint({indexes:[parts[0]],blobs:parts,doubles:[1]});
+    return result(204);
+  } catch { return result(503); }
+}
+export function onRequestGet(){return new Response(null,{status:405,headers:{Allow:'POST','Cache-Control':'no-store'}});}

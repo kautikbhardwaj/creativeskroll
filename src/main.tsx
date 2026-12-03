@@ -14,6 +14,9 @@ import { createRoot } from "react-dom/client";
 import { RouterProvider } from "@tanstack/react-router";
 import { makeRouter } from "./router";
 
+import { installConversionEvents } from "./lib/conversion-events";
+
+installConversionEvents();
 const router = makeRouter();
 const rootEl = document.getElementById("root")!;
 // Load the matched route before replacing the static markup, to avoid a blank

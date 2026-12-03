@@ -124,6 +124,7 @@ class GeneratedToolSeoTests(unittest.TestCase):
         '/color-contrast-checker', '/social-image-size-planner',
         '/image-format-converter', '/square-image-maker',
         '/reel-size-maker', '/bulk-image-resizer', '/image-resizer',
+        '/youtube-thumbnail-resizer', '/photo-signature-resizer',
     )
 
     def setUp(self):
@@ -138,6 +139,9 @@ class GeneratedToolSeoTests(unittest.TestCase):
         self.assertIsNotNone(directory, 'Missing standalone tool directory')
         hub = audit.Page(directory.read_text())
         self.assertTrue(set(self.tool_paths).issubset(hub.links), 'Tool directory omits a dedicated tool link')
+        home = audit.Page((self.dist / 'index.html').read_text())
+        self.assertIn('/tools', home.links, 'Homepage needs a crawlable tools hub link')
+        self.assertTrue({'/youtube-thumbnail-resizer', '/photo-signature-resizer'}.issubset(home.links), 'Homepage omits featured new tools')
         for path in self.tool_paths:
             with self.subTest(path=path):
                 self.assertIn(BASE + path, urls, 'Tool must be discoverable in sitemap')

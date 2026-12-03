@@ -1,4 +1,4 @@
-export type ImageToolMode = 'convert' | 'square' | 'reel' | 'bulk' | 'resize';
+export type ImageToolMode = 'convert' | 'square' | 'reel' | 'bulk' | 'resize' | 'youtube' | 'document';
 export type ImageToolInfo = { path: string; mode: ImageToolMode; name: string; title: string; description: string; intro: string; useCase: string; tips: string[]; faqs: { question: string; answer: string }[] };
 
 export const imageTools: ImageToolInfo[] = [
@@ -55,6 +55,30 @@ export const imageTools: ImageToolInfo[] = [
     faqs: [
       { question: 'Can I resize an image without losing its proportions?', answer: 'Yes. Use maximum-size mode to reduce its dimensions proportionally, or choose Fit entire image to preserve proportions within an exact-size canvas.' },
       { question: 'Can the image be made sharper by enlarging it?', answer: 'Enlargement creates more pixels but cannot restore real detail lost in a low-resolution original.' },
+    ],
+  },
+  {
+    path: '/youtube-thumbnail-resizer', mode: 'youtube', name: 'YouTube thumbnail resizer', title: 'Free YouTube Thumbnail Resizer (16:9) | Creative Skroll',
+    description: 'Resize artwork into a 16:9 thumbnail with 1280 × 720 or other standard landscape sizes. Crop or fit, preview and download privately.',
+    intro: 'Turn an existing photograph or graphic into a landscape 16:9 thumbnail. Select a target resolution, crop the centre to fill the frame or fit the full image with padding, then download the result. No sign-up or file upload is required.',
+    useCase: 'Resizing an original landscape image for a video thumbnail without stretching the subject.',
+    tips: ['Choose 1280 × 720 or another 16:9 canvas that suits your artwork.', 'Check how text and faces look in the preview after centre cropping.', 'Use a smaller output resolution or lower JPEG quality if your file exceeds your destination’s size limit.'],
+    faqs: [
+      { question: 'How do I resize a thumbnail to 16:9?', answer: 'Choose a photo, select a preset such as 1280 × 720, then choose Fill canvas to crop or Fit entire image to add padding without changing proportions.' },
+      { question: 'Will this tool create a thumbnail design for me?', answer: 'No. It resizes existing artwork and does not generate new graphics, text or video thumbnails.' },
+      { question: 'Does this tool guarantee YouTube accepts my thumbnail?', answer: 'No. Check YouTube’s current upload guidance, including file format and file size limits, before uploading. You can see dimensions and file size in your result.' },
+    ],
+  },
+  {
+    path: '/photo-signature-resizer', mode: 'document', name: 'Photo & signature resizer', title: 'Free Photo and Signature Resizer Online | Creative Skroll',
+    description: 'Resize an existing photo or signature image to exact pixel dimensions, with white padding and JPEG quality controls. No file upload.',
+    intro: 'Prepare an existing photograph or scanned signature for an application form. Enter the required width and height in pixels, choose a white or custom background, and preserve proportions or centre crop. Files stay on your device.',
+    useCase: 'Fitting a scanned signature into the pixel dimensions specified by a form while preserving the shape of the signature.',
+    tips: ['Read the form instructions and enter the exact dimensions specified there; no single size fits every form.', 'Choose Fit entire image so your signature is not clipped or distorted.', 'Check the downloaded file size and preview. Adjust JPEG quality manually as needed; exact kilobyte targets are not guaranteed.'],
+    faqs: [
+      { question: 'Can I resize my signature without changing its shape?', answer: 'Yes. Fit entire image preserves proportions while adding padding to fill the requested canvas. A white background is the default.' },
+      { question: 'What dimensions should my application photo or signature have?', answer: 'Each destination sets its own requirements. Use the width and height stated by your form rather than relying on the example dimensions in this tool.' },
+      { question: 'Can I resize a signature to an exact number of KB?', answer: 'You can lower the JPEG quality and check the resulting file size, but this editor does not automatically target an exact KB value or verify a form’s requirements.' },
     ],
   },
 ];

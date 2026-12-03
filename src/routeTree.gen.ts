@@ -9,6 +9,7 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as YoutubeThumbnailResizerRouteImport } from './routes/youtube-thumbnail-resizer'
 import { Route as ToolsRouteImport } from './routes/tools'
 import { Route as SquareImageMakerRouteImport } from './routes/square-image-maker'
 import { Route as SocialImageSizePlannerRouteImport } from './routes/social-image-size-planner'
@@ -16,6 +17,7 @@ import { Route as ReelSizeMakerRouteImport } from './routes/reel-size-maker'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as PricingRouteImport } from './routes/pricing'
 import { Route as PortfolioRouteImport } from './routes/portfolio'
+import { Route as PhotoSignatureResizerRouteImport } from './routes/photo-signature-resizer'
 import { Route as ImageResizerRouteImport } from './routes/image-resizer'
 import { Route as ImageFormatConverterRouteImport } from './routes/image-format-converter'
 import { Route as ImageCompressorRouteImport } from './routes/image-compressor'
@@ -41,6 +43,11 @@ import { Route as BlogLogoVsBrandIdentityRouteImport } from './routes/blog.logo-
 import { Route as BlogLogoDesignQuoteRouteImport } from './routes/blog.logo-design-quote'
 import { Route as BlogFashionBrandLaunchDesignRouteImport } from './routes/blog.fashion-brand-launch-design'
 
+const YoutubeThumbnailResizerRoute = YoutubeThumbnailResizerRouteImport.update({
+  id: '/youtube-thumbnail-resizer',
+  path: '/youtube-thumbnail-resizer',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ToolsRoute = ToolsRouteImport.update({
   id: '/tools',
   path: '/tools',
@@ -74,6 +81,11 @@ const PricingRoute = PricingRouteImport.update({
 const PortfolioRoute = PortfolioRouteImport.update({
   id: '/portfolio',
   path: '/portfolio',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PhotoSignatureResizerRoute = PhotoSignatureResizerRouteImport.update({
+  id: '/photo-signature-resizer',
+  path: '/photo-signature-resizer',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ImageResizerRoute = ImageResizerRouteImport.update({
@@ -214,6 +226,7 @@ export interface FileRoutesByFullPath {
   '/image-compressor': typeof ImageCompressorRoute
   '/image-format-converter': typeof ImageFormatConverterRoute
   '/image-resizer': typeof ImageResizerRoute
+  '/photo-signature-resizer': typeof PhotoSignatureResizerRoute
   '/portfolio': typeof PortfolioRouteWithChildren
   '/pricing': typeof PricingRoute
   '/privacy': typeof PrivacyRoute
@@ -221,6 +234,7 @@ export interface FileRoutesByFullPath {
   '/social-image-size-planner': typeof SocialImageSizePlannerRoute
   '/square-image-maker': typeof SquareImageMakerRoute
   '/tools': typeof ToolsRoute
+  '/youtube-thumbnail-resizer': typeof YoutubeThumbnailResizerRoute
   '/blog/fashion-brand-launch-design': typeof BlogFashionBrandLaunchDesignRoute
   '/blog/logo-design-quote': typeof BlogLogoDesignQuoteRoute
   '/blog/logo-vs-brand-identity': typeof BlogLogoVsBrandIdentityRoute
@@ -247,6 +261,7 @@ export interface FileRoutesByTo {
   '/image-compressor': typeof ImageCompressorRoute
   '/image-format-converter': typeof ImageFormatConverterRoute
   '/image-resizer': typeof ImageResizerRoute
+  '/photo-signature-resizer': typeof PhotoSignatureResizerRoute
   '/portfolio': typeof PortfolioRouteWithChildren
   '/pricing': typeof PricingRoute
   '/privacy': typeof PrivacyRoute
@@ -254,6 +269,7 @@ export interface FileRoutesByTo {
   '/social-image-size-planner': typeof SocialImageSizePlannerRoute
   '/square-image-maker': typeof SquareImageMakerRoute
   '/tools': typeof ToolsRoute
+  '/youtube-thumbnail-resizer': typeof YoutubeThumbnailResizerRoute
   '/blog/fashion-brand-launch-design': typeof BlogFashionBrandLaunchDesignRoute
   '/blog/logo-design-quote': typeof BlogLogoDesignQuoteRoute
   '/blog/logo-vs-brand-identity': typeof BlogLogoVsBrandIdentityRoute
@@ -281,6 +297,7 @@ export interface FileRoutesById {
   '/image-compressor': typeof ImageCompressorRoute
   '/image-format-converter': typeof ImageFormatConverterRoute
   '/image-resizer': typeof ImageResizerRoute
+  '/photo-signature-resizer': typeof PhotoSignatureResizerRoute
   '/portfolio': typeof PortfolioRouteWithChildren
   '/pricing': typeof PricingRoute
   '/privacy': typeof PrivacyRoute
@@ -288,6 +305,7 @@ export interface FileRoutesById {
   '/social-image-size-planner': typeof SocialImageSizePlannerRoute
   '/square-image-maker': typeof SquareImageMakerRoute
   '/tools': typeof ToolsRoute
+  '/youtube-thumbnail-resizer': typeof YoutubeThumbnailResizerRoute
   '/blog/fashion-brand-launch-design': typeof BlogFashionBrandLaunchDesignRoute
   '/blog/logo-design-quote': typeof BlogLogoDesignQuoteRoute
   '/blog/logo-vs-brand-identity': typeof BlogLogoVsBrandIdentityRoute
@@ -316,6 +334,7 @@ export interface FileRouteTypes {
     | '/image-compressor'
     | '/image-format-converter'
     | '/image-resizer'
+    | '/photo-signature-resizer'
     | '/portfolio'
     | '/pricing'
     | '/privacy'
@@ -323,6 +342,7 @@ export interface FileRouteTypes {
     | '/social-image-size-planner'
     | '/square-image-maker'
     | '/tools'
+    | '/youtube-thumbnail-resizer'
     | '/blog/fashion-brand-launch-design'
     | '/blog/logo-design-quote'
     | '/blog/logo-vs-brand-identity'
@@ -349,6 +369,7 @@ export interface FileRouteTypes {
     | '/image-compressor'
     | '/image-format-converter'
     | '/image-resizer'
+    | '/photo-signature-resizer'
     | '/portfolio'
     | '/pricing'
     | '/privacy'
@@ -356,6 +377,7 @@ export interface FileRouteTypes {
     | '/social-image-size-planner'
     | '/square-image-maker'
     | '/tools'
+    | '/youtube-thumbnail-resizer'
     | '/blog/fashion-brand-launch-design'
     | '/blog/logo-design-quote'
     | '/blog/logo-vs-brand-identity'
@@ -382,6 +404,7 @@ export interface FileRouteTypes {
     | '/image-compressor'
     | '/image-format-converter'
     | '/image-resizer'
+    | '/photo-signature-resizer'
     | '/portfolio'
     | '/pricing'
     | '/privacy'
@@ -389,6 +412,7 @@ export interface FileRouteTypes {
     | '/social-image-size-planner'
     | '/square-image-maker'
     | '/tools'
+    | '/youtube-thumbnail-resizer'
     | '/blog/fashion-brand-launch-design'
     | '/blog/logo-design-quote'
     | '/blog/logo-vs-brand-identity'
@@ -416,6 +440,7 @@ export interface RootRouteChildren {
   ImageCompressorRoute: typeof ImageCompressorRoute
   ImageFormatConverterRoute: typeof ImageFormatConverterRoute
   ImageResizerRoute: typeof ImageResizerRoute
+  PhotoSignatureResizerRoute: typeof PhotoSignatureResizerRoute
   PortfolioRoute: typeof PortfolioRouteWithChildren
   PricingRoute: typeof PricingRoute
   PrivacyRoute: typeof PrivacyRoute
@@ -423,6 +448,7 @@ export interface RootRouteChildren {
   SocialImageSizePlannerRoute: typeof SocialImageSizePlannerRoute
   SquareImageMakerRoute: typeof SquareImageMakerRoute
   ToolsRoute: typeof ToolsRoute
+  YoutubeThumbnailResizerRoute: typeof YoutubeThumbnailResizerRoute
   BlogFashionBrandLaunchDesignRoute: typeof BlogFashionBrandLaunchDesignRoute
   BlogLogoDesignQuoteRoute: typeof BlogLogoDesignQuoteRoute
   BlogLogoVsBrandIdentityRoute: typeof BlogLogoVsBrandIdentityRoute
@@ -439,6 +465,13 @@ export interface RootRouteChildren {
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/youtube-thumbnail-resizer': {
+      id: '/youtube-thumbnail-resizer'
+      path: '/youtube-thumbnail-resizer'
+      fullPath: '/youtube-thumbnail-resizer'
+      preLoaderRoute: typeof YoutubeThumbnailResizerRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/tools': {
       id: '/tools'
       path: '/tools'
@@ -486,6 +519,13 @@ declare module '@tanstack/react-router' {
       path: '/portfolio'
       fullPath: '/portfolio'
       preLoaderRoute: typeof PortfolioRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/photo-signature-resizer': {
+      id: '/photo-signature-resizer'
+      path: '/photo-signature-resizer'
+      fullPath: '/photo-signature-resizer'
+      preLoaderRoute: typeof PhotoSignatureResizerRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/image-resizer': {
@@ -683,6 +723,7 @@ const rootRouteChildren: RootRouteChildren = {
   ImageCompressorRoute: ImageCompressorRoute,
   ImageFormatConverterRoute: ImageFormatConverterRoute,
   ImageResizerRoute: ImageResizerRoute,
+  PhotoSignatureResizerRoute: PhotoSignatureResizerRoute,
   PortfolioRoute: PortfolioRouteWithChildren,
   PricingRoute: PricingRoute,
   PrivacyRoute: PrivacyRoute,
@@ -690,6 +731,7 @@ const rootRouteChildren: RootRouteChildren = {
   SocialImageSizePlannerRoute: SocialImageSizePlannerRoute,
   SquareImageMakerRoute: SquareImageMakerRoute,
   ToolsRoute: ToolsRoute,
+  YoutubeThumbnailResizerRoute: YoutubeThumbnailResizerRoute,
   BlogFashionBrandLaunchDesignRoute: BlogFashionBrandLaunchDesignRoute,
   BlogLogoDesignQuoteRoute: BlogLogoDesignQuoteRoute,
   BlogLogoVsBrandIdentityRoute: BlogLogoVsBrandIdentityRoute,

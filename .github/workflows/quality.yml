@@ -25,7 +25,9 @@ jobs:
       - name: Test audit logic
         run: python3 -m unittest discover -s scripts -p 'test_audit_site.py'
       - name: Test offline design utilities
-        run: node --experimental-strip-types --test scripts/test-design-math.mjs
+        run: node --experimental-strip-types --test scripts/test-design-math.mjs scripts/test-image-toolkit.mjs
+      - name: Test conversion event privacy and validation
+        run: node --experimental-strip-types --test scripts/test-conversion-events.mjs
       - name: Validate static website output
         run: python3 scripts/audit-site.py --dist dist --summary "$GITHUB_STEP_SUMMARY"
       - name: Check dependency advisory information

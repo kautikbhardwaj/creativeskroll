@@ -20,3 +20,11 @@ The domain remains registered at Hostinger. Registry expiry is 24 March 2027. Ve
 - Contrast and aspect-ratio tools use browser-local calculations. Contact service query values are allowlisted; invalid values are ignored.
 - Preserve originals when generating responsive previews. Review the new security headers on a real preview, including external motion embeds and WhatsApp navigation, before production.
 - GitHub write authorization is absent at this checkpoint. No production deploy, DNS change, credential rotation, billing change or external social publication has occurred.
+
+## Anonymous conversion events (Release 06)
+
+Cloudflare Pages Functions endpoint: /api/conversion. Only anonymous allowlisted event category and broad site section are accepted; no contact data, enquiry text, uploaded files, URLs, cookies or visitor identifiers are written to the dataset. The hosting provider still handles ordinary request metadata. GPC and DNT are honored by the client. Counts are approximate click events, not unique visitors or completed leads. Public endpoints can receive spoofed traffic, so do not use these as financial records. Static pages bypass the function through _routes.json.
+
+Deploy only after confirming Workers Free and Analytics Engine allowance; never upgrade. In Pages Settings > Bindings > Add > Analytics engine, set variable CONVERSIONS and dataset creativeskroll_conversions for each environment that is to collect events; redeploy. Without the binding the endpoint returns 503 and the normal navigation still works; no client retry. Verify with a controlled test event, then query only aggregate data by blob1 (event), blob2 (site section) using the owner-authorized SQL access. Do not create or expose API tokens in source. See https://developers.cloudflare.com/pages/functions/bindings/ and https://developers.cloudflare.com/analytics/analytics-engine/pricing/.
+
+Rollback: remove the binding or revert release. The click logger must not delay navigation or access input fields.

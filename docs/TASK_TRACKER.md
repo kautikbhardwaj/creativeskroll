@@ -82,3 +82,11 @@ No production changes, DNS changes, or payment commitments as of this checkpoint
 - [x] Live HTTP checks: all 17 historical soft-404 examples currently return 301 (three) or 404 (fourteen); Google validation started 3 December 2026. The proposed ten additional redirects remain unpublished.
 - [x] Live homepage contains the Cloudflare beacon; dashboard shows one page view and zero visits at initial verification.
 - [ ] Custom conversion events: Cloudflare Web Analytics does not support them (https://developers.cloudflare.com/web-analytics/faq/). Do not disguise page visits as enquiries. Evaluate a strictly free, privacy-preserving event collector separately; use aggregate manual lead counts meanwhile.
+
+## Release 06 — expanded tools and conversion instrumentation
+
+- [x] Implemented YouTube thumbnail and photo/signature resizers, browser-only, with automatic local temporary-result cleanup.
+- [x] Added home and directory links, unique route metadata, WebApplication schema and sitemap regression assertions.
+- [x] Implemented anonymous allowlisted CTA click instrumentation, with opt-out signals respected and no enquiry text, uploaded images or visitor identifiers recorded.
+- [ ] Preview, bind CONVERSIONS on Workers Free, verify aggregate events and deploy only after passing CI.
+- [ ] GitHub direct push still unavailable; combined preview includes pending legacy redirects.
