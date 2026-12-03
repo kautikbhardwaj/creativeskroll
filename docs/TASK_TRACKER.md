@@ -71,3 +71,14 @@ No production changes, DNS changes, or payment commitments as of this checkpoint
 - [ ] Deploy narrow analytics CSP compatibility update and privacy notice; verify beacon loads and collects visits without image uploads.
 - [ ] Investigate historical soft-404 exclusions (17) and crawled/not indexed (11) using current live statuses. No mass redirects.
 - [ ] Measure qualified conversions separately; Cloudflare traffic metrics alone do not prove leads or revenue.
+
+## Legacy indexing cleanup — 3 December 2026
+
+- [x] Search Console soft-404 report (30 November): inventoried 17 reported URLs, including three already covered by existing redirects.
+- [x] Added ten permanent redirects to closely related current content. Four obsolete URLs with no sufficiently close replacement remain genuine 404s: Mumbai and Delhi logo-designer city articles, how-to-choose-graphic-designer-india and graphic-designer-vs-canva-india. Do not redirect these indiscriminately.
+- [ ] Deploy and verify all seventeen live HTTP responses; then request Search Console validation.
+- [x] Analytics PR #2 merged into production branch; Cloudflare deployment 41b077c succeeded, privacy notice verified live. Collection still needs dashboard verification.
+
+- [x] Live HTTP checks: all 17 historical soft-404 examples currently return 301 (three) or 404 (fourteen); Google validation started 3 December 2026. The proposed ten additional redirects remain unpublished.
+- [x] Live homepage contains the Cloudflare beacon; dashboard shows one page view and zero visits at initial verification.
+- [ ] Custom conversion events: Cloudflare Web Analytics does not support them (https://developers.cloudflare.com/web-analytics/faq/). Do not disguise page visits as enquiries. Evaluate a strictly free, privacy-preserving event collector separately; use aggregate manual lead counts meanwhile.

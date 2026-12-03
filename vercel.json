@@ -80,6 +80,56 @@
       "source": "/services/motion-graphics-designer-india",
       "destination": "/services/motion-graphics",
       "permanent": true
+    },
+    {
+      "source": "/blog/social-media-design-packages-india",
+      "destination": "/services/social-media-design",
+      "permanent": true
+    },
+    {
+      "source": "/blog/social-media-design-packages-india-2026",
+      "destination": "/services/social-media-design",
+      "permanent": true
+    },
+    {
+      "source": "/blog/brand-identity-design-cost-india-2026",
+      "destination": "/pricing",
+      "permanent": true
+    },
+    {
+      "source": "/blog/brand-identity-for-startups-india",
+      "destination": "/blog/logo-vs-brand-identity",
+      "permanent": true
+    },
+    {
+      "source": "/blog/brand-identity-redesign-signs",
+      "destination": "/blog/logo-vs-brand-identity",
+      "permanent": true
+    },
+    {
+      "source": "/blog/logo-design-cost-jaipur-2026",
+      "destination": "/blog/logo-design-quote",
+      "permanent": true
+    },
+    {
+      "source": "/blog/restaurant-logo-design-cost-india-2026",
+      "destination": "/blog/logo-design-quote",
+      "permanent": true
+    },
+    {
+      "source": "/blog/instagram-design-tips-india-2026",
+      "destination": "/blog/social-media-design-consistency",
+      "permanent": true
+    },
+    {
+      "source": "/blog/youtube-thumbnail-design-tips",
+      "destination": "/services/youtube-thumbnail-design",
+      "permanent": true
+    },
+    {
+      "source": "/blog/motion-graphics-cost-india-2026",
+      "destination": "/services/motion-graphics",
+      "permanent": true
     }
   ]
 }
