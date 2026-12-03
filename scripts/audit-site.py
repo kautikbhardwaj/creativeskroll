@@ -263,6 +263,26 @@ def duplicates(pages: list[tuple[str, Page]], results: Results):
                     seen[key] = url
 
 
+def check_homepage_reachability(pages: list[tuple[str, Page]], base: str, results: Results):
+    """Detect sitemap-only URLs absent from the navigable, static link graph."""
+    by_url = {normalize(url): page for url, page in pages}
+    homepage = normalize(base)
+    if homepage not in by_url:
+        return  # sitemap and static document checks already flag a missing homepage
+    reachable: set[str] = set()
+    pending = [homepage]
+    while pending:
+        current = pending.pop()
+        if current in reachable:
+            continue
+        reachable.add(current)
+        targets = {normalize(urljoin(current, href)) for href in by_url[current].links}
+        pending.extend((targets & by_url.keys()) - reachable)
+    for url in sorted(by_url.keys() - reachable):
+        results.errors.append(f'{urlsplit(url).path}: sitemap URL not reachable via static links from the homepage.')
+    results.notes.append(f'Homepage link graph reaches {len(reachable)} of {len(by_url)} checked sitemap URLs.')
+
+
 def verify_build(dist: Path, base: str, results: Results):
     results.notes.append(f'Build directory: `{dist}`')
     try:
@@ -303,6 +323,7 @@ def verify_build(dist: Path, base: str, results: Results):
         if target in by_url and fragment not in by_url[target].ids:
             results.warnings.append(f'{source}: fragment #{fragment} not found in static document {urlsplit(target).path}.')
     duplicates(pages, results)
+    check_homepage_reachability(pages, base, results)
     results.notes.append(f'Checked {len(pages)} of {len(urls)} sitemap URLs, their internal links, and {len(checked_assets)} local HTML asset references.')
 
 

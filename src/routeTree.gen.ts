@@ -18,8 +18,10 @@ import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as PricingRouteImport } from './routes/pricing'
 import { Route as PortfolioRouteImport } from './routes/portfolio'
 import { Route as PhotoSignatureResizerRouteImport } from './routes/photo-signature-resizer'
+import { Route as ImageWatermarkMakerRouteImport } from './routes/image-watermark-maker'
 import { Route as ImageResizerRouteImport } from './routes/image-resizer'
 import { Route as ImageFormatConverterRouteImport } from './routes/image-format-converter'
+import { Route as ImageDpiCalculatorRouteImport } from './routes/image-dpi-calculator'
 import { Route as ImageCompressorRouteImport } from './routes/image-compressor'
 import { Route as FaqsRouteImport } from './routes/faqs'
 import { Route as ContactRouteImport } from './routes/contact'
@@ -88,6 +90,11 @@ const PhotoSignatureResizerRoute = PhotoSignatureResizerRouteImport.update({
   path: '/photo-signature-resizer',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ImageWatermarkMakerRoute = ImageWatermarkMakerRouteImport.update({
+  id: '/image-watermark-maker',
+  path: '/image-watermark-maker',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ImageResizerRoute = ImageResizerRouteImport.update({
   id: '/image-resizer',
   path: '/image-resizer',
@@ -96,6 +103,11 @@ const ImageResizerRoute = ImageResizerRouteImport.update({
 const ImageFormatConverterRoute = ImageFormatConverterRouteImport.update({
   id: '/image-format-converter',
   path: '/image-format-converter',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ImageDpiCalculatorRoute = ImageDpiCalculatorRouteImport.update({
+  id: '/image-dpi-calculator',
+  path: '/image-dpi-calculator',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ImageCompressorRoute = ImageCompressorRouteImport.update({
@@ -224,8 +236,10 @@ export interface FileRoutesByFullPath {
   '/contact': typeof ContactRoute
   '/faqs': typeof FaqsRoute
   '/image-compressor': typeof ImageCompressorRoute
+  '/image-dpi-calculator': typeof ImageDpiCalculatorRoute
   '/image-format-converter': typeof ImageFormatConverterRoute
   '/image-resizer': typeof ImageResizerRoute
+  '/image-watermark-maker': typeof ImageWatermarkMakerRoute
   '/photo-signature-resizer': typeof PhotoSignatureResizerRoute
   '/portfolio': typeof PortfolioRouteWithChildren
   '/pricing': typeof PricingRoute
@@ -259,8 +273,10 @@ export interface FileRoutesByTo {
   '/contact': typeof ContactRoute
   '/faqs': typeof FaqsRoute
   '/image-compressor': typeof ImageCompressorRoute
+  '/image-dpi-calculator': typeof ImageDpiCalculatorRoute
   '/image-format-converter': typeof ImageFormatConverterRoute
   '/image-resizer': typeof ImageResizerRoute
+  '/image-watermark-maker': typeof ImageWatermarkMakerRoute
   '/photo-signature-resizer': typeof PhotoSignatureResizerRoute
   '/portfolio': typeof PortfolioRouteWithChildren
   '/pricing': typeof PricingRoute
@@ -295,8 +311,10 @@ export interface FileRoutesById {
   '/contact': typeof ContactRoute
   '/faqs': typeof FaqsRoute
   '/image-compressor': typeof ImageCompressorRoute
+  '/image-dpi-calculator': typeof ImageDpiCalculatorRoute
   '/image-format-converter': typeof ImageFormatConverterRoute
   '/image-resizer': typeof ImageResizerRoute
+  '/image-watermark-maker': typeof ImageWatermarkMakerRoute
   '/photo-signature-resizer': typeof PhotoSignatureResizerRoute
   '/portfolio': typeof PortfolioRouteWithChildren
   '/pricing': typeof PricingRoute
@@ -332,8 +350,10 @@ export interface FileRouteTypes {
     | '/contact'
     | '/faqs'
     | '/image-compressor'
+    | '/image-dpi-calculator'
     | '/image-format-converter'
     | '/image-resizer'
+    | '/image-watermark-maker'
     | '/photo-signature-resizer'
     | '/portfolio'
     | '/pricing'
@@ -367,8 +387,10 @@ export interface FileRouteTypes {
     | '/contact'
     | '/faqs'
     | '/image-compressor'
+    | '/image-dpi-calculator'
     | '/image-format-converter'
     | '/image-resizer'
+    | '/image-watermark-maker'
     | '/photo-signature-resizer'
     | '/portfolio'
     | '/pricing'
@@ -402,8 +424,10 @@ export interface FileRouteTypes {
     | '/contact'
     | '/faqs'
     | '/image-compressor'
+    | '/image-dpi-calculator'
     | '/image-format-converter'
     | '/image-resizer'
+    | '/image-watermark-maker'
     | '/photo-signature-resizer'
     | '/portfolio'
     | '/pricing'
@@ -438,8 +462,10 @@ export interface RootRouteChildren {
   ContactRoute: typeof ContactRoute
   FaqsRoute: typeof FaqsRoute
   ImageCompressorRoute: typeof ImageCompressorRoute
+  ImageDpiCalculatorRoute: typeof ImageDpiCalculatorRoute
   ImageFormatConverterRoute: typeof ImageFormatConverterRoute
   ImageResizerRoute: typeof ImageResizerRoute
+  ImageWatermarkMakerRoute: typeof ImageWatermarkMakerRoute
   PhotoSignatureResizerRoute: typeof PhotoSignatureResizerRoute
   PortfolioRoute: typeof PortfolioRouteWithChildren
   PricingRoute: typeof PricingRoute
@@ -528,6 +554,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PhotoSignatureResizerRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/image-watermark-maker': {
+      id: '/image-watermark-maker'
+      path: '/image-watermark-maker'
+      fullPath: '/image-watermark-maker'
+      preLoaderRoute: typeof ImageWatermarkMakerRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/image-resizer': {
       id: '/image-resizer'
       path: '/image-resizer'
@@ -540,6 +573,13 @@ declare module '@tanstack/react-router' {
       path: '/image-format-converter'
       fullPath: '/image-format-converter'
       preLoaderRoute: typeof ImageFormatConverterRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/image-dpi-calculator': {
+      id: '/image-dpi-calculator'
+      path: '/image-dpi-calculator'
+      fullPath: '/image-dpi-calculator'
+      preLoaderRoute: typeof ImageDpiCalculatorRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/image-compressor': {
@@ -721,8 +761,10 @@ const rootRouteChildren: RootRouteChildren = {
   ContactRoute: ContactRoute,
   FaqsRoute: FaqsRoute,
   ImageCompressorRoute: ImageCompressorRoute,
+  ImageDpiCalculatorRoute: ImageDpiCalculatorRoute,
   ImageFormatConverterRoute: ImageFormatConverterRoute,
   ImageResizerRoute: ImageResizerRoute,
+  ImageWatermarkMakerRoute: ImageWatermarkMakerRoute,
   PhotoSignatureResizerRoute: PhotoSignatureResizerRoute,
   PortfolioRoute: PortfolioRouteWithChildren,
   PricingRoute: PricingRoute,
