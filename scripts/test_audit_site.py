@@ -51,6 +51,21 @@ class AuditTests(unittest.TestCase):
             (dist / 'index.html').write_text(html('/'))
             self.assertIsNone(audit.local_path(dist, BASE + '/not-rendered'))
 
+    def test_homepage_reachability_rejects_disconnected_cycle(self):
+        pages = [
+            (BASE + '/', audit.Page(html('/', body='<h1>Home</h1><a href="/about?ref=nav">About</a>'))),
+            (BASE + '/about', audit.Page(html('/about', body='<h1>About</h1><a href="/contact#main-content">Contact</a>'))),
+            (BASE + '/contact', audit.Page(html('/contact'))),
+            (BASE + '/orphan', audit.Page(html('/orphan', body='<h1>Orphan</h1><a href="/orphan-2">Second</a>'))),
+            (BASE + '/orphan-2', audit.Page(html('/orphan-2', body='<h1>Second</h1><a href="/orphan">First</a>'))),
+        ]
+        result = audit.Results()
+        audit.check_homepage_reachability(pages, BASE, result)
+        self.assertEqual(len(result.errors), 2, result.report())
+        self.assertTrue(any('/orphan:' in error for error in result.errors))
+        self.assertTrue(any('/orphan-2:' in error for error in result.errors))
+        self.assertIn('3 of 5', result.notes[0])
+
     def test_bad_metadata_is_flagged(self):
         result = audit.Results()
         audit.check_page(BASE + '/', '<title>Page</title><meta name="robots" content="noindex">', result)
