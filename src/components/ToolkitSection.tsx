@@ -1,4 +1,4 @@
-import { ArrowUpRight, ImageDown, RefreshCw, Square, Smartphone, Images, Maximize2, MonitorPlay, Signature, Palette, Contrast, Ruler } from 'lucide-react';
+import { ArrowUpRight, ImageDown, RefreshCw, Square, Smartphone, Images, Maximize2, MonitorPlay, Signature, Palette, Contrast, Ruler, Stamp, Printer } from 'lucide-react';
 
 const tools = [
   {href:'/image-compressor', title:'Image compressor', description:'Reduce image file size for quicker uploads and websites.', icon:ImageDown},
@@ -9,6 +9,8 @@ const tools = [
   {href:'/image-resizer', title:'Image resizer', description:'Resize an image to your chosen pixel dimensions.', icon:Maximize2},
   {href:'/youtube-thumbnail-resizer', title:'YouTube thumbnail resizer', description:'Resize a thumbnail image to a 16:9 canvas with fit or crop controls.', icon:MonitorPlay},
   {href:'/photo-signature-resizer', title:'Photo & signature resizer', description:'Prepare an existing photo or signature image to exact pixel dimensions.', icon:Signature},
+  {href:'/image-watermark-maker', title:'Image watermark maker', description:'Add a custom text watermark and download your image privately.', icon:Stamp},
+  {href:'/image-dpi-calculator', title:'Image DPI & print pixel calculator', description:'Calculate print pixel dimensions, effective PPI and aspect ratios.', icon:Printer},
   {href:'/color-palette-generator', title:'Colour palette generator', description:'Generate coordinated brand colours and copy HEX codes.', icon:Palette},
   {href:'/color-contrast-checker', title:'Colour contrast checker', description:'Check text and background colours against WCAG thresholds.', icon:Contrast},
   {href:'/social-image-size-planner', title:'Social image size planner', description:'Calculate dimensions for common social aspect ratios.', icon:Ruler},
