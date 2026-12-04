@@ -1,6 +1,6 @@
-// Anonymous, exact allowlist pageviews. No IP, user-agent, full referrer,
-// dynamic URL, query, file or persistent identifier is stored.
-import {recordPageview} from '../_shared/admin-data.js';
+// Exact allowlist pageviews. Optional detailed logging requires affirmative
+// visitor choice; full IP and approximate city/state come from the edge only.
+import {recordPageview,VISIT_SOURCES,validVisitIp} from '../_shared/admin-data.js';
 export const PAGEVIEW_PATHS = new Set([
   '/','/about','/agency-partnerships','/aspect-ratio-calculator',
   '/blog','/blog/design-file-handover-checklist','/blog/fashion-brand-launch-design','/blog/logo-design-quote',
@@ -24,6 +24,7 @@ const browsers=new Set(['chrome','safari','firefox','edge','opera','other','unkn
 const systems=new Set(['windows','macos','android','ios','linux','chromeos','other','unknown']);
 const referrers=new Set(['direct','internal','search','social','other','unknown']);
 const fields=['path','device','browser','system','referrer'];
+const visitFields=[...fields,'detailConsent','source'];
 const maxBytes=512;
 export async function onRequestPost({request,env}) {
   const headers={'Cache-Control':'no-store','X-Content-Type-Options':'nosniff'};
@@ -47,14 +48,25 @@ export async function onRequestPost({request,env}) {
   }catch{return result(400);}
   let data;
   try{data=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(bytes));}catch{return result(400);}
-  if(!data||typeof data!=='object'||Array.isArray(data)||Object.keys(data).length!==fields.length||!fields.every(field=>Object.hasOwn(data,field)))return result(400);
+  if(!data||typeof data!=='object'||Array.isArray(data))return result(400);
+  const extended=Object.hasOwn(data,'detailConsent')||Object.hasOwn(data,'source');
+  const expected=extended?visitFields:fields;
+  if(Object.keys(data).length!==expected.length||!expected.every(field=>Object.hasOwn(data,field)))return result(400);
+  if(extended&&(typeof data.detailConsent!=='boolean'||!VISIT_SOURCES.has(data.source)))return result(400);
   const {path,device,browser,system,referrer}=data;
   if(!PAGEVIEW_PATHS.has(path)||!devices.has(device)||!browsers.has(browser)||!systems.has(system)||!referrers.has(referrer))return result(400);
   if(!env?.ADMIN_DB)return result(503);
   const cfCountry=request.cf?.country;
   const country=typeof cfCountry==='string'&&/^[A-Z]{2}$/.test(cfCountry)?cfCountry:'unknown';
   try{
-    await recordPageview(env,{path,device,browser,system,referrer,country});
+    const consent=extended&&data.detailConsent===true;
+    const edge=request.cf;
+    // Ignore client-submitted IP/location and X-Forwarded-For. Only direct
+    // Cloudflare edge metadata is used, and only when the visitor opted in.
+    const details=extended?{consent,source:data.source,
+      ip:consent&&edge?(validVisitIp(request.headers.get('CF-Connecting-IPv6'))||validVisitIp(request.headers.get('CF-Connecting-IP'))):null,
+      city:consent?edge?.city:null,region:consent?edge?.region:null}:undefined;
+    await recordPageview(env,{path,device,browser,system,referrer,country},details);
     return result(204);
   }catch{return result(503);}
 }
