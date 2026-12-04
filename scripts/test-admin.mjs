@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {DatabaseSync} from 'node:sqlite';
 import {authStatus,login,signOut,sessionValid,checkKey} from '../functions/_shared/admin-auth.js';
 import {recordPageview,recordConversion,readStats,statsFilter} from '../functions/_shared/admin-data.js';
+import {normalizeStats,sortActivity,makeCsv} from '../public/admin-dashboard.js';
 import {onRequest as statsEndpoint} from '../functions/api/admin/stats.js';
 // Exercise the actual SQLite DDL, upsert, prepared statements, reporting and
 // session lifecycle. All identities and keys below are synthetic test fixtures.
@@ -99,9 +100,29 @@ test('real database aggregates report counts and device/date filters, not indivi
     assert.equal(all.daily.length,7);assert.equal(all.daily.at(-1).pageviews,3);
     assert.deepEqual(all.countries,[{label:'IN',count:2},{label:'US',count:1}]);
     assert.deepEqual(all.tools,[{label:'image-compressor',count:1}]);
+    assert.deepEqual(all.overview,{total:3,today:3,week:3,countries:2});
+    assert.equal(all.activityRows,2);assert.equal(all.activity.length,2);
+    assert.equal(all.activity.reduce((sum,row)=>sum+row.count,0),3);
+    assert.deepEqual(Object.keys(all.activity[0]),['day','country','device','browser','system','referrer','page','count']);
+    const normalized=normalizeStats(all,7,'all');
+    assert.equal(sortActivity(normalized.activity,'safari','count','desc').length,1);
+    assert.equal(sortActivity(normalized.activity,'','count','desc')[0].count,2);
+    assert.equal(sortActivity(normalized.activity,'','count','asc')[0].count,1);
+    assert.match(makeCsv(normalized),/activity_utc/);
+    assert.match(makeCsv(normalized),/overview_all_devices/);
+    assert.match(makeCsv(normalized),/image-compressor/);
+    assert.throws(()=>normalizeStats({...all,overview:null},7,'all'));
+    assert.throws(()=>normalizeStats({...all,activity:[{...all.activity[0],day:'not a date'}]},7,'all'));
     const mobile=await readStats(f.env,{days:1,device:'mobile'});
     assert.deepEqual(mobile.totals,{pageviews:1,whatsapp:0,enquiryLinks:0,downloads:1});
     assert.deepEqual(mobile.pages,[{label:'/image-compressor',count:1}]);
+    assert.equal(mobile.activity.length,1);assert.equal(mobile.activity[0].device,'mobile');
+    assert.deepEqual(mobile.overview,all.overview);
+    // All-time overview is not incorrectly limited to the selected report.
+    f.sql.prepare("INSERT INTO admin_events(day,kind,category,device,browser,system,referrer,country,count) VALUES(?,?,?,?,?,?,?,?,?)").run('2020-01-01','pageview','/','desktop','chrome','windows','direct','unknown',4);
+    const extended=await readStats(f.env,{days:7,device:'all'});
+    assert.deepEqual(extended.overview,{total:7,today:3,week:3,countries:2});
+    assert.equal(extended.totals.pageviews,3);
     const older=await readStats(f.env,{days:7,device:'all'},Date.now()-86400000);
     assert.equal(older.totals.pageviews,0);
     const columns=f.sql.prepare('PRAGMA table_info(admin_events)').all().map(r=>r.name);

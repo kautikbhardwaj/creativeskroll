@@ -2,6 +2,8 @@
 const metricKeys = ['pageviews', 'whatsapp', 'enquiryLinks', 'downloads'];
 const breakdownKeys = ['pages', 'tools', 'countries', 'referrers', 'devices', 'browsers', 'systems'];
 const categoryLabels = {pages:'Pages',tools:'Tools',countries:'Countries',referrers:'Referrers',devices:'Devices',browsers:'Browsers',systems:'Operating systems'};
+const activityKeys=['day','country','device','browser','system','referrer','page','count'];
+const overviewKeys=['total','today','week','countries'];
 const validDays = [1,7,30,90];
 const validDevices = ['all','desktop','mobile','tablet','unknown'];
 const formatNumber = value => value.toLocaleString('en-IN');
@@ -34,7 +36,13 @@ export function normalizeStats(data, requestedDays, requestedDevice) {
     });
   }
   const startedAt = typeof data.startedAt === 'string' && Number.isFinite(Date.parse(data.startedAt)) ? data.startedAt : null;
-  return {days:data.days,device:data.device,startedAt,totals:readCounts(data.totals),daily,...groups};
+  if(!isObject(data.overview)||!overviewKeys.every(key=>isCount(data.overview[key])))throw new Error('Missing overview');
+  if(!Array.isArray(data.activity)||data.activity.length>1000||!isCount(data.activityRows)||data.activityRows<data.activity.length)throw new Error('Invalid activity rows');
+  const activity=data.activity.map(row=>{
+    if(!isObject(row)||!isDay(row.day)||!isCount(row.count)||!activityKeys.slice(1,-1).every(key=>typeof row[key]==='string'&&row[key].length<=200))throw new Error('Invalid activity row');
+    return Object.fromEntries(activityKeys.map(key=>[key,row[key]]));
+  });
+  return {days:data.days,device:data.device,startedAt,totals:readCounts(data.totals),daily,...groups,overview:Object.fromEntries(overviewKeys.map(key=>[key,data.overview[key]])),activity,activityRows:data.activityRows};
 }
 export function sortBreakdown(rows, query, mode) {
   const term = query.trim().toLocaleLowerCase();
@@ -46,6 +54,14 @@ export function sortBreakdown(rows, query, mode) {
     return b.count-a.count||alphabetical;
   });
 }
+export function sortActivity(rows,query,key='day',direction='desc'){
+  if(!activityKeys.includes(key)||!['asc','desc'].includes(direction))throw new Error('Invalid activity sort');
+  const term=query.trim().toLocaleLowerCase();
+  return rows.filter(row=>activityKeys.some(k=>String(row[k]).toLocaleLowerCase().includes(term))).sort((a,b)=>{
+    const order=key==='count'?a.count-b.count:String(a[key]).localeCompare(String(b[key]));
+    return (direction==='asc'?order:-order)||b.day.localeCompare(a.day);
+  });
+}
 function csvCell(value) {
   let text=String(value??'');
   // Spreadsheet formula protection also covers leading whitespace and control chars.
@@ -53,12 +69,15 @@ function csvCell(value) {
   return '"'+text.replace(/"/g,'""')+'"';
 }
 export function makeCsv(stats) {
-  const rows=[['section','label','pageviews','whatsapp_clicks','enquiry_link_clicks','download_events','count','days','device','tracking_start_utc']];
+  const rows=[['section','label','pageviews','whatsapp_clicks','enquiry_link_clicks','download_events','count','days','device','tracking_start_utc','country','browser','os','referrer','page']];
   const row=(section,label,counts,count)=>[section,label,...metricKeys.map(key=>counts?.[key]??''),count??'',stats.days,stats.device,stats.startedAt??''];
-  rows.push(row('totals','All recorded events',stats.totals,null));
+  rows.push(row('totals','Selected recorded events',stats.totals,null));
+  for(const key of overviewKeys)rows.push(row('overview_all_devices',key,null,stats.overview[key]));
+  rows.push(row('activity_metadata','Available grouped rows (up to 1000 included)',null,stats.activityRows));
+  for(const item of stats.activity)rows.push(['activity_utc',item.day,item.count,'','','','',stats.days,item.device,stats.startedAt??'',item.country,item.browser,item.system,item.referrer,item.page]);
   for(const day of stats.daily) rows.push(row('daily_utc',day.day,day,null));
   for(const key of breakdownKeys) for(const item of sortBreakdown(stats[key],'','count-desc')) rows.push(row(key,item.label,null,item.count));
-  return '\uFEFF'+rows.map(values=>values.map(csvCell).join(',')).join('\r\n')+'\r\n';
+  return '\uFEFF'+rows.map(values=>Array.from({length:rows[0].length},(_,i)=>csvCell(values[i])).join(',')).join('\r\n')+'\r\n';
 }
 function init(){
   const $=id=>document.getElementById(id);
@@ -66,6 +85,8 @@ function init(){
   const usernameInput=$('admin-username'), passwordInput=$('admin-password'), passwordFields=$('password-fields'), keyFields=$('key-fields'), resetButton=$('reset-password'), resetHint=$('reset-hint');
   const statusAccess=$('access-status'), statusStats=$('stats-status'), statsContent=$('stats-content');
   const days=$('days'), device=$('device'), breakdown=$('breakdown'), search=$('search'), sort=$('sort');
+  const activitySearch=$('activity-search'),activitySortButtons=[...document.querySelectorAll('[data-activity-sort]')],deviceButtons=[...document.querySelectorAll('[data-device]')];
+  let activitySort='day',activityDirection='desc';
   let authMode='key';
   let currentStats=null, statsRequest=null, authGeneration=0, authBusy=false, authenticated=false, csvUrl=null, csvTimer=null;
   const text=(el,value)=>{el.textContent=value;};
@@ -76,12 +97,16 @@ function init(){
     cancelStats();revokeCsv();currentStats=null;statsContent.hidden=true;exportButton.disabled=true;
     refresh.disabled=false;
     for(const key of metricKeys)text($('total-'+key),'—');
+    for(const key of overviewKeys)text($('stat-'+key),'—');
+    for(const id of ['top-countries-list','top-referrers-list'])text($(id),'—');
+    $('visitors-tbody').replaceChildren();$('visitors-table').hidden=false;$('empty-state').hidden=true;text($('result-count'),'');
+    text($('last-updated'),'');
     $('daily-body').replaceChildren();$('breakdown-body').replaceChildren();
     text($('report-period'),'');text($('tracking-start'),'');text($('breakdown-meta'),'');search.value='';
     $('daily-empty').hidden=true;$('breakdown-empty').hidden=true;
   }
   function showAccess(message,{canLogin=false,canRetry=false,signOutPending=false,error=false}={}){
-    authenticated=false;clearStats();dashboard.hidden=true;access.hidden=false;
+    authenticated=false;clearStats();activitySearch.value='';dashboard.hidden=true;access.hidden=false;
     keyInput.value='';passwordInput.value='';login.hidden=!canLogin;loginButton.disabled=!canLogin;
     const usePassword=authMode==='password';
     keyFields.hidden=usePassword;keyInput.disabled=usePassword;keyInput.required=!usePassword;
@@ -89,7 +114,8 @@ function init(){
     usernameInput.required=usePassword;passwordInput.required=usePassword;
     resetButton.hidden=!usePassword;resetButton.disabled=!usePassword||!canLogin;resetHint.hidden=!usePassword;
     retry.hidden=!canRetry;retry.disabled=false;
-    logout.hidden=!signOutPending;logout.disabled=false;
+    logout.hidden=true;logout.disabled=false;
+    document.body.classList.toggle('signout-pending',signOutPending);
     notice(statusAccess,message,error);
   }
   function rowCell(value,header=false){
@@ -117,8 +143,44 @@ function init(){
     text($('breakdown-meta'),`Showing ${formatNumber(visible.length)} of ${formatNumber(all.length)} returned labels · ${category==='tools'?'Download events':'Pageview events'}. Relative bars use the highest count in this category.`);
     $('breakdown-empty').hidden=visible.length!==0;
   }
+  function drawTop(id,rows){
+    const target=$(id),fragment=document.createDocumentFragment();
+    if(!rows.length){text(target,'No recorded activity in this view.');return;}
+    const max=Math.max(1,...rows.map(row=>row.count));
+    for(const item of rows.slice(0,5)){
+      const line=document.createElement('div');line.className='top-item';
+      const label=document.createElement('span'),count=document.createElement('span');
+      label.className='top-item-label';count.className='top-item-count';
+      text(label,item.label||'Unknown');text(count,formatNumber(item.count));line.append(label,count);
+      const meter=document.createElement('meter');meter.min=0;meter.max=max;meter.value=item.count;meter.setAttribute('aria-label',item.label+': '+item.count);
+      fragment.append(line,meter);
+    }
+    target.replaceChildren(fragment);
+  }
+  function drawActivity(){
+    if(!authenticated||!currentStats)return;
+    const rows=sortActivity(currentStats.activity,activitySearch.value,activitySort,activityDirection);
+    const fragment=document.createDocumentFragment();
+    for(const item of rows){
+      const tr=document.createElement('tr');
+      for(const key of activityKeys){const td=rowCell(key==='count'?formatNumber(item.count):item[key]);if(key==='count')td.className='numeric';tr.append(td);}
+      fragment.append(tr);
+    }
+    $('visitors-tbody').replaceChildren(fragment);$('visitors-table').hidden=rows.length===0;$('empty-state').hidden=rows.length!==0;
+    text($('result-count'),`${formatNumber(rows.length)} of ${formatNumber(currentStats.activityRows)} grouped rows${currentStats.activityRows>1000?' (latest 1,000 loaded)':''}`);
+    for(const button of activitySortButtons){const th=button.closest('th');if(button.dataset.activitySort===activitySort)th.setAttribute('aria-sort',activityDirection==='asc'?'ascending':'descending');else th.removeAttribute('aria-sort');}
+  }
+  function syncFilters(){
+    for(const button of deviceButtons){const active=button.dataset.device===device.value;button.classList.toggle('active',active);button.setAttribute('aria-pressed',String(active));}
+    const today=days.value==='1';$('filter-today').classList.toggle('active',today);$('filter-today').setAttribute('aria-pressed',String(today));
+  }
   function drawStats(stats){
     for(const key of metricKeys)text($('total-'+key),formatNumber(stats.totals[key]));
+    for(const key of overviewKeys)text($('stat-'+key),formatNumber(stats.overview[key]));
+    text($('stat-date'),`${new Date().toISOString().slice(0,10)} UTC`);
+    text($('last-updated'),'Updated just now');
+    drawTop('top-countries-list',stats.countries);drawTop('top-referrers-list',stats.referrers);
+    drawActivity();
     text($('report-period'),`${stats.days===1?'Today (UTC)':`Last ${stats.days} days (UTC)`} · ${stats.device==='all'?'All devices':stats.device} · Updated just now`);
     text($('tracking-start'),stats.startedAt?`Tracking began: ${new Date(stats.startedAt).toISOString().slice(0,10)} UTC`:'Tracking start date was not reported.');
     const fragment=document.createDocumentFragment();
@@ -156,7 +218,7 @@ function init(){
     }finally{if(statsRequest===controller){statsRequest=null;refresh.disabled=false;}}
   }
   function showDashboard(){
-    authenticated=true;keyInput.value='';passwordInput.value='';access.hidden=true;dashboard.hidden=false;logout.hidden=false;logout.disabled=false;
+    authenticated=true;document.body.classList.remove('signout-pending');keyInput.value='';passwordInput.value='';access.hidden=true;dashboard.hidden=false;logout.hidden=false;logout.disabled=false;syncFilters();
     const heading=$('dashboard-heading');heading.tabIndex=-1;heading.focus();
     void loadStats();
   }
@@ -221,7 +283,7 @@ function init(){
     finally{if(operation===authGeneration){authBusy=false;loginButton.disabled=false;resetButton.disabled=false;}}
   });
   retry.addEventListener('click',()=>{if(!authBusy)void checkSession();});
-  logout.addEventListener('click',async ()=>{
+  async function performLogout(){
     if(authBusy)return;
     const operation=++authGeneration;authBusy=true;
     showAccess('Signing out securely…',{signOutPending:true});logout.disabled=true;
@@ -233,12 +295,18 @@ function init(){
     }catch{
       if(operation===authGeneration)showAccess('Local report cleared, but server sign-out could not be confirmed. Please retry sign-out.',{signOutPending:true,error:true});
     }finally{if(operation===authGeneration){authBusy=false;logout.disabled=false;}}
-  });
+  }
+  logout.addEventListener('click',performLogout);
+  $('retry-logout').addEventListener('click',performLogout);
   $('filters').addEventListener('submit',e=>{e.preventDefault();void loadStats();});
   refresh.addEventListener('click',()=>void loadStats());
   for(const filter of [days,device])filter.addEventListener('change',()=>{
-    if(authenticated){clearStats();notice(statusStats,'Apply filters to load the selected report.');}
+    if(authenticated){syncFilters();void loadStats();}
   });
+  for(const button of deviceButtons)button.addEventListener('click',()=>{device.value=button.dataset.device;syncFilters();void loadStats();});
+  $('filter-today').addEventListener('click',()=>{days.value=days.value==='1'?'30':'1';device.value='all';syncFilters();void loadStats();});
+  activitySearch.addEventListener('input',drawActivity);
+  for(const button of activitySortButtons)button.addEventListener('click',()=>{const key=button.dataset.activitySort;activityDirection=key===activitySort&&activityDirection==='desc'?'asc':'desc';activitySort=key;drawActivity();});
   breakdown.addEventListener('change',()=>{search.value='';drawBreakdown();});
   search.addEventListener('input',drawBreakdown);sort.addEventListener('change',drawBreakdown);
   exportButton.addEventListener('click',()=>{

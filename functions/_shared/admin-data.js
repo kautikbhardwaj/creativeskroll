@@ -86,7 +86,17 @@ export async function readStats(env,{days,device},now=Date.now()) {
     list('pageview','country'), list('pageview','referrer'), list('pageview','category'),
     list('pageview','device'), list('pageview','browser'), list('pageview','system'),
     list('tool_download','category'),
-    db.prepare('SELECT MIN(day) AS startedAt FROM admin_events')
+    db.prepare('SELECT MIN(day) AS startedAt FROM admin_events'),
+    // Preserve original overview cards; counts are pageviews (not unique people).
+    db.prepare(`SELECT COALESCE(SUM(count),0) AS total,
+      COALESCE(SUM(CASE WHEN day=? THEN count ELSE 0 END),0) AS today,
+      COALESCE(SUM(CASE WHEN day>=? THEN count ELSE 0 END),0) AS week,
+      COUNT(DISTINCT CASE WHEN country!='unknown' THEN country END) AS countries
+      FROM admin_events WHERE kind='pageview' AND day<=?`).bind(end,utcDay(now-6*86400000),end),
+    q(`SELECT day,country,device,browser,system,referrer,category AS page,count
+      FROM admin_events WHERE ${base} AND kind='pageview'
+      ORDER BY day DESC,count DESC,country,device,browser,system,referrer,category LIMIT 1000`),
+    q(`SELECT COUNT(*) AS rows FROM admin_events WHERE ${base} AND kind='pageview'`)
   ];
   const data = await db.batch(queries);
   const result = (i)=>Array.isArray(data[i]?.results)?data[i].results:[];
@@ -100,5 +110,9 @@ export async function readStats(env,{days,device},now=Date.now()) {
   }
   const breakdown = (index)=>result(index).filter(row=>typeof row.label==='string').map(row=>({label:row.label,count:number(row.count)}));
   const startedAt=result(8)[0]?.startedAt;
-  return {days,device,startedAt:typeof startedAt==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(startedAt)?startedAt:null,totals,daily:[...dayMap.values()],countries:breakdown(1),referrers:breakdown(2),pages:breakdown(3),devices:breakdown(4),browsers:breakdown(5),systems:breakdown(6),tools:breakdown(7)};
+  const rawOverview=result(9)[0]||{};
+  const overview={total:number(rawOverview.total),today:number(rawOverview.today),week:number(rawOverview.week),countries:number(rawOverview.countries)};
+  const activity=result(10).map(row=>({day:row.day,country:row.country,device:row.device,browser:row.browser,system:row.system,referrer:row.referrer,page:row.page,count:number(row.count)}));
+  const activityRows=number(result(11)[0]?.rows);
+  return {overview,activity,activityRows,days,device,startedAt:typeof startedAt==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(startedAt)?startedAt:null,totals,daily:[...dayMap.values()],countries:breakdown(1),referrers:breakdown(2),pages:breakdown(3),devices:breakdown(4),browsers:breakdown(5),systems:breakdown(6),tools:breakdown(7)};
 }
