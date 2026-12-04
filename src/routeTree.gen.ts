@@ -13,6 +13,7 @@ import { Route as YoutubeThumbnailResizerRouteImport } from './routes/youtube-th
 import { Route as ToolsRouteImport } from './routes/tools'
 import { Route as SquareImageMakerRouteImport } from './routes/square-image-maker'
 import { Route as SocialImageSizePlannerRouteImport } from './routes/social-image-size-planner'
+import { Route as SocialBannerMakerRouteImport } from './routes/social-banner-maker'
 import { Route as ReelSizeMakerRouteImport } from './routes/reel-size-maker'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as PricingRouteImport } from './routes/pricing'
@@ -22,6 +23,7 @@ import { Route as PhotoCollageMakerRouteImport } from './routes/photo-collage-ma
 import { Route as ImageWatermarkMakerRouteImport } from './routes/image-watermark-maker'
 import { Route as ImageToPdfRouteImport } from './routes/image-to-pdf'
 import { Route as ImageResizerRouteImport } from './routes/image-resizer'
+import { Route as ImageGrayscaleConverterRouteImport } from './routes/image-grayscale-converter'
 import { Route as ImageFormatConverterRouteImport } from './routes/image-format-converter'
 import { Route as ImageDpiCalculatorRouteImport } from './routes/image-dpi-calculator'
 import { Route as ImageCropperRouteImport } from './routes/image-cropper'
@@ -36,7 +38,10 @@ import { Route as ContactRouteImport } from './routes/contact'
 import { Route as ColorPaletteGeneratorRouteImport } from './routes/color-palette-generator'
 import { Route as ColorContrastCheckerRouteImport } from './routes/color-contrast-checker'
 import { Route as ColorCodeConverterRouteImport } from './routes/color-code-converter'
+import { Route as BusinessCardMakerRouteImport } from './routes/business-card-maker'
 import { Route as BulkImageResizerRouteImport } from './routes/bulk-image-resizer'
+import { Route as BulkImageFormatConverterRouteImport } from './routes/bulk-image-format-converter'
+import { Route as BulkImageCompressorRouteImport } from './routes/bulk-image-compressor'
 import { Route as AspectRatioCalculatorRouteImport } from './routes/aspect-ratio-calculator'
 import { Route as AgencyPartnershipsRouteImport } from './routes/agency-partnerships'
 import { Route as AboutRouteImport } from './routes/about'
@@ -73,6 +78,11 @@ const SquareImageMakerRoute = SquareImageMakerRouteImport.update({
 const SocialImageSizePlannerRoute = SocialImageSizePlannerRouteImport.update({
   id: '/social-image-size-planner',
   path: '/social-image-size-planner',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SocialBannerMakerRoute = SocialBannerMakerRouteImport.update({
+  id: '/social-banner-maker',
+  path: '/social-banner-maker',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ReelSizeMakerRoute = ReelSizeMakerRouteImport.update({
@@ -118,6 +128,11 @@ const ImageToPdfRoute = ImageToPdfRouteImport.update({
 const ImageResizerRoute = ImageResizerRouteImport.update({
   id: '/image-resizer',
   path: '/image-resizer',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ImageGrayscaleConverterRoute = ImageGrayscaleConverterRouteImport.update({
+  id: '/image-grayscale-converter',
+  path: '/image-grayscale-converter',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ImageFormatConverterRoute = ImageFormatConverterRouteImport.update({
@@ -190,9 +205,25 @@ const ColorCodeConverterRoute = ColorCodeConverterRouteImport.update({
   path: '/color-code-converter',
   getParentRoute: () => rootRouteImport,
 } as any)
+const BusinessCardMakerRoute = BusinessCardMakerRouteImport.update({
+  id: '/business-card-maker',
+  path: '/business-card-maker',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const BulkImageResizerRoute = BulkImageResizerRouteImport.update({
   id: '/bulk-image-resizer',
   path: '/bulk-image-resizer',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BulkImageFormatConverterRoute =
+  BulkImageFormatConverterRouteImport.update({
+    id: '/bulk-image-format-converter',
+    path: '/bulk-image-format-converter',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const BulkImageCompressorRoute = BulkImageCompressorRouteImport.update({
+  id: '/bulk-image-compressor',
+  path: '/bulk-image-compressor',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AspectRatioCalculatorRoute = AspectRatioCalculatorRouteImport.update({
@@ -291,7 +322,10 @@ export interface FileRoutesByFullPath {
   '/about': typeof AboutRoute
   '/agency-partnerships': typeof AgencyPartnershipsRoute
   '/aspect-ratio-calculator': typeof AspectRatioCalculatorRoute
+  '/bulk-image-compressor': typeof BulkImageCompressorRoute
+  '/bulk-image-format-converter': typeof BulkImageFormatConverterRoute
   '/bulk-image-resizer': typeof BulkImageResizerRoute
+  '/business-card-maker': typeof BusinessCardMakerRoute
   '/color-code-converter': typeof ColorCodeConverterRoute
   '/color-contrast-checker': typeof ColorContrastCheckerRoute
   '/color-palette-generator': typeof ColorPaletteGeneratorRoute
@@ -306,6 +340,7 @@ export interface FileRoutesByFullPath {
   '/image-cropper': typeof ImageCropperRoute
   '/image-dpi-calculator': typeof ImageDpiCalculatorRoute
   '/image-format-converter': typeof ImageFormatConverterRoute
+  '/image-grayscale-converter': typeof ImageGrayscaleConverterRoute
   '/image-resizer': typeof ImageResizerRoute
   '/image-to-pdf': typeof ImageToPdfRoute
   '/image-watermark-maker': typeof ImageWatermarkMakerRoute
@@ -315,6 +350,7 @@ export interface FileRoutesByFullPath {
   '/pricing': typeof PricingRoute
   '/privacy': typeof PrivacyRoute
   '/reel-size-maker': typeof ReelSizeMakerRoute
+  '/social-banner-maker': typeof SocialBannerMakerRoute
   '/social-image-size-planner': typeof SocialImageSizePlannerRoute
   '/square-image-maker': typeof SquareImageMakerRoute
   '/tools': typeof ToolsRoute
@@ -338,7 +374,10 @@ export interface FileRoutesByTo {
   '/about': typeof AboutRoute
   '/agency-partnerships': typeof AgencyPartnershipsRoute
   '/aspect-ratio-calculator': typeof AspectRatioCalculatorRoute
+  '/bulk-image-compressor': typeof BulkImageCompressorRoute
+  '/bulk-image-format-converter': typeof BulkImageFormatConverterRoute
   '/bulk-image-resizer': typeof BulkImageResizerRoute
+  '/business-card-maker': typeof BusinessCardMakerRoute
   '/color-code-converter': typeof ColorCodeConverterRoute
   '/color-contrast-checker': typeof ColorContrastCheckerRoute
   '/color-palette-generator': typeof ColorPaletteGeneratorRoute
@@ -353,6 +392,7 @@ export interface FileRoutesByTo {
   '/image-cropper': typeof ImageCropperRoute
   '/image-dpi-calculator': typeof ImageDpiCalculatorRoute
   '/image-format-converter': typeof ImageFormatConverterRoute
+  '/image-grayscale-converter': typeof ImageGrayscaleConverterRoute
   '/image-resizer': typeof ImageResizerRoute
   '/image-to-pdf': typeof ImageToPdfRoute
   '/image-watermark-maker': typeof ImageWatermarkMakerRoute
@@ -362,6 +402,7 @@ export interface FileRoutesByTo {
   '/pricing': typeof PricingRoute
   '/privacy': typeof PrivacyRoute
   '/reel-size-maker': typeof ReelSizeMakerRoute
+  '/social-banner-maker': typeof SocialBannerMakerRoute
   '/social-image-size-planner': typeof SocialImageSizePlannerRoute
   '/square-image-maker': typeof SquareImageMakerRoute
   '/tools': typeof ToolsRoute
@@ -386,7 +427,10 @@ export interface FileRoutesById {
   '/about': typeof AboutRoute
   '/agency-partnerships': typeof AgencyPartnershipsRoute
   '/aspect-ratio-calculator': typeof AspectRatioCalculatorRoute
+  '/bulk-image-compressor': typeof BulkImageCompressorRoute
+  '/bulk-image-format-converter': typeof BulkImageFormatConverterRoute
   '/bulk-image-resizer': typeof BulkImageResizerRoute
+  '/business-card-maker': typeof BusinessCardMakerRoute
   '/color-code-converter': typeof ColorCodeConverterRoute
   '/color-contrast-checker': typeof ColorContrastCheckerRoute
   '/color-palette-generator': typeof ColorPaletteGeneratorRoute
@@ -401,6 +445,7 @@ export interface FileRoutesById {
   '/image-cropper': typeof ImageCropperRoute
   '/image-dpi-calculator': typeof ImageDpiCalculatorRoute
   '/image-format-converter': typeof ImageFormatConverterRoute
+  '/image-grayscale-converter': typeof ImageGrayscaleConverterRoute
   '/image-resizer': typeof ImageResizerRoute
   '/image-to-pdf': typeof ImageToPdfRoute
   '/image-watermark-maker': typeof ImageWatermarkMakerRoute
@@ -410,6 +455,7 @@ export interface FileRoutesById {
   '/pricing': typeof PricingRoute
   '/privacy': typeof PrivacyRoute
   '/reel-size-maker': typeof ReelSizeMakerRoute
+  '/social-banner-maker': typeof SocialBannerMakerRoute
   '/social-image-size-planner': typeof SocialImageSizePlannerRoute
   '/square-image-maker': typeof SquareImageMakerRoute
   '/tools': typeof ToolsRoute
@@ -435,7 +481,10 @@ export interface FileRouteTypes {
     | '/about'
     | '/agency-partnerships'
     | '/aspect-ratio-calculator'
+    | '/bulk-image-compressor'
+    | '/bulk-image-format-converter'
     | '/bulk-image-resizer'
+    | '/business-card-maker'
     | '/color-code-converter'
     | '/color-contrast-checker'
     | '/color-palette-generator'
@@ -450,6 +499,7 @@ export interface FileRouteTypes {
     | '/image-cropper'
     | '/image-dpi-calculator'
     | '/image-format-converter'
+    | '/image-grayscale-converter'
     | '/image-resizer'
     | '/image-to-pdf'
     | '/image-watermark-maker'
@@ -459,6 +509,7 @@ export interface FileRouteTypes {
     | '/pricing'
     | '/privacy'
     | '/reel-size-maker'
+    | '/social-banner-maker'
     | '/social-image-size-planner'
     | '/square-image-maker'
     | '/tools'
@@ -482,7 +533,10 @@ export interface FileRouteTypes {
     | '/about'
     | '/agency-partnerships'
     | '/aspect-ratio-calculator'
+    | '/bulk-image-compressor'
+    | '/bulk-image-format-converter'
     | '/bulk-image-resizer'
+    | '/business-card-maker'
     | '/color-code-converter'
     | '/color-contrast-checker'
     | '/color-palette-generator'
@@ -497,6 +551,7 @@ export interface FileRouteTypes {
     | '/image-cropper'
     | '/image-dpi-calculator'
     | '/image-format-converter'
+    | '/image-grayscale-converter'
     | '/image-resizer'
     | '/image-to-pdf'
     | '/image-watermark-maker'
@@ -506,6 +561,7 @@ export interface FileRouteTypes {
     | '/pricing'
     | '/privacy'
     | '/reel-size-maker'
+    | '/social-banner-maker'
     | '/social-image-size-planner'
     | '/square-image-maker'
     | '/tools'
@@ -529,7 +585,10 @@ export interface FileRouteTypes {
     | '/about'
     | '/agency-partnerships'
     | '/aspect-ratio-calculator'
+    | '/bulk-image-compressor'
+    | '/bulk-image-format-converter'
     | '/bulk-image-resizer'
+    | '/business-card-maker'
     | '/color-code-converter'
     | '/color-contrast-checker'
     | '/color-palette-generator'
@@ -544,6 +603,7 @@ export interface FileRouteTypes {
     | '/image-cropper'
     | '/image-dpi-calculator'
     | '/image-format-converter'
+    | '/image-grayscale-converter'
     | '/image-resizer'
     | '/image-to-pdf'
     | '/image-watermark-maker'
@@ -553,6 +613,7 @@ export interface FileRouteTypes {
     | '/pricing'
     | '/privacy'
     | '/reel-size-maker'
+    | '/social-banner-maker'
     | '/social-image-size-planner'
     | '/square-image-maker'
     | '/tools'
@@ -577,7 +638,10 @@ export interface RootRouteChildren {
   AboutRoute: typeof AboutRoute
   AgencyPartnershipsRoute: typeof AgencyPartnershipsRoute
   AspectRatioCalculatorRoute: typeof AspectRatioCalculatorRoute
+  BulkImageCompressorRoute: typeof BulkImageCompressorRoute
+  BulkImageFormatConverterRoute: typeof BulkImageFormatConverterRoute
   BulkImageResizerRoute: typeof BulkImageResizerRoute
+  BusinessCardMakerRoute: typeof BusinessCardMakerRoute
   ColorCodeConverterRoute: typeof ColorCodeConverterRoute
   ColorContrastCheckerRoute: typeof ColorContrastCheckerRoute
   ColorPaletteGeneratorRoute: typeof ColorPaletteGeneratorRoute
@@ -592,6 +656,7 @@ export interface RootRouteChildren {
   ImageCropperRoute: typeof ImageCropperRoute
   ImageDpiCalculatorRoute: typeof ImageDpiCalculatorRoute
   ImageFormatConverterRoute: typeof ImageFormatConverterRoute
+  ImageGrayscaleConverterRoute: typeof ImageGrayscaleConverterRoute
   ImageResizerRoute: typeof ImageResizerRoute
   ImageToPdfRoute: typeof ImageToPdfRoute
   ImageWatermarkMakerRoute: typeof ImageWatermarkMakerRoute
@@ -601,6 +666,7 @@ export interface RootRouteChildren {
   PricingRoute: typeof PricingRoute
   PrivacyRoute: typeof PrivacyRoute
   ReelSizeMakerRoute: typeof ReelSizeMakerRoute
+  SocialBannerMakerRoute: typeof SocialBannerMakerRoute
   SocialImageSizePlannerRoute: typeof SocialImageSizePlannerRoute
   SquareImageMakerRoute: typeof SquareImageMakerRoute
   ToolsRoute: typeof ToolsRoute
@@ -647,6 +713,13 @@ declare module '@tanstack/react-router' {
       path: '/social-image-size-planner'
       fullPath: '/social-image-size-planner'
       preLoaderRoute: typeof SocialImageSizePlannerRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/social-banner-maker': {
+      id: '/social-banner-maker'
+      path: '/social-banner-maker'
+      fullPath: '/social-banner-maker'
+      preLoaderRoute: typeof SocialBannerMakerRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/reel-size-maker': {
@@ -710,6 +783,13 @@ declare module '@tanstack/react-router' {
       path: '/image-resizer'
       fullPath: '/image-resizer'
       preLoaderRoute: typeof ImageResizerRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/image-grayscale-converter': {
+      id: '/image-grayscale-converter'
+      path: '/image-grayscale-converter'
+      fullPath: '/image-grayscale-converter'
+      preLoaderRoute: typeof ImageGrayscaleConverterRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/image-format-converter': {
@@ -810,11 +890,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ColorCodeConverterRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/business-card-maker': {
+      id: '/business-card-maker'
+      path: '/business-card-maker'
+      fullPath: '/business-card-maker'
+      preLoaderRoute: typeof BusinessCardMakerRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/bulk-image-resizer': {
       id: '/bulk-image-resizer'
       path: '/bulk-image-resizer'
       fullPath: '/bulk-image-resizer'
       preLoaderRoute: typeof BulkImageResizerRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/bulk-image-format-converter': {
+      id: '/bulk-image-format-converter'
+      path: '/bulk-image-format-converter'
+      fullPath: '/bulk-image-format-converter'
+      preLoaderRoute: typeof BulkImageFormatConverterRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/bulk-image-compressor': {
+      id: '/bulk-image-compressor'
+      path: '/bulk-image-compressor'
+      fullPath: '/bulk-image-compressor'
+      preLoaderRoute: typeof BulkImageCompressorRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/aspect-ratio-calculator': {
@@ -956,7 +1057,10 @@ const rootRouteChildren: RootRouteChildren = {
   AboutRoute: AboutRoute,
   AgencyPartnershipsRoute: AgencyPartnershipsRoute,
   AspectRatioCalculatorRoute: AspectRatioCalculatorRoute,
+  BulkImageCompressorRoute: BulkImageCompressorRoute,
+  BulkImageFormatConverterRoute: BulkImageFormatConverterRoute,
   BulkImageResizerRoute: BulkImageResizerRoute,
+  BusinessCardMakerRoute: BusinessCardMakerRoute,
   ColorCodeConverterRoute: ColorCodeConverterRoute,
   ColorContrastCheckerRoute: ColorContrastCheckerRoute,
   ColorPaletteGeneratorRoute: ColorPaletteGeneratorRoute,
@@ -971,6 +1075,7 @@ const rootRouteChildren: RootRouteChildren = {
   ImageCropperRoute: ImageCropperRoute,
   ImageDpiCalculatorRoute: ImageDpiCalculatorRoute,
   ImageFormatConverterRoute: ImageFormatConverterRoute,
+  ImageGrayscaleConverterRoute: ImageGrayscaleConverterRoute,
   ImageResizerRoute: ImageResizerRoute,
   ImageToPdfRoute: ImageToPdfRoute,
   ImageWatermarkMakerRoute: ImageWatermarkMakerRoute,
@@ -980,6 +1085,7 @@ const rootRouteChildren: RootRouteChildren = {
   PricingRoute: PricingRoute,
   PrivacyRoute: PrivacyRoute,
   ReelSizeMakerRoute: ReelSizeMakerRoute,
+  SocialBannerMakerRoute: SocialBannerMakerRoute,
   SocialImageSizePlannerRoute: SocialImageSizePlannerRoute,
   SquareImageMakerRoute: SquareImageMakerRoute,
   ToolsRoute: ToolsRoute,

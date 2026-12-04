@@ -1,5 +1,5 @@
 import {useState} from 'react';
-import { ArrowUpRight, ImageDown, RefreshCw, Square, Smartphone, Images, Maximize2, MonitorPlay, Signature, Palette, Contrast, Ruler, Stamp, Printer, LayoutGrid, Blend, Image, Crop, Pipette, Code, Scan, FileText, Type, Ratio } from 'lucide-react';
+import { ArrowUpRight, ImageDown, RefreshCw, Square, Smartphone, Images, Maximize2, MonitorPlay, Signature, Palette, Contrast, Ruler, Stamp, Printer, LayoutGrid, Blend, Image, Crop, Pipette, Code, Scan, FileText, Type, Ratio, Layers, PanelTop, Contact, ImageMinus } from 'lucide-react';
 
 const tools = [
   {category:'File conversion', href:'/image-compressor', title:'Image compressor', description:'Reduce image file size for quicker uploads and websites.', icon:ImageDown},
@@ -22,6 +22,11 @@ const tools = [
   {category:'File conversion', href:'/image-to-pdf', title:'Image to PDF converter', description:'Combine up to ten JPG, PNG or WebP images into a PDF.', icon:FileText},
   {category:'Colour & typography', href:'/font-pairing-generator', title:'Font pairing generator', description:'Preview six typography pairs and copy CSS font stacks.', icon:Type},
   {category:'Size & print', href:'/aspect-ratio-calculator', title:'Aspect ratio calculator', description:'Calculate proportional sizes and compare centred crop or fit.', icon:Ratio},
+  {category:'File conversion', href:'/bulk-image-format-converter', title:'Bulk image format converter', description:'Convert up to ten images to your chosen supported format.', icon:Layers},
+  {category:'Image editing', href:'/social-banner-maker', title:'Social banner maker', description:'Create an original banner with text, typography and custom colours.', icon:PanelTop},
+  {category:'File conversion', href:'/bulk-image-compressor', title:'Bulk image compressor', description:'Compress up to ten images individually to a target file size.', icon:ImageMinus},
+  {category:'Image editing', href:'/image-grayscale-converter', title:'Black and white image converter', description:'Adjust grayscale strength or create a two-tone effect.', icon:Contrast},
+  {category:'Image editing', href:'/business-card-maker', title:'Business card maker', description:'Design a single-sided card with trim, bleed and safe-area guides.', icon:Contact},
   {category:'Colour & typography', href:'/color-palette-generator', title:'Colour palette generator', description:'Generate coordinated brand colours and copy HEX codes.', icon:Palette},
   {category:'Colour & typography', href:'/color-contrast-checker', title:'Colour contrast checker', description:'Check text and background colours against WCAG thresholds.', icon:Contrast},
   {category:'Size & print', href:'/social-image-size-planner', title:'Social image size planner', description:'Calculate dimensions for common social aspect ratios.', icon:Ruler},

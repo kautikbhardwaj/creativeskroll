@@ -1,6 +1,7 @@
 // Only anonymous, allowlisted click categories; never read or persist enquiry text,
 // file contents, client identifiers, query strings or request headers.
-const events = new Set(['whatsapp','enquiry_link']);
+const events = new Set(['whatsapp','enquiry_link','tool_download']);
+const toolDownloads = new Set(['image-compressor','image-format-converter','square-image-maker','reel-size-maker','bulk-image-resizer','image-resizer','youtube-thumbnail-resizer','photo-signature-resizer','image-watermark-maker','photo-collage-maker','favicon-generator','image-cropper','image-blur-pixelation','image-to-pdf','bulk-image-format-converter','social-banner-maker','bulk-image-compressor','image-grayscale-converter','business-card-maker']);
 const sections = new Set(['home','services','portfolio','tools','journal','contact','other']);
 export async function onRequestPost({request,env}) {
   const headers = {'Cache-Control':'no-store','X-Content-Type-Options':'nosniff'};
@@ -22,7 +23,7 @@ export async function onRequestPost({request,env}) {
     }
   } catch { return result(400); }
   const parts = new TextDecoder().decode(bytes).split(':');
-  if (parts.length !== 2 || !events.has(parts[0]) || !sections.has(parts[1])) return result(400);
+  if (parts.length !== 2 || !events.has(parts[0]) || !(parts[0] === 'tool_download' ? toolDownloads : sections).has(parts[1])) return result(400);
   if (!env?.CONVERSIONS) return result(503);
   try {
     env.CONVERSIONS.writeDataPoint({indexes:[parts[0]],blobs:parts,doubles:[1]});
