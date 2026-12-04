@@ -1,7 +1,19 @@
-/* Private, first-party studio reporting. No credential or visitor data persistence. */
+/* Private studio reports. No sensitive data persisted in the browser or exported. */
 const metricKeys = ['pageviews', 'whatsapp', 'enquiryLinks', 'downloads'];
 const breakdownKeys = ['pages', 'tools', 'countries', 'referrers', 'devices', 'browsers', 'systems'];
 const categoryLabels = {pages:'Pages',tools:'Tools',countries:'Countries',referrers:'Referrers',devices:'Devices',browsers:'Browsers',systems:'Operating systems'};
+const visitKeys=['timestamp','ip','city','region','country','device','browser','system','source','page','detailed'];
+const visitTime=new Intl.DateTimeFormat('en-IN',{timeZone:'Asia/Kolkata',dateStyle:'medium',timeStyle:'medium'});
+const countryNames=new Intl.DisplayNames(['en'],{type:'region'});
+const visitSourceLabels={google:'Google',bing:'Bing',chatgpt:'ChatGPT',perplexity:'Perplexity',gemini:'Gemini',copilot:'Copilot',duckduckgo:'DuckDuckGo',yahoo:'Yahoo',instagram:'Instagram',facebook:'Facebook',linkedin:'LinkedIn',pinterest:'Pinterest',youtube:'YouTube',x:'X / Twitter',reddit:'Reddit',whatsapp:'WhatsApp',other_search:'Other search',other_social:'Other social',direct:'Direct',internal:'Internal',other:'Other',unknown:'Unknown'};
+function visitLabel(row,key){
+  if(key==='timestamp')return visitTime.format(new Date(row.timestamp));
+  if(key==='detailed')return row.detailed?'Detailed allowed':'Anonymous only';
+  if(['ip','city','region'].includes(key))return row.detailed?(row[key]??'Unavailable'):'Not shared';
+  if(key==='country'){try{return row.country==='unknown'?'Unknown':countryNames.of(row.country)||row.country;}catch{return row.country;}}
+  if(key==='source')return visitSourceLabels[row.source]??'Unknown';
+  return row[key];
+}
 const activityKeys=['day','country','device','browser','system','referrer','page','count'];
 const overviewKeys=['total','today','week','countries'];
 const validDays = [1,7,30,90];
@@ -42,7 +54,16 @@ export function normalizeStats(data, requestedDays, requestedDevice) {
     if(!isObject(row)||!isDay(row.day)||!isCount(row.count)||!activityKeys.slice(1,-1).every(key=>typeof row[key]==='string'&&row[key].length<=200))throw new Error('Invalid activity row');
     return Object.fromEntries(activityKeys.map(key=>[key,row[key]]));
   });
-  return {days:data.days,device:data.device,startedAt,totals:readCounts(data.totals),daily,...groups,overview:Object.fromEntries(overviewKeys.map(key=>[key,data.overview[key]])),activity,activityRows:data.activityRows};
+  // Older build responses (e.g. a deployment overlap) can still show aggregate data.
+  const rawVisits=data.visits??[];
+  const visitRows=data.visitRows??0;
+  if(!Array.isArray(rawVisits)||rawVisits.length>500||!isCount(visitRows)||visitRows<rawVisits.length)throw new Error('Invalid visit history');
+  const visits=rawVisits.map(row=>{
+    if(!isObject(row)||!isCount(row.timestamp)||!Number.isFinite(new Date(row.timestamp).getTime())||typeof row.detailed!=='boolean'||!['page','country','device','browser','system','referrer','source'].every(key=>typeof row[key]==='string'&&row[key].length<=200))throw new Error('Invalid visit row');
+    for(const key of ['ip','city','region'])if(row[key]!==null&&(typeof row[key]!=='string'||row[key].length>100||!row.detailed))throw new Error('Unexpected detail field');
+    return Object.fromEntries([...visitKeys,'referrer'].map(key=>[key,row[key]]));
+  });
+  return {visits,visitRows,days:data.days,device:data.device,startedAt,totals:readCounts(data.totals),daily,...groups,overview:Object.fromEntries(overviewKeys.map(key=>[key,data.overview[key]])),activity,activityRows:data.activityRows};
 }
 export function sortBreakdown(rows, query, mode) {
   const term = query.trim().toLocaleLowerCase();
@@ -60,6 +81,14 @@ export function sortActivity(rows,query,key='day',direction='desc'){
   return rows.filter(row=>activityKeys.some(k=>String(row[k]).toLocaleLowerCase().includes(term))).sort((a,b)=>{
     const order=key==='count'?a.count-b.count:String(a[key]).localeCompare(String(b[key]));
     return (direction==='asc'?order:-order)||b.day.localeCompare(a.day);
+  });
+}
+export function sortVisits(rows,query,key='timestamp',direction='desc',detailedOnly=false){
+  if(!visitKeys.includes(key)||!['asc','desc'].includes(direction))throw new Error('Invalid visit sort');
+  const term=query.trim().toLocaleLowerCase();
+  return rows.filter(row=>(!detailedOnly||row.detailed)&&visitKeys.some(k=>String(visitLabel(row,k)).toLocaleLowerCase().includes(term))).sort((a,b)=>{
+    const order=key==='timestamp'?a.timestamp-b.timestamp:String(visitLabel(a,key)).localeCompare(String(visitLabel(b,key)));
+    return (direction==='asc'?order:-order)||b.timestamp-a.timestamp;
   });
 }
 function csvCell(value) {
@@ -86,6 +115,8 @@ function init(){
   const statusAccess=$('access-status'), statusStats=$('stats-status'), statsContent=$('stats-content');
   const days=$('days'), device=$('device'), breakdown=$('breakdown'), search=$('search'), sort=$('sort');
   const activitySearch=$('activity-search'),activitySortButtons=[...document.querySelectorAll('[data-activity-sort]')],deviceButtons=[...document.querySelectorAll('[data-device]')];
+  const detailOnly=$('detailed-only'),visitSortButtons=[...document.querySelectorAll('[data-visit-sort]')];
+  let visitSort='timestamp',visitDirection='desc';
   let activitySort='day',activityDirection='desc';
   let authMode='key';
   let currentStats=null, statsRequest=null, authGeneration=0, authBusy=false, authenticated=false, csvUrl=null, csvTimer=null;
@@ -99,6 +130,7 @@ function init(){
     for(const key of metricKeys)text($('total-'+key),'—');
     for(const key of overviewKeys)text($('stat-'+key),'—');
     for(const id of ['top-countries-list','top-referrers-list'])text($(id),'—');
+    $('visit-tbody').replaceChildren();$('visit-table').hidden=false;$('visit-empty').hidden=true;text($('visit-result-count'),'');
     $('visitors-tbody').replaceChildren();$('visitors-table').hidden=false;$('empty-state').hidden=true;text($('result-count'),'');
     text($('last-updated'),'');
     $('daily-body').replaceChildren();$('breakdown-body').replaceChildren();
@@ -106,7 +138,7 @@ function init(){
     $('daily-empty').hidden=true;$('breakdown-empty').hidden=true;
   }
   function showAccess(message,{canLogin=false,canRetry=false,signOutPending=false,error=false}={}){
-    authenticated=false;clearStats();activitySearch.value='';dashboard.hidden=true;access.hidden=false;
+    authenticated=false;clearStats();activitySearch.value='';detailOnly.checked=false;dashboard.hidden=true;access.hidden=false;
     keyInput.value='';passwordInput.value='';login.hidden=!canLogin;loginButton.disabled=!canLogin;
     const usePassword=authMode==='password';
     keyFields.hidden=usePassword;keyInput.disabled=usePassword;keyInput.required=!usePassword;
@@ -170,6 +202,19 @@ function init(){
     text($('result-count'),`${formatNumber(rows.length)} of ${formatNumber(currentStats.activityRows)} grouped rows${currentStats.activityRows>1000?' (latest 1,000 loaded)':''}`);
     for(const button of activitySortButtons){const th=button.closest('th');if(button.dataset.activitySort===activitySort)th.setAttribute('aria-sort',activityDirection==='asc'?'ascending':'descending');else th.removeAttribute('aria-sort');}
   }
+  function drawVisits(){
+    if(!authenticated||!currentStats)return;
+    const rows=sortVisits(currentStats.visits,activitySearch.value,visitSort,visitDirection,detailOnly.checked);
+    const fragment=document.createDocumentFragment();
+    for(const item of rows){
+      const tr=document.createElement('tr');
+      for(const key of visitKeys){const td=rowCell(visitLabel(item,key));if(key==='ip')td.className='ip-text';tr.append(td);}
+      fragment.append(tr);
+    }
+    $('visit-tbody').replaceChildren(fragment);$('visit-table').hidden=rows.length===0;$('visit-empty').hidden=rows.length!==0;
+    text($('visit-result-count'),`${formatNumber(rows.length)} of ${formatNumber(currentStats.visitRows)} recent pageviews${currentStats.visitRows>500?' (latest 500 loaded)':''}`);
+    for(const button of visitSortButtons){const th=button.closest('th');if(button.dataset.visitSort===visitSort)th.setAttribute('aria-sort',visitDirection==='asc'?'ascending':'descending');else th.removeAttribute('aria-sort');}
+  }
   function syncFilters(){
     for(const button of deviceButtons){const active=button.dataset.device===device.value;button.classList.toggle('active',active);button.setAttribute('aria-pressed',String(active));}
     const today=days.value==='1';$('filter-today').classList.toggle('active',today);$('filter-today').setAttribute('aria-pressed',String(today));
@@ -180,7 +225,7 @@ function init(){
     text($('stat-date'),`${new Date().toISOString().slice(0,10)} UTC`);
     text($('last-updated'),'Updated just now');
     drawTop('top-countries-list',stats.countries);drawTop('top-referrers-list',stats.referrers);
-    drawActivity();
+    drawActivity();drawVisits();
     text($('report-period'),`${stats.days===1?'Today (UTC)':`Last ${stats.days} days (UTC)`} · ${stats.device==='all'?'All devices':stats.device} · Updated just now`);
     text($('tracking-start'),stats.startedAt?`Tracking began: ${new Date(stats.startedAt).toISOString().slice(0,10)} UTC`:'Tracking start date was not reported.');
     const fragment=document.createDocumentFragment();
@@ -305,7 +350,9 @@ function init(){
   });
   for(const button of deviceButtons)button.addEventListener('click',()=>{device.value=button.dataset.device;syncFilters();void loadStats();});
   $('filter-today').addEventListener('click',()=>{days.value=days.value==='1'?'30':'1';device.value='all';syncFilters();void loadStats();});
-  activitySearch.addEventListener('input',drawActivity);
+  activitySearch.addEventListener('input',()=>{drawActivity();drawVisits();});
+  detailOnly.addEventListener('change',drawVisits);
+  for(const button of visitSortButtons)button.addEventListener('click',()=>{const key=button.dataset.visitSort;visitDirection=key===visitSort&&visitDirection==='desc'?'asc':'desc';visitSort=key;drawVisits();});
   for(const button of activitySortButtons)button.addEventListener('click',()=>{const key=button.dataset.activitySort;activityDirection=key===activitySort&&activityDirection==='desc'?'asc':'desc';activitySort=key;drawActivity();});
   breakdown.addEventListener('change',()=>{search.value='';drawBreakdown();});
   search.addEventListener('input',drawBreakdown);sort.addEventListener('change',drawBreakdown);
