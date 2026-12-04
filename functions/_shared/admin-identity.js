@@ -21,7 +21,9 @@ export function ownerMatches(identity,username){
 async function identityRequest(identity,action,body,fetcher){
   const response=await fetcher(providerUrl+action+'?key='+encodeURIComponent(identity.apiKey),{
     method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(body),
-    redirect:'error',signal:AbortSignal.timeout(12000),
+    // Manual mode works on older Pages compatibility dates; never follow redirects
+    // carrying the password or API key. Every non-2xx response is rejected.
+    redirect:'manual',signal:AbortSignal.timeout(12000),
   });
   // Auth errors are kept generic and provider tokens/error contents never leave the backend.
   if(!response.ok){

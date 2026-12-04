@@ -119,7 +119,7 @@ function identityProvider(options={}){
     const body=JSON.parse(config.body);
     const action=new URL(url).pathname;
     calls.push({action,body});
-    assert.equal(config.method,'POST');assert.equal(config.redirect,'error');
+    assert.equal(config.method,'POST');assert.equal(config.redirect,'manual');
     assert.match(url,/^https:\/\/identitytoolkit\.googleapis\.com\/v1\/accounts:/);
     if(action.endsWith('signInWithPassword')){
       if(body.password!==password)return Response.json({error:{message:'INVALID_LOGIN_CREDENTIALS'}},{status:400});
@@ -179,5 +179,24 @@ test('recovery is fail-closed until configured, fixed-recipient, honest on error
     assert.ok(provider.calls.every(c=>c.body.email===fakeIdentity.ADMIN_OWNER_EMAIL&&c.body.requestType==='PASSWORD_RESET'));
     assert.equal((await resetPassword(resetRequest(),env,now+3601000,identityProvider({resetFails:true}).fetcher)).status,503);
     assert.ok(f.sql.prepare('SELECT client_hash FROM admin_reset_attempts').all().every(x=>x.client_hash==='global'||/^[0-9a-f]{64}$/.test(x.client_hash)));
+  }finally{f.close();}
+});
+
+test('provider redirects fail closed and never forward credentials',async()=>{
+  const f=setup(),env={...f.env,...fakeIdentity},now=Date.now();
+  let calls=0;
+  const redirectProvider=async(url,config)=>{
+    calls++;
+    assert.equal(config.redirect,'manual');
+    assert.equal(new URL(url).hostname,'identitytoolkit.googleapis.com');
+    return new Response(null,{status:307,headers:{Location:'https://example.invalid/'}});
+  };
+  try{
+    const result=await login(passwordRequest(),env,now,redirectProvider);
+    assert.equal(result.status,503);
+    assert.equal(result.headers.get('set-cookie'),null);
+    const {resetPassword}=await import('../functions/_shared/admin-auth.js');
+    assert.equal((await resetPassword(resetRequest(),env,now,redirectProvider)).status,503);
+    assert.equal(calls,2);
   }finally{f.close();}
 });
