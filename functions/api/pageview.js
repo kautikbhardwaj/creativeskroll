@@ -2,9 +2,9 @@
 // visitor choice; full IP and approximate city/state come from the edge only.
 import {recordPageview,VISIT_SOURCES,validVisitIp} from '../_shared/admin-data.js';
 export const PAGEVIEW_PATHS = new Set([
-  '/','/about','/agency-partnerships','/aspect-ratio-calculator',
+  '/','/about','/hire-graphic-designer-jaipur','/agency-partnerships','/aspect-ratio-calculator',
   '/blog','/blog/design-file-handover-checklist','/blog/fashion-brand-launch-design','/blog/logo-design-quote',
-  '/blog/logo-vs-brand-identity','/blog/meta-ad-creative-brief','/blog/motion-graphics-vs-video-editing','/blog/prepare-a-design-brief',
+  '/blog/logo-vs-brand-identity','/blog/meta-ad-creative-brief','/blog/motion-graphics-vs-video-editing','/blog/motion-graphics-cost-india-2026','/blog/motion-graphics-vs-static-design','/blog/social-media-design-packages-india-2026','/blog/prepare-a-design-brief',
   '/blog/print-ready-packaging-design','/blog/restaurant-branding-checklist','/blog/social-media-design-consistency','/bulk-image-compressor',
   '/bulk-image-format-converter','/bulk-image-resizer','/business-card-maker','/color-code-converter',
   '/color-contrast-checker','/color-palette-generator','/contact','/faqs',

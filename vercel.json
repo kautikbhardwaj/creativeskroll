@@ -57,11 +57,6 @@
       "permanent": true
     },
     {
-      "source": "/hire-graphic-designer-jaipur",
-      "destination": "/services",
-      "permanent": true
-    },
-    {
       "source": "/services/logo-design-jaipur",
       "destination": "/services/logo-design",
       "permanent": true
@@ -83,12 +78,7 @@
     },
     {
       "source": "/blog/social-media-design-packages-india",
-      "destination": "/services/social-media-design",
-      "permanent": true
-    },
-    {
-      "source": "/blog/social-media-design-packages-india-2026",
-      "destination": "/services/social-media-design",
+      "destination": "/blog/social-media-design-packages-india-2026",
       "permanent": true
     },
     {
@@ -127,8 +117,33 @@
       "permanent": true
     },
     {
-      "source": "/blog/motion-graphics-cost-india-2026",
-      "destination": "/services/motion-graphics",
+      "source": "/blog/restaurant-brand-identity",
+      "destination": "/blog/restaurant-branding-checklist",
+      "permanent": true
+    },
+    {
+      "source": "/blog/graphic-design-for-restaurants-india",
+      "destination": "/blog/restaurant-branding-checklist",
+      "permanent": true
+    },
+    {
+      "source": "/blog/meta-ads-design-india-2026",
+      "destination": "/blog/meta-ad-creative-brief",
+      "permanent": true
+    },
+    {
+      "source": "/blog/meta-ads-design-tips-2025",
+      "destination": "/blog/meta-ad-creative-brief",
+      "permanent": true
+    },
+    {
+      "source": "/blog/logo-design-cost-india-2026",
+      "destination": "/blog/logo-design-quote",
+      "permanent": true
+    },
+    {
+      "source": "/blog/instagram-creatives-business-2025",
+      "destination": "/blog/social-media-design-consistency",
       "permanent": true
     }
   ]

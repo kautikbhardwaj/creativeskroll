@@ -30,6 +30,7 @@ import { Route as ImageCropperRouteImport } from './routes/image-cropper'
 import { Route as ImageCompressorRouteImport } from './routes/image-compressor'
 import { Route as ImageColorPickerRouteImport } from './routes/image-color-picker'
 import { Route as ImageBlurPixelationRouteImport } from './routes/image-blur-pixelation'
+import { Route as HireGraphicDesignerJaipurRouteImport } from './routes/hire-graphic-designer-jaipur'
 import { Route as GradientGeneratorRouteImport } from './routes/gradient-generator'
 import { Route as FontPairingGeneratorRouteImport } from './routes/font-pairing-generator'
 import { Route as FaviconGeneratorRouteImport } from './routes/favicon-generator'
@@ -60,6 +61,7 @@ import { Route as BlogLogoVsBrandIdentityRouteImport } from './routes/blog.logo-
 import { Route as BlogLogoDesignQuoteRouteImport } from './routes/blog.logo-design-quote'
 import { Route as BlogFashionBrandLaunchDesignRouteImport } from './routes/blog.fashion-brand-launch-design'
 import { Route as BlogDesignFileHandoverChecklistRouteImport } from './routes/blog.design-file-handover-checklist'
+import { Route as BlogSlugRouteImport } from './routes/blog.$slug'
 
 const YoutubeThumbnailResizerRoute = YoutubeThumbnailResizerRouteImport.update({
   id: '/youtube-thumbnail-resizer',
@@ -166,6 +168,12 @@ const ImageBlurPixelationRoute = ImageBlurPixelationRouteImport.update({
   path: '/image-blur-pixelation',
   getParentRoute: () => rootRouteImport,
 } as any)
+const HireGraphicDesignerJaipurRoute =
+  HireGraphicDesignerJaipurRouteImport.update({
+    id: '/hire-graphic-designer-jaipur',
+    path: '/hire-graphic-designer-jaipur',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const GradientGeneratorRoute = GradientGeneratorRouteImport.update({
   id: '/gradient-generator',
   path: '/gradient-generator',
@@ -323,6 +331,11 @@ const BlogDesignFileHandoverChecklistRoute =
     path: '/blog/design-file-handover-checklist',
     getParentRoute: () => rootRouteImport,
   } as any)
+const BlogSlugRoute = BlogSlugRouteImport.update({
+  id: '/blog/$slug',
+  path: '/blog/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -341,6 +354,7 @@ export interface FileRoutesByFullPath {
   '/favicon-generator': typeof FaviconGeneratorRoute
   '/font-pairing-generator': typeof FontPairingGeneratorRoute
   '/gradient-generator': typeof GradientGeneratorRoute
+  '/hire-graphic-designer-jaipur': typeof HireGraphicDesignerJaipurRoute
   '/image-blur-pixelation': typeof ImageBlurPixelationRoute
   '/image-color-picker': typeof ImageColorPickerRoute
   '/image-compressor': typeof ImageCompressorRoute
@@ -362,6 +376,7 @@ export interface FileRoutesByFullPath {
   '/square-image-maker': typeof SquareImageMakerRoute
   '/tools': typeof ToolsRoute
   '/youtube-thumbnail-resizer': typeof YoutubeThumbnailResizerRoute
+  '/blog/$slug': typeof BlogSlugRoute
   '/blog/design-file-handover-checklist': typeof BlogDesignFileHandoverChecklistRoute
   '/blog/fashion-brand-launch-design': typeof BlogFashionBrandLaunchDesignRoute
   '/blog/logo-design-quote': typeof BlogLogoDesignQuoteRoute
@@ -394,6 +409,7 @@ export interface FileRoutesByTo {
   '/favicon-generator': typeof FaviconGeneratorRoute
   '/font-pairing-generator': typeof FontPairingGeneratorRoute
   '/gradient-generator': typeof GradientGeneratorRoute
+  '/hire-graphic-designer-jaipur': typeof HireGraphicDesignerJaipurRoute
   '/image-blur-pixelation': typeof ImageBlurPixelationRoute
   '/image-color-picker': typeof ImageColorPickerRoute
   '/image-compressor': typeof ImageCompressorRoute
@@ -415,6 +431,7 @@ export interface FileRoutesByTo {
   '/square-image-maker': typeof SquareImageMakerRoute
   '/tools': typeof ToolsRoute
   '/youtube-thumbnail-resizer': typeof YoutubeThumbnailResizerRoute
+  '/blog/$slug': typeof BlogSlugRoute
   '/blog/design-file-handover-checklist': typeof BlogDesignFileHandoverChecklistRoute
   '/blog/fashion-brand-launch-design': typeof BlogFashionBrandLaunchDesignRoute
   '/blog/logo-design-quote': typeof BlogLogoDesignQuoteRoute
@@ -448,6 +465,7 @@ export interface FileRoutesById {
   '/favicon-generator': typeof FaviconGeneratorRoute
   '/font-pairing-generator': typeof FontPairingGeneratorRoute
   '/gradient-generator': typeof GradientGeneratorRoute
+  '/hire-graphic-designer-jaipur': typeof HireGraphicDesignerJaipurRoute
   '/image-blur-pixelation': typeof ImageBlurPixelationRoute
   '/image-color-picker': typeof ImageColorPickerRoute
   '/image-compressor': typeof ImageCompressorRoute
@@ -469,6 +487,7 @@ export interface FileRoutesById {
   '/square-image-maker': typeof SquareImageMakerRoute
   '/tools': typeof ToolsRoute
   '/youtube-thumbnail-resizer': typeof YoutubeThumbnailResizerRoute
+  '/blog/$slug': typeof BlogSlugRoute
   '/blog/design-file-handover-checklist': typeof BlogDesignFileHandoverChecklistRoute
   '/blog/fashion-brand-launch-design': typeof BlogFashionBrandLaunchDesignRoute
   '/blog/logo-design-quote': typeof BlogLogoDesignQuoteRoute
@@ -503,6 +522,7 @@ export interface FileRouteTypes {
     | '/favicon-generator'
     | '/font-pairing-generator'
     | '/gradient-generator'
+    | '/hire-graphic-designer-jaipur'
     | '/image-blur-pixelation'
     | '/image-color-picker'
     | '/image-compressor'
@@ -524,6 +544,7 @@ export interface FileRouteTypes {
     | '/square-image-maker'
     | '/tools'
     | '/youtube-thumbnail-resizer'
+    | '/blog/$slug'
     | '/blog/design-file-handover-checklist'
     | '/blog/fashion-brand-launch-design'
     | '/blog/logo-design-quote'
@@ -556,6 +577,7 @@ export interface FileRouteTypes {
     | '/favicon-generator'
     | '/font-pairing-generator'
     | '/gradient-generator'
+    | '/hire-graphic-designer-jaipur'
     | '/image-blur-pixelation'
     | '/image-color-picker'
     | '/image-compressor'
@@ -577,6 +599,7 @@ export interface FileRouteTypes {
     | '/square-image-maker'
     | '/tools'
     | '/youtube-thumbnail-resizer'
+    | '/blog/$slug'
     | '/blog/design-file-handover-checklist'
     | '/blog/fashion-brand-launch-design'
     | '/blog/logo-design-quote'
@@ -609,6 +632,7 @@ export interface FileRouteTypes {
     | '/favicon-generator'
     | '/font-pairing-generator'
     | '/gradient-generator'
+    | '/hire-graphic-designer-jaipur'
     | '/image-blur-pixelation'
     | '/image-color-picker'
     | '/image-compressor'
@@ -630,6 +654,7 @@ export interface FileRouteTypes {
     | '/square-image-maker'
     | '/tools'
     | '/youtube-thumbnail-resizer'
+    | '/blog/$slug'
     | '/blog/design-file-handover-checklist'
     | '/blog/fashion-brand-launch-design'
     | '/blog/logo-design-quote'
@@ -663,6 +688,7 @@ export interface RootRouteChildren {
   FaviconGeneratorRoute: typeof FaviconGeneratorRoute
   FontPairingGeneratorRoute: typeof FontPairingGeneratorRoute
   GradientGeneratorRoute: typeof GradientGeneratorRoute
+  HireGraphicDesignerJaipurRoute: typeof HireGraphicDesignerJaipurRoute
   ImageBlurPixelationRoute: typeof ImageBlurPixelationRoute
   ImageColorPickerRoute: typeof ImageColorPickerRoute
   ImageCompressorRoute: typeof ImageCompressorRoute
@@ -684,6 +710,7 @@ export interface RootRouteChildren {
   SquareImageMakerRoute: typeof SquareImageMakerRoute
   ToolsRoute: typeof ToolsRoute
   YoutubeThumbnailResizerRoute: typeof YoutubeThumbnailResizerRoute
+  BlogSlugRoute: typeof BlogSlugRoute
   BlogDesignFileHandoverChecklistRoute: typeof BlogDesignFileHandoverChecklistRoute
   BlogFashionBrandLaunchDesignRoute: typeof BlogFashionBrandLaunchDesignRoute
   BlogLogoDesignQuoteRoute: typeof BlogLogoDesignQuoteRoute
@@ -846,6 +873,13 @@ declare module '@tanstack/react-router' {
       path: '/image-blur-pixelation'
       fullPath: '/image-blur-pixelation'
       preLoaderRoute: typeof ImageBlurPixelationRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/hire-graphic-designer-jaipur': {
+      id: '/hire-graphic-designer-jaipur'
+      path: '/hire-graphic-designer-jaipur'
+      fullPath: '/hire-graphic-designer-jaipur'
+      preLoaderRoute: typeof HireGraphicDesignerJaipurRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/gradient-generator': {
@@ -1058,6 +1092,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BlogDesignFileHandoverChecklistRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/blog/$slug': {
+      id: '/blog/$slug'
+      path: '/blog/$slug'
+      fullPath: '/blog/$slug'
+      preLoaderRoute: typeof BlogSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -1090,6 +1131,7 @@ const rootRouteChildren: RootRouteChildren = {
   FaviconGeneratorRoute: FaviconGeneratorRoute,
   FontPairingGeneratorRoute: FontPairingGeneratorRoute,
   GradientGeneratorRoute: GradientGeneratorRoute,
+  HireGraphicDesignerJaipurRoute: HireGraphicDesignerJaipurRoute,
   ImageBlurPixelationRoute: ImageBlurPixelationRoute,
   ImageColorPickerRoute: ImageColorPickerRoute,
   ImageCompressorRoute: ImageCompressorRoute,
@@ -1111,6 +1153,7 @@ const rootRouteChildren: RootRouteChildren = {
   SquareImageMakerRoute: SquareImageMakerRoute,
   ToolsRoute: ToolsRoute,
   YoutubeThumbnailResizerRoute: YoutubeThumbnailResizerRoute,
+  BlogSlugRoute: BlogSlugRoute,
   BlogDesignFileHandoverChecklistRoute: BlogDesignFileHandoverChecklistRoute,
   BlogFashionBrandLaunchDesignRoute: BlogFashionBrandLaunchDesignRoute,
   BlogLogoDesignQuoteRoute: BlogLogoDesignQuoteRoute,
