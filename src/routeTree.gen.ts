@@ -59,6 +59,7 @@ import { Route as BlogMetaAdCreativeBriefRouteImport } from './routes/blog.meta-
 import { Route as BlogLogoVsBrandIdentityRouteImport } from './routes/blog.logo-vs-brand-identity'
 import { Route as BlogLogoDesignQuoteRouteImport } from './routes/blog.logo-design-quote'
 import { Route as BlogFashionBrandLaunchDesignRouteImport } from './routes/blog.fashion-brand-launch-design'
+import { Route as BlogDesignFileHandoverChecklistRouteImport } from './routes/blog.design-file-handover-checklist'
 
 const YoutubeThumbnailResizerRoute = YoutubeThumbnailResizerRouteImport.update({
   id: '/youtube-thumbnail-resizer',
@@ -316,6 +317,12 @@ const BlogFashionBrandLaunchDesignRoute =
     path: '/blog/fashion-brand-launch-design',
     getParentRoute: () => rootRouteImport,
   } as any)
+const BlogDesignFileHandoverChecklistRoute =
+  BlogDesignFileHandoverChecklistRouteImport.update({
+    id: '/blog/design-file-handover-checklist',
+    path: '/blog/design-file-handover-checklist',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -355,6 +362,7 @@ export interface FileRoutesByFullPath {
   '/square-image-maker': typeof SquareImageMakerRoute
   '/tools': typeof ToolsRoute
   '/youtube-thumbnail-resizer': typeof YoutubeThumbnailResizerRoute
+  '/blog/design-file-handover-checklist': typeof BlogDesignFileHandoverChecklistRoute
   '/blog/fashion-brand-launch-design': typeof BlogFashionBrandLaunchDesignRoute
   '/blog/logo-design-quote': typeof BlogLogoDesignQuoteRoute
   '/blog/logo-vs-brand-identity': typeof BlogLogoVsBrandIdentityRoute
@@ -407,6 +415,7 @@ export interface FileRoutesByTo {
   '/square-image-maker': typeof SquareImageMakerRoute
   '/tools': typeof ToolsRoute
   '/youtube-thumbnail-resizer': typeof YoutubeThumbnailResizerRoute
+  '/blog/design-file-handover-checklist': typeof BlogDesignFileHandoverChecklistRoute
   '/blog/fashion-brand-launch-design': typeof BlogFashionBrandLaunchDesignRoute
   '/blog/logo-design-quote': typeof BlogLogoDesignQuoteRoute
   '/blog/logo-vs-brand-identity': typeof BlogLogoVsBrandIdentityRoute
@@ -460,6 +469,7 @@ export interface FileRoutesById {
   '/square-image-maker': typeof SquareImageMakerRoute
   '/tools': typeof ToolsRoute
   '/youtube-thumbnail-resizer': typeof YoutubeThumbnailResizerRoute
+  '/blog/design-file-handover-checklist': typeof BlogDesignFileHandoverChecklistRoute
   '/blog/fashion-brand-launch-design': typeof BlogFashionBrandLaunchDesignRoute
   '/blog/logo-design-quote': typeof BlogLogoDesignQuoteRoute
   '/blog/logo-vs-brand-identity': typeof BlogLogoVsBrandIdentityRoute
@@ -514,6 +524,7 @@ export interface FileRouteTypes {
     | '/square-image-maker'
     | '/tools'
     | '/youtube-thumbnail-resizer'
+    | '/blog/design-file-handover-checklist'
     | '/blog/fashion-brand-launch-design'
     | '/blog/logo-design-quote'
     | '/blog/logo-vs-brand-identity'
@@ -566,6 +577,7 @@ export interface FileRouteTypes {
     | '/square-image-maker'
     | '/tools'
     | '/youtube-thumbnail-resizer'
+    | '/blog/design-file-handover-checklist'
     | '/blog/fashion-brand-launch-design'
     | '/blog/logo-design-quote'
     | '/blog/logo-vs-brand-identity'
@@ -618,6 +630,7 @@ export interface FileRouteTypes {
     | '/square-image-maker'
     | '/tools'
     | '/youtube-thumbnail-resizer'
+    | '/blog/design-file-handover-checklist'
     | '/blog/fashion-brand-launch-design'
     | '/blog/logo-design-quote'
     | '/blog/logo-vs-brand-identity'
@@ -671,6 +684,7 @@ export interface RootRouteChildren {
   SquareImageMakerRoute: typeof SquareImageMakerRoute
   ToolsRoute: typeof ToolsRoute
   YoutubeThumbnailResizerRoute: typeof YoutubeThumbnailResizerRoute
+  BlogDesignFileHandoverChecklistRoute: typeof BlogDesignFileHandoverChecklistRoute
   BlogFashionBrandLaunchDesignRoute: typeof BlogFashionBrandLaunchDesignRoute
   BlogLogoDesignQuoteRoute: typeof BlogLogoDesignQuoteRoute
   BlogLogoVsBrandIdentityRoute: typeof BlogLogoVsBrandIdentityRoute
@@ -1037,6 +1051,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BlogFashionBrandLaunchDesignRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/blog/design-file-handover-checklist': {
+      id: '/blog/design-file-handover-checklist'
+      path: '/blog/design-file-handover-checklist'
+      fullPath: '/blog/design-file-handover-checklist'
+      preLoaderRoute: typeof BlogDesignFileHandoverChecklistRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -1090,6 +1111,7 @@ const rootRouteChildren: RootRouteChildren = {
   SquareImageMakerRoute: SquareImageMakerRoute,
   ToolsRoute: ToolsRoute,
   YoutubeThumbnailResizerRoute: YoutubeThumbnailResizerRoute,
+  BlogDesignFileHandoverChecklistRoute: BlogDesignFileHandoverChecklistRoute,
   BlogFashionBrandLaunchDesignRoute: BlogFashionBrandLaunchDesignRoute,
   BlogLogoDesignQuoteRoute: BlogLogoDesignQuoteRoute,
   BlogLogoVsBrandIdentityRoute: BlogLogoVsBrandIdentityRoute,
