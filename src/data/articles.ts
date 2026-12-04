@@ -151,3 +151,75 @@ export const articles: Article[] = [
     ]
   },
 ];
+
+// Restore established search URLs with original, scope-based guidance.
+// Prices remain project-specific; these guides distinguish buyer intent from service pages.
+articles.push(
+  {
+    slug: "motion-graphics-cost-india-2026",
+    title: "How much do motion graphics cost in India? A practical quote guide",
+    description: "Understand motion graphics pricing in India: animation complexity, runtime, footage, sound, revisions and exports. Compare quotes and prepare your project brief.",
+    intro: "Motion graphics cost depends on what needs to be designed, animated and delivered—not just the video's duration. A short custom animation can require more work than a longer edit of supplied footage. Creative Skroll prepares project-specific quotes after reviewing the creative brief, source materials and intended use; there is no single published price for every project.",
+    sections: [
+      ["Start with the type of video", "An animated logo reveal may need one approved mark, a motion treatment and a few export sizes. A product explainer may also need a visual storyboard, custom illustrations, on-screen text and scene transitions. Editing existing event footage requires selecting and arranging clips, while motion-led storytelling involves designing and animating graphical elements. Ask which of these tasks the quotation actually covers."],
+      ["Compare the scope of three example briefs", "For a 6-second logo reveal, list the logo assets, animation approach, background variants and final formats. For a 15-second product promotion, list the product visuals, approved offer, scene sequence, captions and a vertical export. For a 60-second explainer, identify script approval, illustration complexity, the number of scenes, voiceover and sound. These are illustrative scopes, not fixed packages or pricing promises. Length alone does not make them comparable."],
+      ["Account for the look and production effort", "Simple typography animation may reuse existing brand elements; custom illustrations, compositing or detailed motion sequences may require additional design and iteration. Share two or three style references, describe the movement you want and clarify which visual assets already exist. References are a guide to direction, not a request to reproduce another studio's work."],
+      ["Separate production costs from design and editing", "Clarify whether you will supply approved footage, a script, voice recording, music and brand files. If the project requires shooting, licensed stock, a voice artist, new illustration or other specialist work, ask whether those are included, excluded or separately authorised. Confirm usage permissions before production."],
+      ["Decide the deliverables before comparing quotes", "A master video and platform-ready cutdowns are different deliverables. Specify runtime, aspect ratios (such as 9:16 vertical and 16:9 landscape), caption requirements, resolution, and whether alternate durations or languages are needed. Different compositions may need more than a simple crop. Agree if editable project files and linked assets are part of the handover."],
+      ["Compare revision and timing arrangements", "A useful schedule includes a direction or storyboard approval, a rough motion review and final delivery. Agree who approves the brief and who consolidates feedback. Ask what changes are included after each approval and what triggers additional scope. Share necessary deadlines and allow time for asset preparation, feedback and exports."],
+      ["Get an estimate you can evaluate", "Send a short brief including purpose, audience, reference style, approximate duration, available assets, output list, review contact and deadline. Ask for the scope, exclusions and any third-party costs to be shown clearly in the quote. Discuss your budget range and priorities rather than asking multiple designers to price an undefined video."]
+    ],
+    service: "/services/motion-graphics",
+    showreel: true,
+    checklist: ["Video objective, audience and message", "Approximate duration, scene requirements and visual references", "Source footage, logo, approved script and brand assets", "Required aspect ratios, cutdowns, captions and audio", "Approval steps, revisions, deadline and budget range", "Usage rights, handover and third-party production costs"],
+    faqs: [
+      {question: "Is a 30-second motion graphic always cheaper than a 60-second video?", answer: "No. Complexity, original asset design and review requirements may matter more than duration. Compare the actual tasks and outputs."},
+      {question: "Can I get a motion graphics estimate without footage?", answer: "Yes, you can discuss a scope without final footage. Explain what material is available or must be produced, so the estimate can identify those requirements."},
+      {question: "Does a quote include voiceover and music?", answer: "Only if agreed. Ask whether audio sourcing, recording, licensing and editing are included or separate."},
+      {question: "How can I request a Creative Skroll quote?", answer: "Use the project enquiry form with the motion graphics service selected and share your duration, style, assets, delivery formats and deadline."}
+    ]
+  },
+  {
+    slug: "motion-graphics-vs-static-design",
+    title: "Motion graphics vs static graphic design: which should you use?",
+    description: "Compare static graphics and motion graphics for social media, product promotions and brand storytelling, with examples and a practical decision checklist.",
+    intro: "Static graphic design communicates through a still composition. Motion graphics adds movement and timing to designed elements such as text, shapes, illustration and branding. Choose according to the message, audience and placement rather than assuming one format is better.",
+    sections: [
+      ["Use a static visual for a message that should be understood at a glance", "A menu card, an offer announcement, a product detail graphic or a poster often needs information that can be read in any order. Make the hierarchy clear through scale, spacing, contrast and typography. Static assets also work when a viewer needs time to examine details or refer back to information."],
+      ["Use movement when the sequence adds information", "Animation is useful when the viewer benefits from seeing steps in order, a before-and-after progression, a product feature revealed over time or a brand mark entering a composition. Motion should support the message. Decorative movement that makes the text difficult to read adds complexity without improving understanding."],
+      ["Example: one product campaign in two formats", "A hypothetical product launch may use a static hero graphic to show the product and offer together. A short vertical sequence can introduce the problem, reveal the product and end with the intended action. Both should use the same approved brand assets and offer information, but the composition and reading order can differ."],
+      ["Design for the way people experience the asset", "For short video, make the first frame understandable, ensure text has sufficient reading time, and account for viewing without sound. For still artwork, check contrast and legibility at actual display size. Consider an accessible static alternative when important information might otherwise be available only through movement."],
+      ["Compare production requirements", "Static and motion work may share brand assets, but motion typically adds timing, storyboarding, animation or editing, and export reviews. Ask for a clear list of deliverables and the intended placements before comparing quotes. Start with the simplest format that achieves the objective."],
+      ["Combine assets into a coherent system", "A launch can use motion for storytelling and static visuals for repeated information such as product specifications, menus or offers. Plan the shared colour, typography and visual hierarchy first, followed by channel-specific adaptations. Approve the same core message before producing variants."]
+    ],
+    service: "/services/motion-graphics",
+    showreel: true,
+    checklist: ["Define the important message and desired audience action", "Decide whether sequence or movement clarifies that message", "List the target placements and formats", "Check reading time, silent viewing and static alternatives", "Compare asset production and review requirements"],
+    faqs: [
+      {question: "Is motion graphics the same as video editing?", answer: "Not necessarily. Motion graphics animates designed visual elements; editing assembles and treats moving-image footage. The two can be combined."},
+      {question: "Are static social media graphics outdated?", answer: "No. A clear static design is appropriate for many information-led posts, carousels and offers. Select a format based on the task."},
+      {question: "Can a brand campaign use both?", answer: "Yes. A shared identity and message can be adapted for both still layouts and motion sequences."}
+    ]
+  },
+  {
+    slug: "social-media-design-packages-india-2026",
+    title: "Social media design packages in India: what should your business include?",
+    description: "Plan social media graphic design packages around post formats, campaign assets, templates, revisions and monthly workload. Request a scope-based quote.",
+    intro: "A useful social media design package specifies what creative assets are produced each month, in which formats, with what review process and which responsibilities lie with the business. The cost depends on workload and complexity. Creative Skroll discusses project-based and recurring design support; there is no fixed public package price.",
+    sections: [
+      ["Count design deliverables, not only publishing days", "A single-image announcement, a five-slide carousel and a reel cover are different design tasks. List the quantity of each that your content plan needs, then identify alternate language versions, platform adaptations and campaign variations. A monthly total without this breakdown is difficult to compare."],
+      ["Example: build a small monthly scope", "For a hypothetical business, a brief might request four educational single-image posts, two carousels of four slides each and two promotional creatives with story versions. This example helps explain deliverable counting, not a published package or recommendation to post a particular number of times. The actual plan should reflect your products and audience."],
+      ["Choose a reusable visual system", "Provide current brand guidelines, approved logos, colours, type and product imagery. Agree the recurring post types that can share a layout structure, and which campaigns need original concepts. A template system helps future assets remain recognisable without making every post identical."],
+      ["Clarify design, copy and social management", "Decide who supplies approved headlines, captions, product facts, offer terms, photography and video footage. Design production is not automatically content writing, account management, scheduling, ad buying or analytics. Ask that these tasks be listed separately if requested."],
+      ["Agree deadlines and approval rules", "Share a planning calendar and a single approval contact. Agree when content and images are due, how revisions are handled, and what happens when an urgent new campaign replaces planned work. Confirm final export sizes for the intended channels."],
+      ["Compare proposals using a common brief", "Ask for the included number and types of assets, design complexity, review rounds, delivery schedule, template handover, usage terms and exclusions. Explain seasonal needs and whether you want recurring support. An estimate based on these details is more informative than comparing a price without scope."]
+    ],
+    service: "/services/social-media-design",
+    checklist: ["Monthly asset list with slide counts and channel versions", "Approved brand kit, product imagery and content responsibilities", "Recurring templates and original campaign work", "Delivery schedule, review process and revision scope", "Export formats, source-file requirements and budget range"],
+    faqs: [
+      {question: "Does a social media design package include publishing?", answer: "Not automatically. Creative Skroll focuses on design production; publishing and other account-management activities need separate agreement."},
+      {question: "Can I request monthly design support?", answer: "Yes. Share your expected monthly workload, channels, deadlines and existing brand assets for a scope discussion."},
+      {question: "Can I start with one campaign before recurring work?", answer: "You can enquire about a defined project first, then discuss recurring support based on the next set of deliverables."}
+    ]
+  }
+);
