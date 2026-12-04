@@ -20,6 +20,10 @@ const schema = [
   `CREATE TABLE IF NOT EXISTS admin_attempts (
     bucket INTEGER NOT NULL, client_hash TEXT NOT NULL, count INTEGER NOT NULL,
     PRIMARY KEY(bucket,client_hash)
+  ) WITHOUT ROWID`,
+  `CREATE TABLE IF NOT EXISTS admin_reset_attempts (
+    bucket INTEGER NOT NULL, client_hash TEXT NOT NULL, count INTEGER NOT NULL,
+    PRIMARY KEY(bucket,client_hash)
   ) WITHOUT ROWID`
 ];
 const ready = new WeakMap();
