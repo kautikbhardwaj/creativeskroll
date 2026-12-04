@@ -20,6 +20,7 @@ import { Route as PortfolioRouteImport } from './routes/portfolio'
 import { Route as PhotoSignatureResizerRouteImport } from './routes/photo-signature-resizer'
 import { Route as PhotoCollageMakerRouteImport } from './routes/photo-collage-maker'
 import { Route as ImageWatermarkMakerRouteImport } from './routes/image-watermark-maker'
+import { Route as ImageToPdfRouteImport } from './routes/image-to-pdf'
 import { Route as ImageResizerRouteImport } from './routes/image-resizer'
 import { Route as ImageFormatConverterRouteImport } from './routes/image-format-converter'
 import { Route as ImageDpiCalculatorRouteImport } from './routes/image-dpi-calculator'
@@ -28,6 +29,7 @@ import { Route as ImageCompressorRouteImport } from './routes/image-compressor'
 import { Route as ImageColorPickerRouteImport } from './routes/image-color-picker'
 import { Route as ImageBlurPixelationRouteImport } from './routes/image-blur-pixelation'
 import { Route as GradientGeneratorRouteImport } from './routes/gradient-generator'
+import { Route as FontPairingGeneratorRouteImport } from './routes/font-pairing-generator'
 import { Route as FaviconGeneratorRouteImport } from './routes/favicon-generator'
 import { Route as FaqsRouteImport } from './routes/faqs'
 import { Route as ContactRouteImport } from './routes/contact'
@@ -35,6 +37,7 @@ import { Route as ColorPaletteGeneratorRouteImport } from './routes/color-palett
 import { Route as ColorContrastCheckerRouteImport } from './routes/color-contrast-checker'
 import { Route as ColorCodeConverterRouteImport } from './routes/color-code-converter'
 import { Route as BulkImageResizerRouteImport } from './routes/bulk-image-resizer'
+import { Route as AspectRatioCalculatorRouteImport } from './routes/aspect-ratio-calculator'
 import { Route as AgencyPartnershipsRouteImport } from './routes/agency-partnerships'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as IndexRouteImport } from './routes/index'
@@ -107,6 +110,11 @@ const ImageWatermarkMakerRoute = ImageWatermarkMakerRouteImport.update({
   path: '/image-watermark-maker',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ImageToPdfRoute = ImageToPdfRouteImport.update({
+  id: '/image-to-pdf',
+  path: '/image-to-pdf',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ImageResizerRoute = ImageResizerRouteImport.update({
   id: '/image-resizer',
   path: '/image-resizer',
@@ -147,6 +155,11 @@ const GradientGeneratorRoute = GradientGeneratorRouteImport.update({
   path: '/gradient-generator',
   getParentRoute: () => rootRouteImport,
 } as any)
+const FontPairingGeneratorRoute = FontPairingGeneratorRouteImport.update({
+  id: '/font-pairing-generator',
+  path: '/font-pairing-generator',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const FaviconGeneratorRoute = FaviconGeneratorRouteImport.update({
   id: '/favicon-generator',
   path: '/favicon-generator',
@@ -180,6 +193,11 @@ const ColorCodeConverterRoute = ColorCodeConverterRouteImport.update({
 const BulkImageResizerRoute = BulkImageResizerRouteImport.update({
   id: '/bulk-image-resizer',
   path: '/bulk-image-resizer',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AspectRatioCalculatorRoute = AspectRatioCalculatorRouteImport.update({
+  id: '/aspect-ratio-calculator',
+  path: '/aspect-ratio-calculator',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AgencyPartnershipsRoute = AgencyPartnershipsRouteImport.update({
@@ -272,6 +290,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/agency-partnerships': typeof AgencyPartnershipsRoute
+  '/aspect-ratio-calculator': typeof AspectRatioCalculatorRoute
   '/bulk-image-resizer': typeof BulkImageResizerRoute
   '/color-code-converter': typeof ColorCodeConverterRoute
   '/color-contrast-checker': typeof ColorContrastCheckerRoute
@@ -279,6 +298,7 @@ export interface FileRoutesByFullPath {
   '/contact': typeof ContactRoute
   '/faqs': typeof FaqsRoute
   '/favicon-generator': typeof FaviconGeneratorRoute
+  '/font-pairing-generator': typeof FontPairingGeneratorRoute
   '/gradient-generator': typeof GradientGeneratorRoute
   '/image-blur-pixelation': typeof ImageBlurPixelationRoute
   '/image-color-picker': typeof ImageColorPickerRoute
@@ -287,6 +307,7 @@ export interface FileRoutesByFullPath {
   '/image-dpi-calculator': typeof ImageDpiCalculatorRoute
   '/image-format-converter': typeof ImageFormatConverterRoute
   '/image-resizer': typeof ImageResizerRoute
+  '/image-to-pdf': typeof ImageToPdfRoute
   '/image-watermark-maker': typeof ImageWatermarkMakerRoute
   '/photo-collage-maker': typeof PhotoCollageMakerRoute
   '/photo-signature-resizer': typeof PhotoSignatureResizerRoute
@@ -316,6 +337,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/agency-partnerships': typeof AgencyPartnershipsRoute
+  '/aspect-ratio-calculator': typeof AspectRatioCalculatorRoute
   '/bulk-image-resizer': typeof BulkImageResizerRoute
   '/color-code-converter': typeof ColorCodeConverterRoute
   '/color-contrast-checker': typeof ColorContrastCheckerRoute
@@ -323,6 +345,7 @@ export interface FileRoutesByTo {
   '/contact': typeof ContactRoute
   '/faqs': typeof FaqsRoute
   '/favicon-generator': typeof FaviconGeneratorRoute
+  '/font-pairing-generator': typeof FontPairingGeneratorRoute
   '/gradient-generator': typeof GradientGeneratorRoute
   '/image-blur-pixelation': typeof ImageBlurPixelationRoute
   '/image-color-picker': typeof ImageColorPickerRoute
@@ -331,6 +354,7 @@ export interface FileRoutesByTo {
   '/image-dpi-calculator': typeof ImageDpiCalculatorRoute
   '/image-format-converter': typeof ImageFormatConverterRoute
   '/image-resizer': typeof ImageResizerRoute
+  '/image-to-pdf': typeof ImageToPdfRoute
   '/image-watermark-maker': typeof ImageWatermarkMakerRoute
   '/photo-collage-maker': typeof PhotoCollageMakerRoute
   '/photo-signature-resizer': typeof PhotoSignatureResizerRoute
@@ -361,6 +385,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/agency-partnerships': typeof AgencyPartnershipsRoute
+  '/aspect-ratio-calculator': typeof AspectRatioCalculatorRoute
   '/bulk-image-resizer': typeof BulkImageResizerRoute
   '/color-code-converter': typeof ColorCodeConverterRoute
   '/color-contrast-checker': typeof ColorContrastCheckerRoute
@@ -368,6 +393,7 @@ export interface FileRoutesById {
   '/contact': typeof ContactRoute
   '/faqs': typeof FaqsRoute
   '/favicon-generator': typeof FaviconGeneratorRoute
+  '/font-pairing-generator': typeof FontPairingGeneratorRoute
   '/gradient-generator': typeof GradientGeneratorRoute
   '/image-blur-pixelation': typeof ImageBlurPixelationRoute
   '/image-color-picker': typeof ImageColorPickerRoute
@@ -376,6 +402,7 @@ export interface FileRoutesById {
   '/image-dpi-calculator': typeof ImageDpiCalculatorRoute
   '/image-format-converter': typeof ImageFormatConverterRoute
   '/image-resizer': typeof ImageResizerRoute
+  '/image-to-pdf': typeof ImageToPdfRoute
   '/image-watermark-maker': typeof ImageWatermarkMakerRoute
   '/photo-collage-maker': typeof PhotoCollageMakerRoute
   '/photo-signature-resizer': typeof PhotoSignatureResizerRoute
@@ -407,6 +434,7 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/agency-partnerships'
+    | '/aspect-ratio-calculator'
     | '/bulk-image-resizer'
     | '/color-code-converter'
     | '/color-contrast-checker'
@@ -414,6 +442,7 @@ export interface FileRouteTypes {
     | '/contact'
     | '/faqs'
     | '/favicon-generator'
+    | '/font-pairing-generator'
     | '/gradient-generator'
     | '/image-blur-pixelation'
     | '/image-color-picker'
@@ -422,6 +451,7 @@ export interface FileRouteTypes {
     | '/image-dpi-calculator'
     | '/image-format-converter'
     | '/image-resizer'
+    | '/image-to-pdf'
     | '/image-watermark-maker'
     | '/photo-collage-maker'
     | '/photo-signature-resizer'
@@ -451,6 +481,7 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/agency-partnerships'
+    | '/aspect-ratio-calculator'
     | '/bulk-image-resizer'
     | '/color-code-converter'
     | '/color-contrast-checker'
@@ -458,6 +489,7 @@ export interface FileRouteTypes {
     | '/contact'
     | '/faqs'
     | '/favicon-generator'
+    | '/font-pairing-generator'
     | '/gradient-generator'
     | '/image-blur-pixelation'
     | '/image-color-picker'
@@ -466,6 +498,7 @@ export interface FileRouteTypes {
     | '/image-dpi-calculator'
     | '/image-format-converter'
     | '/image-resizer'
+    | '/image-to-pdf'
     | '/image-watermark-maker'
     | '/photo-collage-maker'
     | '/photo-signature-resizer'
@@ -495,6 +528,7 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/agency-partnerships'
+    | '/aspect-ratio-calculator'
     | '/bulk-image-resizer'
     | '/color-code-converter'
     | '/color-contrast-checker'
@@ -502,6 +536,7 @@ export interface FileRouteTypes {
     | '/contact'
     | '/faqs'
     | '/favicon-generator'
+    | '/font-pairing-generator'
     | '/gradient-generator'
     | '/image-blur-pixelation'
     | '/image-color-picker'
@@ -510,6 +545,7 @@ export interface FileRouteTypes {
     | '/image-dpi-calculator'
     | '/image-format-converter'
     | '/image-resizer'
+    | '/image-to-pdf'
     | '/image-watermark-maker'
     | '/photo-collage-maker'
     | '/photo-signature-resizer'
@@ -540,6 +576,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
   AgencyPartnershipsRoute: typeof AgencyPartnershipsRoute
+  AspectRatioCalculatorRoute: typeof AspectRatioCalculatorRoute
   BulkImageResizerRoute: typeof BulkImageResizerRoute
   ColorCodeConverterRoute: typeof ColorCodeConverterRoute
   ColorContrastCheckerRoute: typeof ColorContrastCheckerRoute
@@ -547,6 +584,7 @@ export interface RootRouteChildren {
   ContactRoute: typeof ContactRoute
   FaqsRoute: typeof FaqsRoute
   FaviconGeneratorRoute: typeof FaviconGeneratorRoute
+  FontPairingGeneratorRoute: typeof FontPairingGeneratorRoute
   GradientGeneratorRoute: typeof GradientGeneratorRoute
   ImageBlurPixelationRoute: typeof ImageBlurPixelationRoute
   ImageColorPickerRoute: typeof ImageColorPickerRoute
@@ -555,6 +593,7 @@ export interface RootRouteChildren {
   ImageDpiCalculatorRoute: typeof ImageDpiCalculatorRoute
   ImageFormatConverterRoute: typeof ImageFormatConverterRoute
   ImageResizerRoute: typeof ImageResizerRoute
+  ImageToPdfRoute: typeof ImageToPdfRoute
   ImageWatermarkMakerRoute: typeof ImageWatermarkMakerRoute
   PhotoCollageMakerRoute: typeof PhotoCollageMakerRoute
   PhotoSignatureResizerRoute: typeof PhotoSignatureResizerRoute
@@ -659,6 +698,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ImageWatermarkMakerRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/image-to-pdf': {
+      id: '/image-to-pdf'
+      path: '/image-to-pdf'
+      fullPath: '/image-to-pdf'
+      preLoaderRoute: typeof ImageToPdfRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/image-resizer': {
       id: '/image-resizer'
       path: '/image-resizer'
@@ -715,6 +761,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof GradientGeneratorRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/font-pairing-generator': {
+      id: '/font-pairing-generator'
+      path: '/font-pairing-generator'
+      fullPath: '/font-pairing-generator'
+      preLoaderRoute: typeof FontPairingGeneratorRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/favicon-generator': {
       id: '/favicon-generator'
       path: '/favicon-generator'
@@ -762,6 +815,13 @@ declare module '@tanstack/react-router' {
       path: '/bulk-image-resizer'
       fullPath: '/bulk-image-resizer'
       preLoaderRoute: typeof BulkImageResizerRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/aspect-ratio-calculator': {
+      id: '/aspect-ratio-calculator'
+      path: '/aspect-ratio-calculator'
+      fullPath: '/aspect-ratio-calculator'
+      preLoaderRoute: typeof AspectRatioCalculatorRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/agency-partnerships': {
@@ -895,6 +955,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
   AgencyPartnershipsRoute: AgencyPartnershipsRoute,
+  AspectRatioCalculatorRoute: AspectRatioCalculatorRoute,
   BulkImageResizerRoute: BulkImageResizerRoute,
   ColorCodeConverterRoute: ColorCodeConverterRoute,
   ColorContrastCheckerRoute: ColorContrastCheckerRoute,
@@ -902,6 +963,7 @@ const rootRouteChildren: RootRouteChildren = {
   ContactRoute: ContactRoute,
   FaqsRoute: FaqsRoute,
   FaviconGeneratorRoute: FaviconGeneratorRoute,
+  FontPairingGeneratorRoute: FontPairingGeneratorRoute,
   GradientGeneratorRoute: GradientGeneratorRoute,
   ImageBlurPixelationRoute: ImageBlurPixelationRoute,
   ImageColorPickerRoute: ImageColorPickerRoute,
@@ -910,6 +972,7 @@ const rootRouteChildren: RootRouteChildren = {
   ImageDpiCalculatorRoute: ImageDpiCalculatorRoute,
   ImageFormatConverterRoute: ImageFormatConverterRoute,
   ImageResizerRoute: ImageResizerRoute,
+  ImageToPdfRoute: ImageToPdfRoute,
   ImageWatermarkMakerRoute: ImageWatermarkMakerRoute,
   PhotoCollageMakerRoute: PhotoCollageMakerRoute,
   PhotoSignatureResizerRoute: PhotoSignatureResizerRoute,
