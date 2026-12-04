@@ -1,4 +1,4 @@
-import { ArrowUpRight, ImageDown, RefreshCw, Square, Smartphone, Images, Maximize2, MonitorPlay, Signature, Palette, Contrast, Ruler, Stamp, Printer, LayoutGrid, Blend, Image } from 'lucide-react';
+import { ArrowUpRight, ImageDown, RefreshCw, Square, Smartphone, Images, Maximize2, MonitorPlay, Signature, Palette, Contrast, Ruler, Stamp, Printer, LayoutGrid, Blend, Image, Crop, Pipette, Code, Scan } from 'lucide-react';
 
 const tools = [
   {href:'/image-compressor', title:'Image compressor', description:'Reduce image file size for quicker uploads and websites.', icon:ImageDown},
@@ -14,6 +14,10 @@ const tools = [
   {href:'/photo-collage-maker', title:'Photo collage maker', description:'Combine two to four photos in a custom layout.', icon:LayoutGrid},
   {href:'/favicon-generator', title:'Favicon generator', description:'Create six downloadable PNG favicon and icon sizes.', icon:Image},
   {href:'/gradient-generator', title:'CSS gradient generator', description:'Create custom colour gradients and copy CSS.', icon:Blend},
+  {href:'/image-cropper', title:'Image cropper, rotator & flipper', description:'Crop to exact pixels, rotate and mirror images privately.', icon:Crop},
+  {href:'/image-blur-pixelation', title:'Image blur & pixelation', description:'Create blur or pixel effects on an image locally.', icon:Scan},
+  {href:'/image-color-picker', title:'Image colour picker', description:'Sample exact pixel colours from your image.', icon:Pipette},
+  {href:'/color-code-converter', title:'Colour code converter', description:'Convert HEX, RGB and HSL colours instantly.', icon:Code},
   {href:'/color-palette-generator', title:'Colour palette generator', description:'Generate coordinated brand colours and copy HEX codes.', icon:Palette},
   {href:'/color-contrast-checker', title:'Colour contrast checker', description:'Check text and background colours against WCAG thresholds.', icon:Contrast},
   {href:'/social-image-size-planner', title:'Social image size planner', description:'Calculate dimensions for common social aspect ratios.', icon:Ruler},

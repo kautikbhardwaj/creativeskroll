@@ -23,13 +23,17 @@ import { Route as ImageWatermarkMakerRouteImport } from './routes/image-watermar
 import { Route as ImageResizerRouteImport } from './routes/image-resizer'
 import { Route as ImageFormatConverterRouteImport } from './routes/image-format-converter'
 import { Route as ImageDpiCalculatorRouteImport } from './routes/image-dpi-calculator'
+import { Route as ImageCropperRouteImport } from './routes/image-cropper'
 import { Route as ImageCompressorRouteImport } from './routes/image-compressor'
+import { Route as ImageColorPickerRouteImport } from './routes/image-color-picker'
+import { Route as ImageBlurPixelationRouteImport } from './routes/image-blur-pixelation'
 import { Route as GradientGeneratorRouteImport } from './routes/gradient-generator'
 import { Route as FaviconGeneratorRouteImport } from './routes/favicon-generator'
 import { Route as FaqsRouteImport } from './routes/faqs'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as ColorPaletteGeneratorRouteImport } from './routes/color-palette-generator'
 import { Route as ColorContrastCheckerRouteImport } from './routes/color-contrast-checker'
+import { Route as ColorCodeConverterRouteImport } from './routes/color-code-converter'
 import { Route as BulkImageResizerRouteImport } from './routes/bulk-image-resizer'
 import { Route as AgencyPartnershipsRouteImport } from './routes/agency-partnerships'
 import { Route as AboutRouteImport } from './routes/about'
@@ -118,9 +122,24 @@ const ImageDpiCalculatorRoute = ImageDpiCalculatorRouteImport.update({
   path: '/image-dpi-calculator',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ImageCropperRoute = ImageCropperRouteImport.update({
+  id: '/image-cropper',
+  path: '/image-cropper',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ImageCompressorRoute = ImageCompressorRouteImport.update({
   id: '/image-compressor',
   path: '/image-compressor',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ImageColorPickerRoute = ImageColorPickerRouteImport.update({
+  id: '/image-color-picker',
+  path: '/image-color-picker',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ImageBlurPixelationRoute = ImageBlurPixelationRouteImport.update({
+  id: '/image-blur-pixelation',
+  path: '/image-blur-pixelation',
   getParentRoute: () => rootRouteImport,
 } as any)
 const GradientGeneratorRoute = GradientGeneratorRouteImport.update({
@@ -151,6 +170,11 @@ const ColorPaletteGeneratorRoute = ColorPaletteGeneratorRouteImport.update({
 const ColorContrastCheckerRoute = ColorContrastCheckerRouteImport.update({
   id: '/color-contrast-checker',
   path: '/color-contrast-checker',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ColorCodeConverterRoute = ColorCodeConverterRouteImport.update({
+  id: '/color-code-converter',
+  path: '/color-code-converter',
   getParentRoute: () => rootRouteImport,
 } as any)
 const BulkImageResizerRoute = BulkImageResizerRouteImport.update({
@@ -249,13 +273,17 @@ export interface FileRoutesByFullPath {
   '/about': typeof AboutRoute
   '/agency-partnerships': typeof AgencyPartnershipsRoute
   '/bulk-image-resizer': typeof BulkImageResizerRoute
+  '/color-code-converter': typeof ColorCodeConverterRoute
   '/color-contrast-checker': typeof ColorContrastCheckerRoute
   '/color-palette-generator': typeof ColorPaletteGeneratorRoute
   '/contact': typeof ContactRoute
   '/faqs': typeof FaqsRoute
   '/favicon-generator': typeof FaviconGeneratorRoute
   '/gradient-generator': typeof GradientGeneratorRoute
+  '/image-blur-pixelation': typeof ImageBlurPixelationRoute
+  '/image-color-picker': typeof ImageColorPickerRoute
   '/image-compressor': typeof ImageCompressorRoute
+  '/image-cropper': typeof ImageCropperRoute
   '/image-dpi-calculator': typeof ImageDpiCalculatorRoute
   '/image-format-converter': typeof ImageFormatConverterRoute
   '/image-resizer': typeof ImageResizerRoute
@@ -289,13 +317,17 @@ export interface FileRoutesByTo {
   '/about': typeof AboutRoute
   '/agency-partnerships': typeof AgencyPartnershipsRoute
   '/bulk-image-resizer': typeof BulkImageResizerRoute
+  '/color-code-converter': typeof ColorCodeConverterRoute
   '/color-contrast-checker': typeof ColorContrastCheckerRoute
   '/color-palette-generator': typeof ColorPaletteGeneratorRoute
   '/contact': typeof ContactRoute
   '/faqs': typeof FaqsRoute
   '/favicon-generator': typeof FaviconGeneratorRoute
   '/gradient-generator': typeof GradientGeneratorRoute
+  '/image-blur-pixelation': typeof ImageBlurPixelationRoute
+  '/image-color-picker': typeof ImageColorPickerRoute
   '/image-compressor': typeof ImageCompressorRoute
+  '/image-cropper': typeof ImageCropperRoute
   '/image-dpi-calculator': typeof ImageDpiCalculatorRoute
   '/image-format-converter': typeof ImageFormatConverterRoute
   '/image-resizer': typeof ImageResizerRoute
@@ -330,13 +362,17 @@ export interface FileRoutesById {
   '/about': typeof AboutRoute
   '/agency-partnerships': typeof AgencyPartnershipsRoute
   '/bulk-image-resizer': typeof BulkImageResizerRoute
+  '/color-code-converter': typeof ColorCodeConverterRoute
   '/color-contrast-checker': typeof ColorContrastCheckerRoute
   '/color-palette-generator': typeof ColorPaletteGeneratorRoute
   '/contact': typeof ContactRoute
   '/faqs': typeof FaqsRoute
   '/favicon-generator': typeof FaviconGeneratorRoute
   '/gradient-generator': typeof GradientGeneratorRoute
+  '/image-blur-pixelation': typeof ImageBlurPixelationRoute
+  '/image-color-picker': typeof ImageColorPickerRoute
   '/image-compressor': typeof ImageCompressorRoute
+  '/image-cropper': typeof ImageCropperRoute
   '/image-dpi-calculator': typeof ImageDpiCalculatorRoute
   '/image-format-converter': typeof ImageFormatConverterRoute
   '/image-resizer': typeof ImageResizerRoute
@@ -372,13 +408,17 @@ export interface FileRouteTypes {
     | '/about'
     | '/agency-partnerships'
     | '/bulk-image-resizer'
+    | '/color-code-converter'
     | '/color-contrast-checker'
     | '/color-palette-generator'
     | '/contact'
     | '/faqs'
     | '/favicon-generator'
     | '/gradient-generator'
+    | '/image-blur-pixelation'
+    | '/image-color-picker'
     | '/image-compressor'
+    | '/image-cropper'
     | '/image-dpi-calculator'
     | '/image-format-converter'
     | '/image-resizer'
@@ -412,13 +452,17 @@ export interface FileRouteTypes {
     | '/about'
     | '/agency-partnerships'
     | '/bulk-image-resizer'
+    | '/color-code-converter'
     | '/color-contrast-checker'
     | '/color-palette-generator'
     | '/contact'
     | '/faqs'
     | '/favicon-generator'
     | '/gradient-generator'
+    | '/image-blur-pixelation'
+    | '/image-color-picker'
     | '/image-compressor'
+    | '/image-cropper'
     | '/image-dpi-calculator'
     | '/image-format-converter'
     | '/image-resizer'
@@ -452,13 +496,17 @@ export interface FileRouteTypes {
     | '/about'
     | '/agency-partnerships'
     | '/bulk-image-resizer'
+    | '/color-code-converter'
     | '/color-contrast-checker'
     | '/color-palette-generator'
     | '/contact'
     | '/faqs'
     | '/favicon-generator'
     | '/gradient-generator'
+    | '/image-blur-pixelation'
+    | '/image-color-picker'
     | '/image-compressor'
+    | '/image-cropper'
     | '/image-dpi-calculator'
     | '/image-format-converter'
     | '/image-resizer'
@@ -493,13 +541,17 @@ export interface RootRouteChildren {
   AboutRoute: typeof AboutRoute
   AgencyPartnershipsRoute: typeof AgencyPartnershipsRoute
   BulkImageResizerRoute: typeof BulkImageResizerRoute
+  ColorCodeConverterRoute: typeof ColorCodeConverterRoute
   ColorContrastCheckerRoute: typeof ColorContrastCheckerRoute
   ColorPaletteGeneratorRoute: typeof ColorPaletteGeneratorRoute
   ContactRoute: typeof ContactRoute
   FaqsRoute: typeof FaqsRoute
   FaviconGeneratorRoute: typeof FaviconGeneratorRoute
   GradientGeneratorRoute: typeof GradientGeneratorRoute
+  ImageBlurPixelationRoute: typeof ImageBlurPixelationRoute
+  ImageColorPickerRoute: typeof ImageColorPickerRoute
   ImageCompressorRoute: typeof ImageCompressorRoute
+  ImageCropperRoute: typeof ImageCropperRoute
   ImageDpiCalculatorRoute: typeof ImageDpiCalculatorRoute
   ImageFormatConverterRoute: typeof ImageFormatConverterRoute
   ImageResizerRoute: typeof ImageResizerRoute
@@ -628,11 +680,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ImageDpiCalculatorRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/image-cropper': {
+      id: '/image-cropper'
+      path: '/image-cropper'
+      fullPath: '/image-cropper'
+      preLoaderRoute: typeof ImageCropperRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/image-compressor': {
       id: '/image-compressor'
       path: '/image-compressor'
       fullPath: '/image-compressor'
       preLoaderRoute: typeof ImageCompressorRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/image-color-picker': {
+      id: '/image-color-picker'
+      path: '/image-color-picker'
+      fullPath: '/image-color-picker'
+      preLoaderRoute: typeof ImageColorPickerRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/image-blur-pixelation': {
+      id: '/image-blur-pixelation'
+      path: '/image-blur-pixelation'
+      fullPath: '/image-blur-pixelation'
+      preLoaderRoute: typeof ImageBlurPixelationRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/gradient-generator': {
@@ -675,6 +748,13 @@ declare module '@tanstack/react-router' {
       path: '/color-contrast-checker'
       fullPath: '/color-contrast-checker'
       preLoaderRoute: typeof ColorContrastCheckerRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/color-code-converter': {
+      id: '/color-code-converter'
+      path: '/color-code-converter'
+      fullPath: '/color-code-converter'
+      preLoaderRoute: typeof ColorCodeConverterRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/bulk-image-resizer': {
@@ -816,13 +896,17 @@ const rootRouteChildren: RootRouteChildren = {
   AboutRoute: AboutRoute,
   AgencyPartnershipsRoute: AgencyPartnershipsRoute,
   BulkImageResizerRoute: BulkImageResizerRoute,
+  ColorCodeConverterRoute: ColorCodeConverterRoute,
   ColorContrastCheckerRoute: ColorContrastCheckerRoute,
   ColorPaletteGeneratorRoute: ColorPaletteGeneratorRoute,
   ContactRoute: ContactRoute,
   FaqsRoute: FaqsRoute,
   FaviconGeneratorRoute: FaviconGeneratorRoute,
   GradientGeneratorRoute: GradientGeneratorRoute,
+  ImageBlurPixelationRoute: ImageBlurPixelationRoute,
+  ImageColorPickerRoute: ImageColorPickerRoute,
   ImageCompressorRoute: ImageCompressorRoute,
+  ImageCropperRoute: ImageCropperRoute,
   ImageDpiCalculatorRoute: ImageDpiCalculatorRoute,
   ImageFormatConverterRoute: ImageFormatConverterRoute,
   ImageResizerRoute: ImageResizerRoute,
