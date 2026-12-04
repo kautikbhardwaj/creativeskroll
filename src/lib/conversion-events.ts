@@ -1,3 +1,4 @@
+import { browserPrivacyOptOut, classifyClient } from './admin-analytics.ts';
 // Anonymous click counts, not a record of completed or unique leads/downloads.
 const additionalToolPaths = new Set(['/favicon-generator','/gradient-generator','/font-pairing-generator','/aspect-ratio-calculator','/social-banner-maker','/business-card-maker']);
 const downloadableTools = new Set(['image-compressor','image-format-converter','square-image-maker','reel-size-maker','bulk-image-resizer','image-resizer','youtube-thumbnail-resizer','photo-signature-resizer','image-watermark-maker','photo-collage-maker','favicon-generator','image-cropper','image-blur-pixelation','image-to-pdf','bulk-image-format-converter','social-banner-maker','bulk-image-compressor','image-grayscale-converter','business-card-maker']);
@@ -27,7 +28,7 @@ export function installConversionEvents() {
   document.addEventListener('click', (event) => {
     if (!event.isTrusted || event.defaultPrevented || !(event.target instanceof Element)) return;
     // Honor browser privacy signals without creating cookies or identifiers.
-    if (navigator.doNotTrack === '1' || (navigator as Navigator & {globalPrivacyControl?:boolean}).globalPrivacyControl) return;
+    if (browserPrivacyOptOut()) return;
     const link = event.target.closest('a[href]');
     const href = link?.getAttribute('href');
     if (!href) return;
@@ -36,6 +37,6 @@ export function installConversionEvents() {
     if (!tool && !kind) return;
     const payload = tool ? 'tool_download:'+tool : kind + ':' + pageSection(location.pathname);
     // Never delay navigation or retry failed telemetry.
-    void fetch('/api/conversion', {method:'POST',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:payload,keepalive:true,credentials:'omit'}).catch(()=>{});
+    void fetch('/api/conversion', {method:'POST',headers:{'Content-Type':'text/plain;charset=UTF-8','X-CS-Device':classifyClient(navigator).device},body:payload,keepalive:true,credentials:'omit',referrerPolicy:'no-referrer'}).catch(()=>{});
   }, {passive:true,capture:true});
 }
