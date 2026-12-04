@@ -22,6 +22,7 @@ export function SiteFooter() {
           <a href="/portfolio" className="hover:text-foreground">Portfolio</a>
           <a href="/#motion" className="hover:text-foreground">Motion</a>
           <a href="/privacy" className="hover:text-foreground">Privacy notice</a>
+          <button type="button" className="text-left hover:text-foreground" onClick={()=>window.dispatchEvent(new Event("cs-analytics-preferences"))}>Analytics preferences</button>
           <a href="/contact" className="hover:text-foreground">Contact</a>
         </div>
         <div className="flex flex-col gap-2 text-sm">

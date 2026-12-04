@@ -3,7 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {PAGEVIEW_PATHS,onRequestPost as pageview,onRequestGet} from '../functions/api/pageview.js';
 import {onRequestPost as conversion} from '../functions/api/conversion.js';
-import {PUBLIC_ANALYTICS_PATHS,canonicalAnalyticsPath,privacyOptOut,classifyClient,categorizeReferrer,createPageviewTracker} from '../src/lib/admin-analytics.ts';
+import {PUBLIC_ANALYTICS_PATHS,canonicalAnalyticsPath,privacyOptOut,classifyClient,categorizeReferrer,identifySource,createPageviewTracker,getAnalyticsPreference,setAnalyticsPreference} from '../src/lib/admin-analytics.ts';
 
 const origin='https://www.creativeskroll.com';
 const payload={path:'/image-compressor',device:'mobile',browser:'chrome',system:'android',referrer:'search'};
@@ -44,6 +44,12 @@ test('referrer classification never returns a raw URL or query',()=>{
   assert.equal(categorizeReferrer('https://www.linkedin.com/feed/?private',origin),'social');
   assert.equal(categorizeReferrer('https://google.com.evil.invalid/search?q=private',origin),'other');
   assert.equal(categorizeReferrer('file:///private/document',origin),'unknown');
+  assert.equal(identifySource('https://www.google.co.in/search?q=private',origin),'google');
+  assert.equal(identifySource('https://gemini.google.com/app/private',origin),'gemini');
+  assert.equal(identifySource('https://www.chatgpt.com/c/private',origin),'chatgpt');
+  assert.equal(identifySource('https://chatgpt.com.evil.invalid/private',origin),'other');
+  assert.equal(identifySource('https://private.organization.invalid/foo',origin),'other');
+  assert.equal(identifySource(origin+'/tools',origin),'internal');
 });
 test('pageview endpoint stores a single day/category aggregate row with coarse dimensions',async()=>{
   const {rows,db}=mockDb();
@@ -63,6 +69,10 @@ test('pageview enforces origin, MIME, byte cap, strict schema and DNT/GPC',async
   await check(request('x'.repeat(513)),413);
   await check(request('{bad:json}'),400);
   await check(request(JSON.stringify({...payload,query:'private'})),400);
+  await check(request(JSON.stringify({...payload,detailConsent:true})),400);
+  await check(request(JSON.stringify({...payload,source:'google',detailConsent:'yes'})),400);
+  await check(request(JSON.stringify({...payload,source:'private.example',detailConsent:true})),400);
+  await check(request(JSON.stringify({...payload,source:'google',detailConsent:true,ip:'192.0.2.9'})),400);
   for(const patch of [{path:'/tools?private=name'},{path:'/admin'},{path:'/portfolio/private'},{device:'raw-UA'},{browser:'Chrome/124'},{system:'private-device'},{referrer:'https://www.google.com/search?q=private'}]) await check(request(JSON.stringify({...payload,...patch})),400);
   await check(request(undefined,{'DNT':'1'}),204);
   await check(request(undefined,{'Sec-GPC':'1'}),204);
@@ -87,7 +97,7 @@ test('conversion Analytics Engine response is preserved; optional mirror records
   assert.equal(points.length,3);
 });
 test('tracker counts initial and distinct path navigation, sends no sensitive fields, honors opt-out',()=>{
-  const replacements={navigator:{userAgent:'Mozilla Android Mobile Chrome/124 Safari/537.36',doNotTrack:'0'},window:{},document:{referrer:'https://www.google.com/search?q=private'},location:{origin},fetch:(url,init)=>{calls.push({url,init});return Promise.resolve(new Response(null,{status:204}));}};
+  const preferenceStore=new Map(); const replacements={localStorage:{getItem:key=>preferenceStore.get(key)??null,setItem:(key,value)=>preferenceStore.set(key,value)},navigator:{userAgent:'Mozilla Android Mobile Chrome/124 Safari/537.36',doNotTrack:'0'},window:{},document:{referrer:'https://www.google.com/search?q=private'},location:{origin},fetch:(url,init)=>{calls.push({url,init});return Promise.resolve(new Response(null,{status:204}));}};
   const descriptors={};const calls=[];
   for(const [key,value] of Object.entries(replacements)){
     descriptors[key]=Object.getOwnPropertyDescriptor(globalThis,key);
@@ -98,7 +108,7 @@ test('tracker counts initial and distinct path navigation, sends no sensitive fi
     track('/');track('/');track('/tools');track('/tools/');track('/admin');track('/tools');
     assert.equal(calls.length,3);
     assert.equal(calls[0].url,'/api/pageview');
-    assert.deepEqual(JSON.parse(calls[0].init.body),{path:'/',device:'mobile',browser:'chrome',system:'android',referrer:'search'});
+    assert.deepEqual(JSON.parse(calls[0].init.body),{path:'/',device:'mobile',browser:'chrome',system:'android',referrer:'search',source:'google',detailConsent:false});
     assert.equal(JSON.parse(calls[1].init.body).referrer,'internal');
     assert.equal(calls[0].init.credentials,'omit');
     assert.equal(calls[0].init.referrerPolicy,'no-referrer');
@@ -106,6 +116,12 @@ test('tracker counts initial and distinct path navigation, sends no sensitive fi
     globalThis.navigator.doNotTrack='1';
     track('/contact');
     assert.equal(calls.length,3);
+    globalThis.navigator.doNotTrack='0';
+    setAnalyticsPreference('detailed');assert.equal(getAnalyticsPreference(),'detailed');
+    track('/about');assert.equal(JSON.parse(calls[3].init.body).detailConsent,true);
+    setAnalyticsPreference('anonymous');track('/services');assert.equal(JSON.parse(calls[4].init.body).detailConsent,false);
+    setAnalyticsPreference('off');track('/privacy');assert.equal(calls.length,5);
+    setAnalyticsPreference('anonymous');
   }finally{
     for(const [key,descriptor] of Object.entries(descriptors)){if(descriptor)Object.defineProperty(globalThis,key,descriptor);else delete globalThis[key];}
   }

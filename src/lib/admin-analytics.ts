@@ -1,5 +1,5 @@
-/** Anonymous page-view categories. The analytics payload never includes an
- * identifier, full URL, query, arbitrary pathname, raw referrer or raw user-agent. */
+/** First-party pageviews. No IP, full URL, raw referrer, raw user-agent,
+ * file content or persistent identifier is sent by the browser. */
 export const PUBLIC_ANALYTICS_PATHS = new Set([
   '/','/about','/agency-partnerships','/aspect-ratio-calculator',
   '/blog','/blog/design-file-handover-checklist','/blog/fashion-brand-launch-design','/blog/logo-design-quote',
@@ -38,8 +38,25 @@ export function canonicalAnalyticsPath(path:string):string|null {
 export function privacyOptOut(signals:ClientSignals,legacyTrack?:string|null):boolean {
   return signals.globalPrivacyControl===true || ['1','yes'].includes((signals.doNotTrack??'').toLowerCase()) || ['1','yes'].includes((legacyTrack??'').toLowerCase());
 }
-export function browserPrivacyOptOut():boolean {
+export type AnalyticsPreference='anonymous'|'detailed'|'off';
+const preferenceKey='cs-visit-analytics-v1';
+let memoryPreference:AnalyticsPreference|null=null;
+export function getAnalyticsPreference():AnalyticsPreference|null {
+  try {
+    const stored=localStorage.getItem(preferenceKey);
+    if(stored==='anonymous'||stored==='detailed'||stored==='off')return stored;
+  }catch{}
+  return memoryPreference;
+}
+export function setAnalyticsPreference(preference:AnalyticsPreference):void {
+  memoryPreference=preference;
+  try{localStorage.setItem(preferenceKey,preference);}catch{}
+}
+export function browserSignalOptOut():boolean {
   return privacyOptOut(navigator,(window as Window&{doNotTrack?:string|null}).doNotTrack);
+}
+export function browserPrivacyOptOut():boolean {
+  return browserSignalOptOut()||getAnalyticsPreference()==='off';
 }
 
 export function classifyClient(signals:ClientSignals):{device:Device;browser:Browser;system:System} {
@@ -91,6 +108,26 @@ export function categorizeReferrer(referrer:string,origin:string):Referrer {
   }catch{return 'unknown';}
 }
 
+/** Allowlisted platform names only; never send arbitrary hostnames or URLs. */
+export function identifySource(referrer:string,origin:string):string {
+  const channel=categorizeReferrer(referrer,origin);
+  if(['direct','internal','unknown'].includes(channel))return channel;
+  let host:string;
+  try{host=new URL(referrer).hostname.toLowerCase().replace(/\.$/,'');}catch{return 'unknown';}
+  const sources:[string,string[]][]=[
+    ['google',searchHosts.filter(x=>x.startsWith('google.'))],
+    ['bing',['bing.com']],['duckduckgo',['duckduckgo.com']],['yahoo',['search.yahoo.com','search.yahoo.co.jp']],
+    ['chatgpt',['chatgpt.com','chat.openai.com']],['perplexity',['perplexity.ai']],['gemini',['gemini.google.com']],['copilot',['copilot.microsoft.com']],
+    ['instagram',['instagram.com']],['facebook',['facebook.com']],['linkedin',['linkedin.com']],
+    ['pinterest',['pinterest.com']],['youtube',['youtube.com','youtu.be']],['x',['twitter.com','x.com','t.co']],
+    ['reddit',['reddit.com']],['whatsapp',['whatsapp.com','wa.me']],
+  ];
+  // Match specific AI hosts before the broader google/search name.
+  if(matchesHost(host,'gemini.google.com'))return 'gemini';
+  for(const [source,domains] of sources)if(domains.some(domain=>matchesHost(host,domain)))return source;
+  return channel==='search'?'other_search':channel==='social'?'other_social':'other';
+}
+
 /** Called on initial router load and after resolved path navigations. Same
  * canonical path (including query/hash-only changes) is not counted again. */
 export function createPageviewTracker(): (path:string)=>void {
@@ -103,7 +140,9 @@ export function createPageviewTracker(): (path:string)=>void {
     trackedNavigation=true;
     lastPath=path;
     if(!path||browserPrivacyOptOut())return;
-    const payload={path,...classifyClient(navigator),referrer:initial?categorizeReferrer(document.referrer,location.origin):'internal'};
+    const payload={path,...classifyClient(navigator),referrer:initial?categorizeReferrer(document.referrer,location.origin):'internal',
+      source:initial?identifySource(document.referrer,location.origin):'internal',
+      detailConsent:getAnalyticsPreference()==='detailed'};
     // Browser-level privacy opt-outs are honored server-side too.
     void fetch('/api/pageview',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload),credentials:'omit',referrerPolicy:'no-referrer',keepalive:true}).catch(()=>{});
   };

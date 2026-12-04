@@ -1,9 +1,11 @@
-// Only aggregates by UTC day and bounded, coarse categories. No visitor IDs,
-// IP addresses, user-agent strings, precise locations, query strings or filenames.
+// Long-term totals remain aggregate-only. Short-lived event history stores
+// a server timestamp and bounded categories, with IP/city only by explicit opt-in.
 const devices = new Set(['desktop','mobile','tablet','unknown']);
 const browsers = new Set(['chrome','safari','firefox','edge','opera','other','unknown']);
 const systems = new Set(['windows','macos','android','ios','linux','chromeos','other','unknown']);
 const referrers = new Set(['direct','internal','search','social','other','unknown']);
+export const VISIT_RETENTION_MS=7*86400000;
+export const VISIT_SOURCES=new Set(['direct','internal','google','bing','duckduckgo','yahoo','other_search','chatgpt','perplexity','gemini','copilot','instagram','facebook','linkedin','pinterest','youtube','x','reddit','whatsapp','other_social','other','unknown']);
 const kinds = new Set(['pageview','whatsapp','enquiry_link','tool_download']);
 const schema = [
   `CREATE TABLE IF NOT EXISTS admin_events (
@@ -13,6 +15,14 @@ const schema = [
     count INTEGER NOT NULL DEFAULT 1 CHECK(count > 0),
     PRIMARY KEY(day,kind,category,device,browser,system,referrer,country)
   ) WITHOUT ROWID`,
+  `CREATE TABLE IF NOT EXISTS admin_visit_events (
+    id INTEGER PRIMARY KEY, occurred_at INTEGER NOT NULL,
+    page TEXT NOT NULL, country TEXT NOT NULL, region TEXT, city TEXT, ip TEXT,
+    device TEXT NOT NULL, browser TEXT NOT NULL, system TEXT NOT NULL,
+    referrer TEXT NOT NULL, source TEXT NOT NULL, detailed INTEGER NOT NULL CHECK(detailed IN (0,1)),
+    CHECK(detailed=1 OR (region IS NULL AND city IS NULL AND ip IS NULL))
+  )`,
+  `CREATE INDEX IF NOT EXISTS admin_visit_time ON admin_visit_events(occurred_at)`,
   `CREATE TABLE IF NOT EXISTS admin_sessions (
     token_hash TEXT PRIMARY KEY NOT NULL, expires_at INTEGER NOT NULL
   ) WITHOUT ROWID`,
@@ -41,17 +51,45 @@ export async function ensureAdminDb(env) {
 export const utcDay = (now = Date.now()) => new Date(now).toISOString().slice(0,10);
 function allowed(value,set) { return set.has(value) ? value : 'unknown'; }
 function countryCode(value) { return typeof value==='string' && /^[A-Z]{2}$/.test(value) ? value : 'unknown'; }
+function aggregateStatement(db,kind,category,device,browser,system,referrer,country,now=Date.now()) {
+  if (!kinds.has(kind) || typeof category !== 'string' || category.length > 100 || !/^[a-z0-9/_-]+$/.test(category)) return null;
+  return db.prepare(`INSERT INTO admin_events(day,kind,category,device,browser,system,referrer,country,count)
+    VALUES(?,?,?,?,?,?,?,?,1) ON CONFLICT(day,kind,category,device,browser,system,referrer,country)
+    DO UPDATE SET count=count+1`).bind(utcDay(now),kind,category,allowed(device,devices),allowed(browser,browsers),allowed(system,systems),allowed(referrer,referrers),countryCode(country));
+}
 async function addEvent(env,kind,category,device,browser,system,referrer,country) {
   if (!env?.ADMIN_DB) return false;
-  if (!kinds.has(kind) || typeof category !== 'string' || category.length > 100 || !/^[a-z0-9/_-]+$/.test(category)) return false;
   const db = await ensureAdminDb(env);
-  await db.prepare(`INSERT INTO admin_events(day,kind,category,device,browser,system,referrer,country,count)
-    VALUES(?,?,?,?,?,?,?,?,1) ON CONFLICT(day,kind,category,device,browser,system,referrer,country)
-    DO UPDATE SET count=count+1`).bind(utcDay(),kind,category,allowed(device,devices),allowed(browser,browsers),allowed(system,systems),allowed(referrer,referrers),countryCode(country)).run();
+  const statement=aggregateStatement(db,kind,category,device,browser,system,referrer,country);
+  if(!statement)return false;
+  await statement.run();
   return true;
 }
-export async function recordPageview(env,{path,device,browser,system,referrer,country}) {
-  return addEvent(env,'pageview',path,device,browser,system,referrer,country);
+const cleanLocation=value=>typeof value==='string'&&value.length<=100&&!/[\u0000-\u001f\u007f]/.test(value)&&value.trim()?value.trim():null;
+export function validVisitIp(value){
+  if(typeof value!=='string'||value.length>45||!value)return null;
+  if(/^(?:[0-9]{1,3}\.){3}[0-9]{1,3}$/.test(value)&&value.split('.').every(part=>Number(part)<=255&&String(Number(part))===part))return value;
+  if(value.includes(':')&&/^[a-fA-F0-9:.]+$/.test(value)){
+    try{const host=new URL('http://['+value+']/').hostname;return host.startsWith('[')?host.slice(1,-1):null;}catch{}
+  }
+  return null;
+}
+export async function recordPageview(env,{path,device,browser,system,referrer,country},details,now=Date.now()) {
+  if(details===undefined)return addEvent(env,'pageview',path,device,browser,system,referrer,country);
+  if(!env?.ADMIN_DB)return false;
+  const db=await ensureAdminDb(env);
+  const aggregate=aggregateStatement(db,'pageview',path,device,browser,system,referrer,country,now);
+  if(!aggregate)return false;
+  const detailed=details.consent===true;
+  // Atomic aggregate + event insertion. Old clients have no details payload.
+  await db.batch([
+    aggregate,
+    db.prepare(`INSERT INTO admin_visit_events(occurred_at,page,country,region,city,ip,device,browser,system,referrer,source,detailed)
+      VALUES(?,?,?,?,?,?,?,?,?,?,?,?)`).bind(now,path,countryCode(country),detailed?cleanLocation(details.region):null,detailed?cleanLocation(details.city):null,
+      detailed?validVisitIp(details.ip):null,allowed(device,devices),allowed(browser,browsers),allowed(system,systems),allowed(referrer,referrers),allowed(details.source,VISIT_SOURCES),detailed?1:0),
+    db.prepare('DELETE FROM admin_visit_events WHERE occurred_at < ?').bind(now-VISIT_RETENTION_MS)
+  ]);
+  return true;
 }
 export async function recordConversion(env,{event,section,device}) {
   if (!['whatsapp','enquiry_link','tool_download'].includes(event)) return false;
@@ -81,6 +119,9 @@ export async function readStats(env,{days,device},now=Date.now()) {
   const list = (kind,column) => q(`SELECT ${column} AS label,SUM(count) AS count FROM admin_events
       WHERE ${base} AND kind='${kind}' GROUP BY ${column} ORDER BY count DESC,label ASC LIMIT 100`);
   // All SQL fragments and dimensions below are constants, not user inputs.
+  const visitStart=Math.max(Date.parse(start+'T00:00:00Z'),now-VISIT_RETENTION_MS);
+  const visitBase='occurred_at >= ? AND occurred_at <= ?'+(device==='all'?'':' AND device = ?');
+  const visitQ=sql=>db.prepare(sql).bind(...(device==='all'?[visitStart,now]:[visitStart,now,device]));
   const queries = [
     q(`SELECT day,kind,SUM(count) AS count FROM admin_events WHERE ${base} GROUP BY day,kind ORDER BY day`),
     list('pageview','country'), list('pageview','referrer'), list('pageview','category'),
@@ -96,7 +137,11 @@ export async function readStats(env,{days,device},now=Date.now()) {
     q(`SELECT day,country,device,browser,system,referrer,category AS page,count
       FROM admin_events WHERE ${base} AND kind='pageview'
       ORDER BY day DESC,count DESC,country,device,browser,system,referrer,category LIMIT 1000`),
-    q(`SELECT COUNT(*) AS rows FROM admin_events WHERE ${base} AND kind='pageview'`)
+    q(`SELECT COUNT(*) AS rows FROM admin_events WHERE ${base} AND kind='pageview'`),
+    db.prepare('DELETE FROM admin_visit_events WHERE occurred_at < ?').bind(now-VISIT_RETENTION_MS),
+    visitQ(`SELECT occurred_at AS timestamp,page,country,region,city,ip,device,browser,system,referrer,source,detailed
+      FROM admin_visit_events WHERE ${visitBase} ORDER BY occurred_at DESC,id DESC LIMIT 500`),
+    visitQ(`SELECT COUNT(*) AS rows FROM admin_visit_events WHERE ${visitBase}`)
   ];
   const data = await db.batch(queries);
   const result = (i)=>Array.isArray(data[i]?.results)?data[i].results:[];
@@ -114,5 +159,8 @@ export async function readStats(env,{days,device},now=Date.now()) {
   const overview={total:number(rawOverview.total),today:number(rawOverview.today),week:number(rawOverview.week),countries:number(rawOverview.countries)};
   const activity=result(10).map(row=>({day:row.day,country:row.country,device:row.device,browser:row.browser,system:row.system,referrer:row.referrer,page:row.page,count:number(row.count)}));
   const activityRows=number(result(11)[0]?.rows);
-  return {overview,activity,activityRows,days,device,startedAt:typeof startedAt==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(startedAt)?startedAt:null,totals,daily:[...dayMap.values()],countries:breakdown(1),referrers:breakdown(2),pages:breakdown(3),devices:breakdown(4),browsers:breakdown(5),systems:breakdown(6),tools:breakdown(7)};
+  const visits=result(13).map(row=>({timestamp:number(row.timestamp),page:row.page,country:row.country,
+    region:row.detailed===1?row.region:null,city:row.detailed===1?row.city:null,ip:row.detailed===1?row.ip:null,
+    device:row.device,browser:row.browser,system:row.system,referrer:row.referrer,source:row.source,detailed:row.detailed===1}));
+  return {visits,visitRows:number(result(14)[0]?.rows),overview,activity,activityRows,days,device,startedAt:typeof startedAt==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(startedAt)?startedAt:null,totals,daily:[...dayMap.values()],countries:breakdown(1),referrers:breakdown(2),pages:breakdown(3),devices:breakdown(4),browsers:breakdown(5),systems:breakdown(6),tools:breakdown(7)};
 }

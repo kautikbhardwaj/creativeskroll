@@ -2,8 +2,9 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {DatabaseSync} from 'node:sqlite';
 import {authStatus,login,signOut,sessionValid,checkKey} from '../functions/_shared/admin-auth.js';
-import {recordPageview,recordConversion,readStats,statsFilter} from '../functions/_shared/admin-data.js';
-import {normalizeStats,sortActivity,makeCsv} from '../public/admin-dashboard.js';
+import {recordPageview,recordConversion,readStats,statsFilter,VISIT_RETENTION_MS,validVisitIp} from '../functions/_shared/admin-data.js';
+import {normalizeStats,sortActivity,sortVisits,makeCsv} from '../public/admin-dashboard.js';
+import {onRequestPost as pageviewEndpoint} from '../functions/api/pageview.js';
 import {onRequest as statsEndpoint} from '../functions/api/admin/stats.js';
 // Exercise the actual SQLite DDL, upsert, prepared statements, reporting and
 // session lifecycle. All identities and keys below are synthetic test fixtures.
@@ -219,5 +220,55 @@ test('provider redirects fail closed and never forward credentials',async()=>{
     const {resetPassword}=await import('../functions/_shared/admin-auth.js');
     assert.equal((await resetPassword(resetRequest(),env,now,redirectProvider)).status,503);
     assert.equal(calls,2);
+  }finally{f.close();}
+});
+
+test('recent event log is chronological, consent-gated, owner-only and kept apart from aggregates',async()=>{
+  const f=setup(),now=Date.now();
+  try{
+    const common={path:'/tools',device:'desktop',browser:'chrome',system:'windows',referrer:'search',country:'IN'};
+    await recordPageview(f.env,common); // old event, aggregate only
+    const req=(consent,headers={},extra={})=>{
+      const r=new Request(origin+'/api/pageview',{method:'POST',headers:{Origin:origin,'Content-Type':'application/json','CF-Connecting-IP':'192.0.2.42','X-Forwarded-For':'198.51.100.77',...headers},body:JSON.stringify({path:'/image-compressor',device:'mobile',browser:'safari',system:'ios',referrer:'search',source:'google',detailConsent:consent,...extra})});
+      Object.defineProperty(r,'cf',{value:{country:'IN',city:'Fixture City',region:'Fixture Region',latitude:'12.345',longitude:'67.890',asn:12345}});
+      return r;
+    };
+    assert.equal((await pageviewEndpoint({request:req(false),env:f.env})).status,204);
+    assert.equal((await pageviewEndpoint({request:req(true),env:f.env})).status,204);
+    assert.equal((await pageviewEndpoint({request:req(true,{'Sec-GPC':'1'}),env:f.env})).status,204);
+    assert.equal((await pageviewEndpoint({request:req(true,{}, {ip:'198.51.100.77'}),env:f.env})).status,400);
+    const current=await readStats(f.env,{days:30,device:'all'});
+    assert.equal(current.totals.pageviews,3);
+    assert.equal(current.visitRows,2);
+    assert.equal(current.visits.length,2);
+    const full=current.visits.find(row=>row.detailed),anonymous=current.visits.find(row=>!row.detailed);
+    assert.equal(full.ip,'192.0.2.42');
+    assert.equal(full.city,'Fixture City');assert.equal(full.region,'Fixture Region');
+    assert.equal(full.country,'IN');assert.equal(full.source,'google');assert.equal(full.page,'/image-compressor');
+    assert.ok(full.timestamp>=now&&full.timestamp<=Date.now());
+    assert.equal(anonymous.ip,null);assert.equal(anonymous.city,null);assert.equal(anonymous.region,null);
+    const {visits}=normalizeStats(current,30,'all');
+    assert.equal(sortVisits(visits,'fixture City').length,1);
+    assert.equal(sortVisits(visits,'192.0.2.42').length,1);
+    assert.equal(sortVisits(visits,'India').length,2);
+    assert.equal(sortVisits(visits,'','timestamp','desc',true).length,1);
+    assert.ok(!makeCsv(normalizeStats(current,30,'all')).includes('192.0.2.42'));
+    assert.ok(!JSON.stringify(current).includes('198.51.100.77'));
+    assert.ok(!JSON.stringify(current).includes('12.345'));
+    assert.equal((await statsEndpoint({request:request('GET','/api/admin/stats?days=30&device=all'),env:f.env})).status,401);
+    const signed=await login(request('POST','/api/admin/auth',{candidate:key}),f.env);
+    const report=await statsEndpoint({request:request('GET','/api/admin/stats?days=30&device=mobile',{cookie:signed.headers.get('set-cookie').split(';')[0]}),env:f.env});
+    assert.equal(report.status,200);assert.match(report.headers.get('Cache-Control'),/no-store/);
+    const reportData=await report.json();assert.equal(reportData.visits.length,2);
+    assert.equal(reportData.totals.pageviews,2);
+    // Old entries are expired from detailed report and purged from active D1;
+    // anonymous long-term aggregate counts are retained.
+    f.sql.prepare('UPDATE admin_visit_events SET occurred_at=? WHERE detailed=1').run(now-VISIT_RETENTION_MS-1);
+    const after=await readStats(f.env,{days:90,device:'all'},Date.now());
+    assert.equal(after.visitRows,1);assert.equal(after.totals.pageviews,3);
+    assert.equal(f.sql.prepare('SELECT COUNT(*) AS n FROM admin_visit_events WHERE detailed=1').get().n,0);
+    assert.equal(validVisitIp('2001:db8::1'),'2001:db8::1');
+    for(const invalid of ['999.2.4.5','192.0.2.42, 198.51.100.7','::garbage','x.com','012.0.0.1','1.2.3.4/8'])assert.equal(validVisitIp(invalid),null);
+    assert.throws(()=>normalizeStats({...current,visits:[{...anonymous,ip:'192.0.2.42'}]},30,'all'));
   }finally{f.close();}
 });

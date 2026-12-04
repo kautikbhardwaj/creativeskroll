@@ -2,6 +2,7 @@ import { useEffect } from "react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { createRootRouteWithContext, Outlet, Link, useRouter, useRouterState } from "@tanstack/react-router";
 
+import { VisitAnalyticsChoice } from "@/components/VisitAnalyticsChoice";
 import { getSeoForPath, imageUrl, safeJson } from "@/lib/seo";
 
 function NotFoundComponent() {
@@ -113,6 +114,7 @@ function RootComponent() {
   return (
     <QueryClientProvider client={queryClient}>
       <Outlet />
+      <VisitAnalyticsChoice />
     </QueryClientProvider>
   );
 }

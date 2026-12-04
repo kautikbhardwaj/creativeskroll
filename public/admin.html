@@ -72,7 +72,7 @@
       </section>
       <form class="table-controls" id="filters">
         <div class="table-left">
-          <div class="search-wrap"><span class="search-icon" aria-hidden="true">⌕</span><label class="visually-hidden" for="activity-search">Search visitor activity</label><input type="search" class="search-input" id="activity-search" placeholder="Search country, browser, page…" maxlength="200" autocomplete="off"></div>
+          <div class="search-wrap"><span class="search-icon" aria-hidden="true">⌕</span><label class="visually-hidden" for="activity-search">Search visitor activity</label><input type="search" class="search-input" id="activity-search" placeholder="Search IP, city, country, page…" maxlength="200" autocomplete="off"></div>
           <button class="btn-sm active" id="filter-all" data-device="all" type="button" aria-pressed="true">All</button>
           <button class="btn-sm" id="filter-mobile" data-device="mobile" type="button" aria-pressed="false">Mobile</button>
           <button class="btn-sm" id="filter-desktop" data-device="desktop" type="button" aria-pressed="false">Desktop</button>
@@ -80,9 +80,32 @@
           <div class="filter-field"><label for="days">Date range</label><select id="days"><option value="1">Today (UTC)</option><option value="7">Last 7 days</option><option value="30" selected>Last 30 days</option><option value="90">Last 90 days</option></select></div>
           <div class="filter-field"><label for="device">Device</label><select id="device"><option value="all">All devices</option><option value="desktop">Desktop</option><option value="mobile">Mobile</option><option value="tablet">Tablet</option><option value="unknown">Unknown</option></select></div>
         </div>
-        <span class="result-count" id="result-count" role="status"></span>
+        <span class="result-count" id="visit-result-count" role="status"></span>
       </form>
       <div id="stats-content" hidden>
+        <section class="extra-report" aria-labelledby="visit-heading">
+          <div class="table-controls"><h2 id="visit-heading">Recent visit history</h2><label class="detail-filter"><input type="checkbox" id="detailed-only"> Show detailed visits only</label></div>
+          <p class="table-note">One row per recorded pageview · Time shown in IST (India Standard Time). IP and approximate city/state appear only for visitors who allow detailed analytics. History shows the most recent 7 days; date filters are UTC. These are pageviews, not unique people.</p>
+          <div class="table-wrap" tabindex="0" role="region" aria-label="Recent visit history">
+            <table id="visit-table"><caption class="visually-hidden">Recent individual pageview events</caption><thead><tr>
+              <th scope="col" aria-sort="descending"><button type="button" data-visit-sort="timestamp">Time (IST) ↕</button></th>
+              <th scope="col"><button type="button" data-visit-sort="ip">Network IP ↕</button></th>
+              <th scope="col"><button type="button" data-visit-sort="city">City ↕</button></th>
+              <th scope="col"><button type="button" data-visit-sort="region">State / region ↕</button></th>
+              <th scope="col"><button type="button" data-visit-sort="country">Country ↕</button></th>
+              <th scope="col"><button type="button" data-visit-sort="device">Device ↕</button></th>
+              <th scope="col"><button type="button" data-visit-sort="browser">Browser ↕</button></th>
+              <th scope="col"><button type="button" data-visit-sort="system">OS ↕</button></th>
+              <th scope="col"><button type="button" data-visit-sort="source">Source ↕</button></th>
+              <th scope="col"><button type="button" data-visit-sort="page">Page ↕</button></th>
+              <th scope="col"><button type="button" data-visit-sort="detailed">Privacy ↕</button></th>
+            </tr></thead><tbody id="visit-tbody"></tbody></table>
+            <div class="empty-state" id="visit-empty" hidden><h3>No recent pageviews in this view</h3><p>New visits appear as they are recorded. Earlier grouped counts cannot be reconstructed as individual history. Try all devices and a wider date range.</p></div>
+          </div>
+          <p class="table-note">Network-based location is approximate. Anonymous-only events show “Not shared”; missing edge metadata is shown as “Unavailable”. Export CSV includes aggregate data only, not private IPs.</p>
+        </section>
+        <section class="extra-report" aria-labelledby="grouped-heading">
+        <div class="table-controls"><h2 id="grouped-heading">Historical grouped activity</h2><span class="result-count" id="result-count" role="status"></span></div>
         <div class="table-wrap" tabindex="0" role="region" aria-label="Aggregate visitor activity">
           <table id="visitors-table">
             <caption class="visually-hidden">Aggregate pageview activity, not individual visitors</caption>
@@ -100,7 +123,7 @@
           </table>
           <div id="empty-state" class="empty-state" hidden><h3>No recorded activity in this view</h3><p>Try a wider date range or all devices. Recorded counts begin with the current analytics system.</p></div>
         </div>
-        <p class="table-note">Each row groups pageview events with the same day, country, device, browser, OS, referrer category and page. It does not identify a person or report a unique visitor, IP, exact location, screen size or ISP.</p>
+        <p class="table-note">Each row groups pageview events with the same day, country, device, browser, OS, referrer category and page. It does not identify a person or report a unique visitor. Historical records remain grouped.</p></section>
         <section class="stats-grid" aria-label="Selected period events">
           <article class="stat-card"><div class="stat-card-label">Pageviews</div><div class="stat-card-value" id="total-pageviews">—</div><div class="stat-card-sub">Selected period</div></article>
           <article class="stat-card"><div class="stat-card-label">WhatsApp clicks</div><div class="stat-card-value" id="total-whatsapp">—</div><div class="stat-card-sub">Recorded clicks</div></article>
