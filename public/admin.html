@@ -25,13 +25,23 @@
       <div class="access-card">
         <p class="eyebrow">Private workspace</p>
         <h1 id="access-heading">Studio <span>insights.</span></h1>
-        <p class="muted">Sign in with the owner access key to view the aggregate activity recorded by Creative Skroll.</p>
+        <p class="muted">Sign in to view the aggregate activity recorded by Creative Skroll.</p>
         <p id="access-status" class="notice" role="status" aria-live="polite">Checking secure session…</p>
-        <form id="login-form" method="post" action="/api/admin/auth" autocomplete="off" hidden>
+        <form id="login-form" method="post" action="/api/admin/auth" hidden>
+          <div id="password-fields" hidden>
+            <label for="admin-username">Username or email</label>
+            <input id="admin-username" type="text" autocomplete="username" maxlength="254" spellcheck="false" autocapitalize="off" disabled>
+            <label for="admin-password">Password</label>
+            <input id="admin-password" type="password" autocomplete="current-password" maxlength="1024" disabled>
+          </div>
+          <div id="key-fields">
           <label for="access-key">Owner access key</label>
           <input id="access-key" type="password" required maxlength="80" autocomplete="off" aria-describedby="key-hint" spellcheck="false" autocapitalize="off">
           <p id="key-hint" class="muted small">Enter your 64-character lowercase hexadecimal key. We do not store it in this page.</p>
+          </div>
           <button id="login-button" class="button primary" type="submit" disabled>Sign in</button>
+          <button id="reset-password" class="button secondary" type="button" hidden disabled>Forgot password?</button>
+          <p id="reset-hint" class="muted small" hidden>Send a reset link to the registered Creative Skroll owner email. No password is sent by email.</p>
         </form>
         <button id="retry-access" class="button secondary" type="button" hidden>Retry session check</button>
         <p class="access-foot muted">This workspace displays aggregate event counts, not individual visitor identities.</p>

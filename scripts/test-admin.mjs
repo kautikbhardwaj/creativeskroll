@@ -108,3 +108,76 @@ test('real database aggregates report counts and device/date filters, not indivi
     assert.deepEqual(columns,['day','kind','category','device','browser','system','referrer','country','count']);
   }finally{f.close();}
 });
+
+const fakeIdentity={ADMIN_AUTH_MODE:'password',ADMIN_FIREBASE_API_KEY:'synthetic_key_for_testing_only',ADMIN_FIREBASE_OWNER_UID:'owner-fixture',ADMIN_OWNER_EMAIL:'owner@example.invalid',ADMIN_OWNER_USERNAME:'owner'};
+const password='synthetic-test-password';
+const passwordRequest=(username='owner',pass=password,opts={})=>request('POST','/api/admin/auth',{...opts,body:JSON.stringify({username,password:pass})});
+const resetRequest=(opts={})=>request('POST','/api/admin/reset',{...opts,body:opts.body??'{}'});
+function identityProvider(options={}){
+  const calls=[];
+  const fetcher=async (url,config)=>{
+    const body=JSON.parse(config.body);
+    const action=new URL(url).pathname;
+    calls.push({action,body});
+    assert.equal(config.method,'POST');assert.equal(config.redirect,'error');
+    assert.match(url,/^https:\/\/identitytoolkit\.googleapis\.com\/v1\/accounts:/);
+    if(action.endsWith('signInWithPassword')){
+      if(body.password!==password)return Response.json({error:{message:'INVALID_LOGIN_CREDENTIALS'}},{status:400});
+      return Response.json({localId:options.uid??fakeIdentity.ADMIN_FIREBASE_OWNER_UID,email:options.email??fakeIdentity.ADMIN_OWNER_EMAIL,idToken:'synthetic-provider-token',refreshToken:'not-retained'});
+    }
+    if(action.endsWith('sendOobCode')){
+      return options.resetFails?Response.json({error:{message:'USER_NOT_FOUND'}},{status:400}):Response.json({email:fakeIdentity.ADMIN_OWNER_EMAIL});
+    }
+    throw new Error('unexpected provider action');
+  };
+  return {fetcher,calls};
+}
+test('password mode accepts only the pinned owner; rejects old access key and invalidates old sessions',async()=>{
+  const f=setup(),provider=identityProvider(),now=Date.now();
+  const env={...f.env,...fakeIdentity};
+  try{
+    const old=await login(request('POST','/api/admin/auth',{candidate:key}),f.env,now);
+    const oldCookie=old.headers.get('set-cookie').split(';')[0];
+    assert.equal(await sessionValid(request('GET','/api/admin/auth',{cookie:oldCookie}),env,now),false);
+    assert.equal((await authStatus(request(),{...env,ADMIN_FIREBASE_OWNER_UID:''})).status,503);
+    assert.equal((await login(request('POST','/api/admin/auth',{candidate:key}),{...env,ADMIN_FIREBASE_OWNER_UID:''},now,provider.fetcher)).status,503);
+    assert.deepEqual(await (await authStatus(request(),env)).json(),{configured:true,authenticated:false,mode:'password'});
+    assert.equal((await login(request('POST','/api/admin/auth',{candidate:key}),env,now,provider.fetcher)).status,401);
+    assert.equal((await login(passwordRequest('other'),env,now,provider.fetcher)).status,401);
+    assert.equal(provider.calls.length,0);
+    assert.equal((await login(passwordRequest('owner','wrong'),env,now,provider.fetcher)).status,401);
+    assert.equal((await login(passwordRequest(),env,now,identityProvider({uid:'not-owner'}).fetcher)).status,401);
+    assert.equal((await login(passwordRequest(),env,now,identityProvider({email:'other@example.invalid'}).fetcher)).status,401);
+    const result=await login(passwordRequest('OWNER@EXAMPLE.INVALID'),env,now,provider.fetcher);
+    assert.equal(result.status,200);
+    assert.match(result.headers.get('set-cookie'),/Max-Age=3600; HttpOnly; Secure; SameSite=Strict/);
+    const session=result.headers.get('set-cookie').split(';')[0];
+    const response=await result.json();assert.deepEqual(response,{configured:true,authenticated:true});
+    assert.equal(await sessionValid(request('GET','/api/admin/auth',{cookie:session}),env,now),true);
+    assert.equal(await sessionValid(request('GET','/api/admin/auth',{cookie:session}),env,now+3601000),false);
+    assert.equal(await sessionValid(request('GET','/api/admin/auth',{cookie:session}),{...env,ADMIN_FIREBASE_OWNER_UID:'different'},now),false);
+    assert.equal(await sessionValid(request('GET','/api/admin/auth',{cookie:session}),f.env,now),false);
+    assert.equal((await signOut(request('DELETE','/api/admin/auth',{cookie:session}),env)).status,200);
+    assert.equal(await sessionValid(request('GET','/api/admin/auth',{cookie:session}),env,now),false);
+  }finally{f.close();}
+});
+test('recovery is fail-closed until configured, fixed-recipient, honest on errors and rate-limited globally and per client',async()=>{
+  const f=setup(),provider=identityProvider(),env={...f.env,...fakeIdentity};
+  const {resetPassword}=await import('../functions/_shared/admin-auth.js');
+  const now=Date.now();
+  try{
+    assert.equal((await resetPassword(resetRequest(),f.env,now,provider.fetcher)).status,503);
+    assert.equal((await resetPassword(resetRequest({originHeader:'https://evil.example'}),env,now,provider.fetcher)).status,403);
+    assert.equal((await resetPassword(resetRequest({body:JSON.stringify({email:'attacker@example.invalid'})}),env,now,provider.fetcher)).status,400);
+    assert.equal(provider.calls.length,0);
+    assert.deepEqual(await (await resetPassword(resetRequest(),env,now,provider.fetcher)).json(),{sent:true});
+    assert.equal((await resetPassword(resetRequest(),env,now,provider.fetcher)).status,429);
+    assert.equal((await resetPassword(resetRequest({ip:'192.0.2.22'}),env,now,provider.fetcher)).status,200);
+    assert.equal((await resetPassword(resetRequest({ip:'192.0.2.23'}),env,now,provider.fetcher)).status,200);
+    assert.equal((await resetPassword(resetRequest({ip:'192.0.2.24'}),env,now,provider.fetcher)).status,429);
+    assert.equal(provider.calls.length,3);
+    assert.ok(provider.calls.every(c=>c.body.email===fakeIdentity.ADMIN_OWNER_EMAIL&&c.body.requestType==='PASSWORD_RESET'));
+    assert.equal((await resetPassword(resetRequest(),env,now+3601000,identityProvider({resetFails:true}).fetcher)).status,503);
+    assert.ok(f.sql.prepare('SELECT client_hash FROM admin_reset_attempts').all().every(x=>x.client_hash==='global'||/^[0-9a-f]{64}$/.test(x.client_hash)));
+  }finally{f.close();}
+});
