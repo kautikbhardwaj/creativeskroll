@@ -63,8 +63,10 @@ export function makeCsv(stats) {
 function init(){
   const $=id=>document.getElementById(id);
   const access=$('access-panel'), dashboard=$('dashboard'), login=$('login-form'), keyInput=$('access-key'), loginButton=$('login-button'), retry=$('retry-access'), logout=$('logout'), refresh=$('refresh'), exportButton=$('export-csv');
+  const usernameInput=$('admin-username'), passwordInput=$('admin-password'), passwordFields=$('password-fields'), keyFields=$('key-fields'), resetButton=$('reset-password'), resetHint=$('reset-hint');
   const statusAccess=$('access-status'), statusStats=$('stats-status'), statsContent=$('stats-content');
   const days=$('days'), device=$('device'), breakdown=$('breakdown'), search=$('search'), sort=$('sort');
+  let authMode='key';
   let currentStats=null, statsRequest=null, authGeneration=0, authBusy=false, authenticated=false, csvUrl=null, csvTimer=null;
   const text=(el,value)=>{el.textContent=value;};
   function notice(el,message,error=false){text(el,message);el.classList.toggle('error',error);}
@@ -80,7 +82,12 @@ function init(){
   }
   function showAccess(message,{canLogin=false,canRetry=false,signOutPending=false,error=false}={}){
     authenticated=false;clearStats();dashboard.hidden=true;access.hidden=false;
-    keyInput.value='';login.hidden=!canLogin;loginButton.disabled=!canLogin;
+    keyInput.value='';passwordInput.value='';login.hidden=!canLogin;loginButton.disabled=!canLogin;
+    const usePassword=authMode==='password';
+    keyFields.hidden=usePassword;keyInput.disabled=usePassword;keyInput.required=!usePassword;
+    passwordFields.hidden=!usePassword;usernameInput.disabled=!usePassword;passwordInput.disabled=!usePassword;
+    usernameInput.required=usePassword;passwordInput.required=usePassword;
+    resetButton.hidden=!usePassword;resetButton.disabled=!usePassword||!canLogin;resetHint.hidden=!usePassword;
     retry.hidden=!canRetry;retry.disabled=false;
     logout.hidden=!signOutPending;logout.disabled=false;
     notice(statusAccess,message,error);
@@ -149,7 +156,7 @@ function init(){
     }finally{if(statsRequest===controller){statsRequest=null;refresh.disabled=false;}}
   }
   function showDashboard(){
-    authenticated=true;keyInput.value='';access.hidden=true;dashboard.hidden=false;logout.hidden=false;logout.disabled=false;
+    authenticated=true;keyInput.value='';passwordInput.value='';access.hidden=true;dashboard.hidden=false;logout.hidden=false;logout.disabled=false;
     const heading=$('dashboard-heading');heading.tabIndex=-1;heading.focus();
     void loadStats();
   }
@@ -166,6 +173,7 @@ function init(){
       if(operation!==authGeneration)return;
       if(typeof state?.authenticated!=='boolean'||typeof state?.configured!=='boolean')throw new Error('Invalid session status');
       if(!state.configured){showAccess('Owner authentication setup is pending. Try again after access has been configured.',{canRetry:true});return;}
+      authMode=state.mode==='password'?'password':'key';
       if(state.authenticated){showDashboard();return;}
       showAccess('Sign in to your private studio workspace.',{canLogin:true});
     }catch{
@@ -175,15 +183,18 @@ function init(){
   login.addEventListener('submit',async e=>{
     e.preventDefault();
     if(authBusy||login.hidden)return;
-    const accessKey=keyInput.value.trim();
-    keyInput.value='';
-    if(!/^[a-f0-9]{64}$/.test(accessKey)){notice(statusAccess,'Enter your 64-character lowercase hexadecimal owner key.',true);keyInput.focus();return;}
-    const operation=++authGeneration;authBusy=true;loginButton.disabled=true;
+    const usePassword=authMode==='password';
+    const credentials=usePassword?{username:usernameInput.value.trim(),password:passwordInput.value}:{accessKey:keyInput.value.trim()};
+    keyInput.value='';passwordInput.value='';
+    if(usePassword?(!credentials.username||!credentials.password):!(/^[a-f0-9]{64}$/.test(credentials.accessKey))){
+      notice(statusAccess,usePassword?'Enter your username and password.':'Enter your 64-character lowercase hexadecimal owner key.',true);(usePassword?usernameInput:keyInput).focus();return;
+    }
+    const operation=++authGeneration;authBusy=true;loginButton.disabled=true;resetButton.disabled=true;
     try{
       notice(statusAccess,'Signing in securely…');
-      const response=await fetch('/api/admin/auth',{method:'POST',credentials:'same-origin',cache:'no-store',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({accessKey})});
+      const response=await fetch('/api/admin/auth',{method:'POST',credentials:'same-origin',cache:'no-store',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(credentials)});
       if(operation!==authGeneration)return;
-      if(response.status===401){showAccess('Access key not accepted. Please try again.',{canLogin:true,error:true});keyInput.focus();return;}
+      if(response.status===401){showAccess(usePassword?'Incorrect username or password. Please try again.':'Access key not accepted. Please try again.',{canLogin:true,error:true});(usePassword?passwordInput:keyInput).focus();return;}
       if(response.status===503){showAccess('Owner authentication setup is pending.',{canRetry:true});return;}
       if(response.status===429){showAccess('Too many attempts. Wait before trying again.',{canRetry:true,error:true});return;}
       if(!response.ok)throw new Error('Sign-in failed');
@@ -191,7 +202,23 @@ function init(){
       await checkSession();
     }catch{
       if(operation===authGeneration)showAccess('Unable to sign in securely. Retry the session check.',{canRetry:true,error:true});
-    }finally{if(operation===authGeneration){authBusy=false;if(!login.hidden)loginButton.disabled=false;}}
+    }finally{if(operation===authGeneration){authBusy=false;if(!login.hidden){loginButton.disabled=false;resetButton.disabled=authMode!=='password';}}}
+  });
+  resetButton.addEventListener('click',async ()=>{
+    if(authBusy||login.hidden||authMode!=='password')return;
+    const operation=++authGeneration;authBusy=true;loginButton.disabled=true;resetButton.disabled=true;
+    passwordInput.value='';
+    try{
+      notice(statusAccess,'Requesting a password reset link…');
+      const response=await fetch('/api/admin/reset',{method:'POST',credentials:'same-origin',cache:'no-store',headers:{'Content-Type':'application/json',Accept:'application/json'},body:'{}'});
+      if(operation!==authGeneration)return;
+      if(response.status===429){notice(statusAccess,'Please wait before requesting another reset link.',true);return;}
+      if(!response.ok){notice(statusAccess,'The reset link could not be sent. Please try again later.',true);return;}
+      const result=await response.json();
+      if(result?.sent!==true)throw new Error('Unknown recovery status');
+      notice(statusAccess,'Reset link sent to the registered owner email. Check your inbox and spam folder.');
+    }catch{if(operation===authGeneration)notice(statusAccess,'The reset link could not be sent. Please try again later.',true);}
+    finally{if(operation===authGeneration){authBusy=false;loginButton.disabled=false;resetButton.disabled=false;}}
   });
   retry.addEventListener('click',()=>{if(!authBusy)void checkSession();});
   logout.addEventListener('click',async ()=>{

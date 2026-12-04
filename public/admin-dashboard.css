@@ -36,6 +36,9 @@ h2{font:normal 1.65rem/1.25 Georgia,"Times New Roman",serif;margin-bottom:10px}
 .access-card{width:min(100%,550px);border:1px solid var(--border);background:var(--panel);padding:clamp(22px,5vw,48px);border-radius:26px;box-shadow:var(--shadow)}
 .access-card h1{font-size:clamp(2.4rem,8vw,4rem)}
 #login-form{display:grid;gap:12px;margin-block:24px}
+#password-fields,#key-fields{display:grid;gap:10px}
+#password-fields label{margin:2px 0 0}
+#reset-hint{margin:0}
 #login-form .button{margin-top:4px;width:100%}
 .access-foot{font-size:.82rem;margin:20px 0 14px}
 .text-link{text-underline-offset:4px}
