@@ -15,13 +15,17 @@ import { RouterProvider } from "@tanstack/react-router";
 import { makeRouter } from "./router";
 
 import { installConversionEvents } from "./lib/conversion-events";
+import { createPageviewTracker } from "./lib/admin-analytics";
 
 installConversionEvents();
 const router = makeRouter();
+const trackPageview = createPageviewTracker();
+router.subscribe("onResolved", event => trackPageview(event.toLocation.pathname));
 const rootEl = document.getElementById("root")!;
 // Load the matched route before replacing the static markup, to avoid a blank
 // screen during module loading. The prerendered HTML is also fully crawlable.
 router.load().then(() => {
+  trackPageview(router.state.location.pathname);
   createRoot(rootEl).render(
     <StrictMode><RouterProvider router={router} /></StrictMode>,
   );

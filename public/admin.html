@@ -1,1 +1,137 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Temporarily unavailable | Creativeskroll</title></head><body style="font-family:system-ui;background:#141412;color:#f4efe6;padding:3rem"><h1>Temporarily unavailable</h1><p>This legacy tool is disabled while secure access is being configured.</p><a href="/" style="color:#e2bd7a">Return to Creativeskroll</a></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Studio analytics | Creative Skroll</title>
+  <link rel="stylesheet" href="/admin-dashboard.css">
+  <script type="module" src="/admin-dashboard.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="topbar">
+    <div class="shell topbar-inner">
+      <a href="/" class="wordmark" aria-label="Creative Skroll homepage">Creative<span>Skroll</span><small>STUDIO ANALYTICS</small></a>
+      <div class="top-actions">
+        <span class="workspace">Owner workspace</span>
+        <button id="logout" class="button secondary" type="button" hidden>Sign out</button>
+      </div>
+    </div>
+  </header>
+  <main id="main" class="shell" tabindex="-1">
+    <noscript><p class="notice error">JavaScript is required to sign in and view the private analytics dashboard.</p></noscript>
+    <section id="access-panel" class="access-panel" aria-labelledby="access-heading">
+      <div class="access-card">
+        <p class="eyebrow">Private workspace</p>
+        <h1 id="access-heading">Studio <span>insights.</span></h1>
+        <p class="muted">Sign in with the owner access key to view the aggregate activity recorded by Creative Skroll.</p>
+        <p id="access-status" class="notice" role="status" aria-live="polite">Checking secure session…</p>
+        <form id="login-form" method="post" action="/api/admin/auth" autocomplete="off" hidden>
+          <label for="access-key">Owner access key</label>
+          <input id="access-key" type="password" required maxlength="80" autocomplete="off" aria-describedby="key-hint" spellcheck="false" autocapitalize="off">
+          <p id="key-hint" class="muted small">Enter your 64-character lowercase hexadecimal key. We do not store it in this page.</p>
+          <button id="login-button" class="button primary" type="submit" disabled>Sign in</button>
+        </form>
+        <button id="retry-access" class="button secondary" type="button" hidden>Retry session check</button>
+        <p class="access-foot muted">This workspace displays aggregate event counts, not individual visitor identities.</p>
+        <a href="/" class="text-link">Return to the website →</a>
+      </div>
+    </section>
+
+    <section id="dashboard" hidden aria-labelledby="dashboard-heading">
+      <div class="heading-row">
+        <div>
+          <p class="eyebrow">Performance overview</p>
+          <h1 id="dashboard-heading">Studio <span>insights.</span></h1>
+          <p class="muted">Understand how visitors discover Creative Skroll, use SkrollKit and express interest in design services.</p>
+        </div>
+        <button id="refresh" class="button secondary" type="button">Refresh data</button>
+      </div>
+      <form id="filters" class="filter-bar">
+        <div class="filter-field">
+          <label for="days">Date range</label>
+          <select id="days"><option value="1">Today (UTC)</option><option value="7">Last 7 days</option><option value="30" selected>Last 30 days</option><option value="90">Last 90 days</option></select>
+        </div>
+        <div class="filter-field">
+          <label for="device">Device</label>
+          <select id="device"><option value="all">All devices</option><option value="desktop">Desktop</option><option value="mobile">Mobile</option><option value="tablet">Tablet</option><option value="unknown">Unknown</option></select>
+        </div>
+        <button class="button primary" type="submit">Apply filters</button>
+        <div class="filter-spacer"></div>
+        <button id="export-csv" class="button secondary" type="button" disabled>Export CSV</button>
+      </form>
+      <p id="stats-status" class="notice" role="status" aria-live="polite">Waiting for analytics data.</p>
+      <div id="stats-content" hidden>
+        <div class="report-caption">
+          <p id="report-period"></p>
+          <p id="tracking-start"></p>
+        </div>
+        <section class="summary-grid" aria-label="Event totals">
+          <article class="summary-card">
+            <p class="metric-label">Pageviews</p>
+            <p id="total-pageviews" class="metric-value">—</p>
+            <p class="metric-note">Recorded pageview events</p>
+          </article>
+          <article class="summary-card">
+            <p class="metric-label">WhatsApp clicks</p>
+            <p id="total-whatsapp" class="metric-value">—</p>
+            <p class="metric-note">Clicks to open WhatsApp</p>
+          </article>
+          <article class="summary-card">
+            <p class="metric-label">Enquiry-link clicks</p>
+            <p id="total-enquiryLinks" class="metric-value">—</p>
+            <p class="metric-note">Recorded enquiry-link activity</p>
+          </article>
+          <article class="summary-card">
+            <p class="metric-label">Tool downloads</p>
+            <p id="total-downloads" class="metric-value">—</p>
+            <p class="metric-note">Recorded download events</p>
+          </article>
+        </section>
+        <aside class="caveat">
+          <h2>What these numbers mean</h2>
+          <p>Counts represent recorded events, not unique people, completed enquiries, paying customers, confirmed sales or completed file transfers. Tracking may be incomplete due to blocked scripts, consent settings or the date collection began. A recorded zero is distinct from unavailable data.</p>
+        </aside>
+        <section class="panel" aria-labelledby="daily-heading">
+          <div class="panel-heading"><div><p class="eyebrow">Over time</p><h2 id="daily-heading">Daily activity</h2><p class="muted">Daily aggregate counts, grouped by UTC calendar date, as returned by the analytics service.</p></div></div>
+          <div class="table-wrap" tabindex="0" role="region" aria-label="Daily activity table">
+            <table>
+              <caption class="visually-hidden">Daily pageview, WhatsApp click, enquiry-link and download event counts</caption>
+              <thead><tr><th scope="col">Day</th><th scope="col" class="numeric">Pageviews</th><th scope="col" class="numeric">WhatsApp clicks</th><th scope="col" class="numeric">Enquiry-link clicks</th><th scope="col" class="numeric">Downloads</th></tr></thead>
+              <tbody id="daily-body"></tbody>
+            </table>
+          </div>
+          <p id="daily-empty" class="muted empty" hidden>No daily rows returned for these filters.</p>
+        </section>
+        <section class="panel" aria-labelledby="breakdown-heading">
+          <div class="panel-heading"><div><p class="eyebrow">Audience and content</p><h2 id="breakdown-heading">Aggregate breakdowns</h2><p class="muted">Compare the labels returned for each category. These tables are aggregate distributions, not visitor-level records.</p></div></div>
+          <div class="breakdown-controls">
+            <div class="filter-field"><label for="breakdown">Category</label><select id="breakdown"><option value="pages">Pages</option><option value="tools">Tools</option><option value="countries">Countries</option><option value="referrers">Referrers</option><option value="devices">Devices</option><option value="browsers">Browsers</option><option value="systems">Operating systems</option></select></div>
+            <div class="filter-field search-field"><label for="search">Find a label</label><input id="search" type="search" placeholder="Search this category" maxlength="200" autocomplete="off"></div>
+            <div class="filter-field"><label for="sort">Sort by</label><select id="sort"><option value="count-desc">Highest count</option><option value="count-asc">Lowest count</option><option value="label-asc">Label A–Z</option><option value="label-desc">Label Z–A</option></select></div>
+          </div>
+          <p id="breakdown-meta" class="muted small" role="status"></p>
+          <div class="table-wrap" tabindex="0" role="region" aria-label="Aggregate breakdown table">
+            <table>
+              <caption id="breakdown-caption" class="visually-hidden">Aggregate page counts</caption>
+              <thead><tr><th scope="col">Label</th><th scope="col">Relative count</th><th scope="col" class="numeric">Count</th></tr></thead>
+              <tbody id="breakdown-body"></tbody>
+            </table>
+          </div>
+          <p id="breakdown-empty" class="muted empty" hidden>No labels match this view.</p>
+        </section>
+      </div>
+      <section class="panel resource-panel" aria-labelledby="resources-heading">
+        <div class="panel-heading"><div><p class="eyebrow">Owner reporting</p><h2 id="resources-heading">More analytics resources</h2><p class="muted">Open the official services for data not available in this dashboard. Each requires its own account access.</p></div></div>
+        <div class="resource-grid">
+          <a href="https://dash.cloudflare.com/" target="_blank" rel="noopener noreferrer"><strong>Cloudflare Web Analytics</strong><span>Open owner dashboard ↗</span></a>
+          <a href="https://search.google.com/search-console" target="_blank" rel="noopener noreferrer"><strong>Google Search Console</strong><span>Search performance and indexing ↗</span></a>
+          <a href="https://www.bing.com/webmasters/" target="_blank" rel="noopener noreferrer"><strong>Bing Webmaster Tools</strong><span>Search and crawl reporting ↗</span></a>
+        </div>
+      </section>
+    </section>
+  </main>
+  <footer class="shell footer"><span>Creative Skroll · Private studio workspace</span><a class="text-link" href="/privacy">Privacy information</a></footer>
+</body>
+</html>

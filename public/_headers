@@ -7,5 +7,11 @@
   Strict-Transport-Security: max-age=31536000
 /admin*
   X-Robots-Tag: noindex, nofollow
+  Cache-Control: no-store
+  Referrer-Policy: no-referrer
 /update-bot*
   X-Robots-Tag: noindex, nofollow
+/api/admin/*
+  Cache-Control: no-store, private
+  X-Robots-Tag: noindex, nofollow
+  Referrer-Policy: no-referrer
