@@ -1,5 +1,6 @@
 import type { AnyRouter } from "@tanstack/react-router";
 import { commonFaqs } from "../data/services";
+import { tools } from "../data/tool-catalog";
 
 export const SITE_URL = "https://www.creativeskroll.com";
 export const SITE_NAME = "Creative Skroll";
@@ -135,29 +136,25 @@ export function getSeoForPath(router: AnyRouter, pathname: string): { seo: PageS
       { "@type": "ListItem", position: 2, name: crumbs[page.path], item: canonical },
     ],
   });
-  const tools: Record<string, string> = {
-    "/color-palette-generator": "Color Palette Generator",
-    "/image-compressor": "Image Compressor",
-    "/color-contrast-checker": "Color Contrast Checker",
-    "/social-image-size-planner": "Social Image Size Planner",
-    "/image-format-converter": "Image Format Converter",
-    "/square-image-maker": "Square Image Maker",
-    "/reel-size-maker": "Reel Size Maker",
-    "/bulk-image-resizer": "Bulk Image Resizer",
-    "/image-resizer": "Image Resizer",
-    "/youtube-thumbnail-resizer": "YouTube Thumbnail Resizer",
-    "/photo-signature-resizer": "Photo and Signature Resizer",
-  };
-  if (tools[page.path]) extra.push({
+  if (page.path === "/tools") extra.push({
+    "@context": "https://schema.org", "@type": "ItemList", "@id": canonical + "#tool-list",
+    name: "SkrollKit free online tools",
+    numberOfItems: tools.length,
+    itemListElement: tools.map((tool, i) => ({
+      "@type": "ListItem", position: i + 1, name: tool.title, url: SITE_URL + tool.href,
+    })),
+  });
+  const tool = tools.find(entry => entry.href === page.path);
+  if (tool) extra.push({
     "@context": "https://schema.org", "@type": "BreadcrumbList",
     itemListElement: [
       { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL + "/" },
       { "@type": "ListItem", position: 2, name: "Free tools", item: SITE_URL + "/tools" },
-      { "@type": "ListItem", position: 3, name: tools[page.path], item: canonical },
+      { "@type": "ListItem", position: 3, name: tool.title, item: canonical },
     ],
   }, {
     "@context": "https://schema.org", "@type": "WebApplication", "@id": canonical + "#application",
-    name: tools[page.path], url: canonical, description: page.description, applicationCategory: "DesignApplication",
+    name: tool.title, url: canonical, description: page.description, applicationCategory: "DesignApplication",
     operatingSystem: "Any", browserRequirements: "Requires a modern web browser", isAccessibleForFree: true,
     mainEntityOfPage: { "@id": canonical + "#webpage" },
     offers: { "@type": "Offer", price: 0, priceCurrency: "INR" }, publisher: { "@id": organization["@id"] },

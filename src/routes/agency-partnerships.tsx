@@ -1,7 +1,7 @@
 import { createFileRoute } from '@tanstack/react-router';
 import { PageFrame, Breadcrumbs, QuestionList, ProjectCta } from '@/components/ServiceLanding';
 export const Route = createFileRoute('/agency-partnerships')({
-  staticData: {seo:{title:'White-Label Graphic Design Support | Creative Skroll',description:'Discuss project-based or recurring creative support for design, branding, packaging, social media and motion work with Creative Skroll.'}},
+  staticData: {seo:{title:'White-Label Design Support for Agencies | Creative Skroll',description:'Discuss remote white-label graphic design for agencies in India and internationally: branding, social media, packaging and motion design.'}},
   component: AgencyPartnerships,
 });
 function AgencyPartnerships(){ return <PageFrame><div className="mx-auto max-w-5xl px-6 md:px-10">
@@ -30,6 +30,20 @@ function AgencyPartnerships(){ return <PageFrame><div className="mx-auto max-w-5
     {question:"What should an agency include in its design brief?",answer:"Provide the brand guidelines, approved copy and assets, output dimensions, file formats, deadlines, revision expectations and designated reviewer. Confirm that you have permission to share client materials."},
     {question:"Can agencies outside India enquire?",answer:"Yes, remote enquiries are welcome. Share the working time zone, currency, project milestones and approval schedule so both parties can agree workable conditions."}
   ]}/></section>
-  <section className="mt-12 rounded-3xl border border-border bg-card p-6"><h2 className="font-serif text-3xl">Working across borders</h2><p className="mt-3 text-muted-foreground">Creative Skroll is based in Jaipur, India, and welcomes enquiries from international clients. Share your time zone, preferred feedback process and currency so these can be addressed when the project is scoped.</p><a href="/contact?service=white-label" className="mt-6 inline-block rounded-full bg-primary px-6 py-3 text-primary-foreground">Discuss agency support →</a><a href="/portfolio" className="ml-4 inline-block text-primary underline">View portfolio</a></section>
+  <section className="mt-12 rounded-3xl border border-border bg-card p-6">
+    <h2 className="font-serif text-3xl">Working across borders</h2>
+    <p className="mt-3 text-muted-foreground">Creative Skroll is based in Jaipur, India, and welcomes remote enquiries from international agencies. Share the following details at project enquiry so both teams can confirm a workable approach, rather than assuming fixed hours or response times.</p>
+    <ul className="mt-5 list-disc space-y-3 pl-5 text-muted-foreground">
+      <li><strong>Review schedule:</strong> specify your time zone, preferred meeting windows, milestones and who sends consolidated feedback.</li>
+      <li><strong>Deliverables:</strong> list required sizes, platforms, editable files and exports; confirm brand assets and approval responsibilities.</li>
+      <li><strong>Project terms:</strong> discuss quote currency, invoicing requirements, payment milestones, usage rights and confidentiality before work starts.</li>
+      <li><strong>Client materials:</strong> share only materials you are authorised to use, through an agreed file-sharing method. Confirm whether work can be shown publicly.</li>
+    </ul>
+    <p className="mt-5 text-muted-foreground">Use our <a href="/blog/prepare-a-design-brief" className="text-primary underline">design brief guide</a> and <a href="/blog/design-file-handover-checklist" className="text-primary underline">file handover checklist</a> to define a scope. <a href="/pricing" className="text-primary underline">Compare pricing factors</a> before requesting a tailored estimate.</p>
+    <div className="mt-6 flex flex-wrap items-center gap-4">
+      <a href="/contact?service=white-label" className="rounded-full bg-primary px-6 py-3 text-primary-foreground">Discuss agency support →</a>
+      <a href="/portfolio" className="text-primary underline">View portfolio</a>
+    </div>
+  </section>
   <ProjectCta service="white-label agency design support" serviceSlug="white-label"/>
 </div></PageFrame>}

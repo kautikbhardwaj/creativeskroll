@@ -30,7 +30,8 @@ function HirePage() {
       <p className="mt-3 text-muted-foreground">Choose the work your business needs today. Discuss connected deliverables together rather than ordering disconnected artwork.</p>
       <div className="mt-6 grid gap-4 sm:grid-cols-2">
         {[
-          ['logo-design', 'Logo and visual identity', 'For a launch, discuss the mark, variants and applications. For a broader visual identity, include colour, typography and brand guidance.'],
+          ['logo-design', 'Logo design', 'For a launch, discuss the mark, variants and applications, including where it must remain recognisable at small sizes.'],
+          ['brand-identity', 'Brand identity design', 'For a consistent business look, discuss colour, typography, stationery, brand guidance and digital or printed applications.'],
           ['restaurant-menu-design', 'Restaurant and hospitality design', 'Coordinate the logo, menu, takeaway artwork and opening promotion. Provide menu content and printer specifications.'],
           ['print-packaging', 'Print and packaging design', 'Share the printer’s exact dimensions, dielines if relevant, and approved product text before artwork begins.'],
           ['social-media-design', 'Marketing and social media design', 'List your campaign assets, channels and monthly workload; decide who supplies the content and approves designs.'],
@@ -49,6 +50,19 @@ function HirePage() {
       </div>
     </section>
     <section className="mt-14">
+      <h2 className="font-serif text-3xl">Planning a local business launch?</h2>
+      <p className="mt-3 max-w-3xl text-muted-foreground">For a Jaipur café, shop or product business, consider where customers will first encounter your brand. A sign needs to be readable from a distance; a menu or label needs clear information; social posts need mobile-friendly layouts. Plan these uses together, and confirm printer or supplier requirements before commissioning production artwork.</p>
+      <p className="mt-3 max-w-3xl text-muted-foreground">If you work with a local printer, request dimensions, material specifications and approval proofs separately from the design quote. For digital campaigns or remote work, agree file formats and a review process suited to your team.</p>
+      <div className="mt-6 grid gap-4 sm:grid-cols-2">
+        {[
+          ['/blog/restaurant-branding-checklist', 'Restaurant branding launch checklist'],
+          ['/blog/logo-design-quote', 'How to request a logo design quote'],
+          ['/blog/social-media-design-packages-india-2026', 'How to compare social media packages'],
+          ['/blog/motion-graphics-cost-india-2026', 'What affects motion graphics costs'],
+        ].map(([href, title]) => <a key={href} href={href} className="rounded-2xl border border-border bg-card p-5 text-primary underline hover:border-primary">{title}</a>)}
+      </div>
+    </section>
+    <section className="mt-14">
       <h2 className="font-serif text-3xl">Before you hire: a practical checklist</h2>
       <ol className="mt-5 list-decimal space-y-3 pl-6 text-muted-foreground">
         <li>Explain what you sell, your audience, what is not working with your current design and the desired outcome.</li>
@@ -63,7 +77,7 @@ function HirePage() {
       <h2 className="font-serif text-3xl">Frequently asked questions</h2>
       <QuestionList faqs={[
         {question:'Can I work with a Jaipur-based designer if my business is outside Jaipur?', answer:'Yes. Creative Skroll welcomes remote enquiries. Discuss your project requirements, communication preferences and deadlines before confirming the scope.'},
-        {question:'How much does it cost to hire a graphic designer in Jaipur?', answer:'The estimate depends on deliverables, research, revisions, complexity and timeline. Creative Skroll prepares project-specific quotes rather than a universal price.'},
+        {question:'How much does it cost to hire a graphic designer in Jaipur?', answer:'The estimate depends on deliverables, research, revisions, complexity and timeline. Creative Skroll prepares project-specific quotes rather than a universal price. Compare the agreed scope and file handover, not just the final amount.'},
         {question:'Can you handle design for a new restaurant or shop?', answer:'You can enquire about identity, menus, packaging, print artwork and marketing creatives. Confirm supplier specifications and required production services separately.'},
         {question:'What should I share before asking for a quote?', answer:'Start with your business, audience, design objective, examples of the desired direction, intended applications, deadline and budget range.'},
       ]}/>

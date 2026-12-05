@@ -129,17 +129,43 @@ class AuditTests(unittest.TestCase):
             audit.verify_assets_and_deployment(dist, BASE, result)
             self.assertTrue(any('SPA rewrite' in e for e in result.errors))
 
+    def test_redirect_collision_chain_and_missing_target(self):
+        with tempfile.TemporaryDirectory() as work:
+            dist = Path(work)
+            (dist / 'index.html').write_text(html('/'))
+            (dist / 'about.html').write_text(html('/about'))
+            (dist / '_redirects').write_text('/about / 301\n/old /about 301\n/old / 301\n/none /missing 301\n/loop /loop 301\n')
+            result = audit.Results()
+            audit.verify_redirects(dist, BASE, [BASE + '/', BASE + '/about'], result)
+            for reason in ('canonical sitemap', 'duplicate exact source', 'target /missing is missing', 'chain or loop'):
+                self.assertTrue(any(reason in error for error in result.errors), result.report())
+
+    def test_redirect_valid_legacy_rules(self):
+        with tempfile.TemporaryDirectory() as work:
+            dist = Path(work)
+            (dist / 'about.html').write_text(html('/about'))
+            (dist / '_redirects').write_text('# Legacy\n/old /about 301\n/older /about 301\n')
+            result = audit.Results()
+            audit.verify_redirects(dist, BASE, [BASE + '/about'], result)
+            self.assertFalse(result.errors, result.report())
+            self.assertIn('2 exact legacy redirect rules', result.notes[0])
+
 
 # CI runs this after npm run build. Checking generated HTML (not source text)
 # catches missing routes, accidental noindex, and absent directory links.
 class GeneratedToolSeoTests(unittest.TestCase):
     dist = Path(__file__).resolve().parents[1] / 'dist'
     tool_paths = (
-        '/color-palette-generator', '/image-compressor',
-        '/color-contrast-checker', '/social-image-size-planner',
-        '/image-format-converter', '/square-image-maker',
+        '/image-compressor', '/image-format-converter', '/square-image-maker',
         '/reel-size-maker', '/bulk-image-resizer', '/image-resizer',
-        '/youtube-thumbnail-resizer', '/photo-signature-resizer',
+        '/youtube-thumbnail-resizer', '/photo-signature-resizer', '/image-watermark-maker',
+        '/image-dpi-calculator', '/photo-collage-maker', '/favicon-generator',
+        '/gradient-generator', '/image-cropper', '/image-blur-pixelation',
+        '/image-color-picker', '/color-code-converter', '/image-to-pdf',
+        '/font-pairing-generator', '/aspect-ratio-calculator', '/bulk-image-format-converter',
+        '/social-banner-maker', '/bulk-image-compressor', '/image-grayscale-converter',
+        '/business-card-maker', '/color-palette-generator', '/color-contrast-checker',
+        '/social-image-size-planner',
     )
 
     def setUp(self):
