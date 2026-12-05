@@ -219,5 +219,56 @@ class GeneratedToolSeoTests(unittest.TestCase):
         self.assertFalse(result.errors, result.report())
 
 
+class RecoveredSearchIntentTests(unittest.TestCase):
+    root = Path(__file__).resolve().parents[1]
+    dist = root / 'dist'
+    guide = '/blog/youtube-thumbnail-design-cost-india-2026'
+    menu_old = '/blog/restaurant-menu-design'
+    menu_new = '/services/restaurant-menu-design'
+
+    def test_redirects_match_on_both_hosts(self):
+        rules = dict((source, target) for source, target, status in
+                     (line.split() for line in (self.root / 'public/_redirects').read_text().splitlines()
+                      if line.strip() and not line.startswith('#')) if status == '301')
+        vercel = {rule['source']: rule['destination']
+                  for rule in json.loads((self.root / 'vercel.json').read_text())['redirects']
+                  if rule.get('permanent') is True}
+        self.assertEqual(rules, vercel)
+        self.assertEqual(rules[self.menu_old], self.menu_new)
+        self.assertNotIn(self.menu_new, rules, 'Menu replacement must resolve in one hop')
+        self.assertNotIn(self.guide, rules, 'Restored canonical must not be redirected')
+
+    def test_youtube_article_and_conversion_links(self):
+        if not (self.dist / 'sitemap.xml').is_file():
+            self.skipTest('Build first with npm run build.')
+        result = audit.Results()
+        urls = audit.sitemap_urls((self.dist / 'sitemap.xml').read_text(), BASE, result)
+        self.assertFalse(result.errors, result.report())
+        self.assertIn(BASE + self.guide, urls)
+        self.assertNotIn(BASE + self.menu_old, urls)
+        self.assertIn(BASE + self.menu_new, urls)
+        article_file = audit.local_path(self.dist, BASE + self.guide)
+        self.assertIsNotNone(article_file)
+        markup = article_file.read_text()
+        article = audit.check_page(BASE + self.guide, markup, result)
+        self.assertFalse(result.errors, result.report())
+        self.assertEqual(article.canonicals, [BASE + self.guide])
+        self.assertIn('/services/youtube-thumbnail-design', article.links)
+        self.assertIn('/contact?service=youtube-thumbnail-design', article.links)
+        self.assertIn('/youtube-thumbnail-resizer', article.links)
+        for path in ('/blog', '/services/youtube-thumbnail-design', '/youtube-thumbnail-resizer'):
+            page = audit.Page(audit.local_path(self.dist, BASE + path).read_text())
+            self.assertIn(self.guide, page.links, path)
+        schema_script = re.search(r'<script[^>]*id="page-structured-data"[^>]*>(.*?)</script>', markup, re.S)
+        self.assertIsNotNone(schema_script)
+        schemas = json.loads(schema_script.group(1))
+        article_schema = next((item for item in schemas if item.get('@type') == 'Article'), None)
+        self.assertIsNotNone(article_schema)
+        webpage = next((item for item in schemas if item.get('@type') == 'WebPage'), None)
+        self.assertIsNotNone(webpage)
+        self.assertEqual(webpage['url'], BASE + self.guide)
+        self.assertEqual(article_schema['mainEntityOfPage'], {'@id': webpage['@id']})
+
+
 if __name__ == '__main__':
     unittest.main()

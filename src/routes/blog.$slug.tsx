@@ -4,6 +4,7 @@ import { articles } from '@/data/articles';
 import { articleSeo } from '@/lib/article-seo';
 
 const restoredTitles = {
+  'youtube-thumbnail-design-cost-india-2026': 'YouTube Thumbnail Design Cost in India | Creative Skroll',
   'motion-graphics-cost-india-2026': 'Motion Graphics Cost in India: Quote Guide | Creative Skroll',
   'motion-graphics-vs-static-design': 'Motion Graphics vs Static Design | Creative Skroll',
   'social-media-design-packages-india-2026': 'Social Media Design Packages in India | Creative Skroll',

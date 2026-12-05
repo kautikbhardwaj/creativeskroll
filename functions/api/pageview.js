@@ -5,7 +5,7 @@ export const PAGEVIEW_PATHS = new Set([
   '/','/about','/hire-graphic-designer-jaipur','/agency-partnerships','/aspect-ratio-calculator',
   '/blog','/blog/design-file-handover-checklist','/blog/fashion-brand-launch-design','/blog/logo-design-quote',
   '/blog/logo-vs-brand-identity','/blog/meta-ad-creative-brief','/blog/motion-graphics-vs-video-editing','/blog/motion-graphics-cost-india-2026','/blog/motion-graphics-vs-static-design','/blog/social-media-design-packages-india-2026','/blog/prepare-a-design-brief',
-  '/blog/print-ready-packaging-design','/blog/restaurant-branding-checklist','/blog/social-media-design-consistency','/bulk-image-compressor',
+  '/blog/print-ready-packaging-design','/blog/restaurant-branding-checklist','/blog/social-media-design-consistency','/blog/youtube-thumbnail-design-cost-india-2026','/bulk-image-compressor',
   '/bulk-image-format-converter','/bulk-image-resizer','/business-card-maker','/color-code-converter',
   '/color-contrast-checker','/color-palette-generator','/contact','/faqs',
   '/favicon-generator','/font-pairing-generator','/gradient-generator','/image-blur-pixelation',

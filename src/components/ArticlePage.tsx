@@ -74,6 +74,7 @@ export function ArticlePage({ index }: { index: number }) {
         <section className="mt-12">
           <h2 className="font-serif text-2xl">Keep exploring</h2>
           <ul className="mt-4 space-y-3 text-primary">
+            {article.resources?.map(item => <li key={item.href}><a href={item.href} className="hover:underline">{item.label} →</a></li>)}
             {related.map(item => <li key={item.slug}><a href={`/blog/${item.slug}`} className="hover:underline">{item.title} →</a></li>)}
             <li><a href="/blog" className="hover:underline">Explore all design guides →</a></li>
           </ul>

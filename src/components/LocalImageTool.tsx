@@ -282,6 +282,7 @@ export function LocalImageTool({ tool }: { tool: ImageToolInfo }) {
         <a href={`/contact?service=${tool.mode === 'youtube' ? 'youtube-thumbnail-design' : 'social-media-design'}`} className="rounded-full bg-primary px-6 py-3 text-primary-foreground">Request a design quote →</a>
         <a href={tool.mode === 'youtube' ? '/services/youtube-thumbnail-design' : tool.mode === 'reel' ? '/services/motion-graphics' : '/services/monthly-design-support'} className="rounded-full border border-border px-6 py-3">Explore {tool.mode === 'youtube' ? 'thumbnail design' : tool.mode === 'reel' ? 'motion design' : 'monthly design support'}</a>
       </div>
+      {tool.mode === 'youtube' && <p className="mt-4 text-sm"><a href="/blog/youtube-thumbnail-design-cost-india-2026" className="text-primary underline">Read our thumbnail design cost and quote guide</a>.</p>}
       <p className="mt-4 text-xs text-muted-foreground">Enquiries are optional; your selected images are never attached or transmitted by these links.</p>
     </section>}
   </main><SiteFooter/></>;

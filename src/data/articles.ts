@@ -7,6 +7,7 @@ export type Article = {
   service: string;
   examples?: string[];
   showreel?: boolean;
+  resources?: { href: string; label: string }[];
   checklist?: string[];
   faqs?: { question: string; answer: string }[];
 };
@@ -220,6 +221,34 @@ articles.push(
       {question: "Does a social media design package include publishing?", answer: "Not automatically. Creative Skroll focuses on design production; publishing and other account-management activities need separate agreement."},
       {question: "Can I request monthly design support?", answer: "Yes. Share your expected monthly workload, channels, deadlines and existing brand assets for a scope discussion."},
       {question: "Can I start with one campaign before recurring work?", answer: "You can enquire about a defined project first, then discuss recurring support based on the next set of deliverables."}
+    ]
+  },
+  {
+    slug: "youtube-thumbnail-design-cost-india-2026",
+    title: "YouTube thumbnail design cost in India: how to compare quotes",
+    description: "Compare thumbnail design quotes by concept, imagery, revisions, variants, channel workload and file handover. See portfolio examples and request a tailored estimate.",
+    intro: "The cost of a YouTube thumbnail design depends on the work needed to turn a video's subject into a clear visual concept. A straightforward adaptation of an approved series layout and a new composition involving image research, retouching and custom typography are different tasks. Creative Skroll discusses project-specific quotes instead of publishing a universal price.",
+    sections: [
+      ["Start with what the video should communicate", "Share the video title, a short summary, audience, intended tone and one main message. A tutorial may need a readable demonstration; an interview may centre the guest and subject. The design should reflect what the viewer will actually find in the video, not promise an unrelated result. If you are still choosing the video's title or angle, explain which parts are final before design begins."],
+      ["Separate design complexity from the number of files", "A series thumbnail adapted from supplied, approved artwork may need a different scope from an original concept. Identify whether photographs are ready, whether backgrounds or subjects need masking or retouching, whether custom illustration is needed, and whether there are licensed third-party assets. A second exported file is not automatically a second concept."],
+      ["Plan recurring thumbnail work by video and variation", "As a hypothetical example, a creator producing four videos could request four distinct designs, plus a second concept for one video. That is five visual concepts, not simply four exports. Discuss which layouts may be reused for a series, which must be unique, who supplies the photographs and text, and how quickly feedback is available. This example is a way to count work, not a fixed package or published price."],
+      ["Check legibility and prepare the final files", "Review the thumbnail at small display sizes, avoid overcrowding faces and key words, and check that its message remains clear when reduced. For a standard landscape composition, a 16:9 canvas such as 1280 × 720 is a useful preview size; verify the platform's current upload requirements before publishing. If artwork already exists and only its dimensions need adjustment, a resizer may be enough. It will not create a new design."],
+      ["Specify revisions, alternatives and source files", "Agree whether the quote includes one approved layout or multiple concept directions, the expected review rounds, final file formats and editable files, if needed. Ask about usage rights, fonts and other licensed assets. Tell the designer if thumbnails must be updated after titles change or adapted for additional placements. Specify what happens if the brief changes after approval."],
+      ["Request a quote with a clear channel brief", "Provide the channel reference, video topics, expected publishing schedule, imagery, preferred direction, due dates and budget range. Ask for a defined scope, review arrangements, handover list and any separate production or licensing costs. If you plan to test visual alternatives, scope the additional artwork separately. Clicks and views depend on the content, title, audience and distribution as well as the thumbnail; no design can guarantee them."]
+    ],
+    service: "/services/youtube-thumbnail-design",
+    examples: ["yt-1", "yt-4", "yt-9"],
+    resources: [
+      { href: "/youtube-thumbnail-resizer", label: "Resize existing thumbnail artwork for free" },
+      { href: "/blog/prepare-a-design-brief", label: "Prepare a design brief" },
+      { href: "/blog/design-file-handover-checklist", label: "Compare file handover and ownership terms" }
+    ],
+    checklist: ["Channel reference, video title, summary and audience", "Approved photographs, copy and brand guidelines", "Number of videos, distinct concepts and alternate versions", "Expected approval schedule, revisions and completion date", "Delivery dimensions, file formats, source-file needs and budget range"],
+    faqs: [
+      {question: "How much does Creative Skroll charge for a YouTube thumbnail?", answer: "Creative Skroll prepares a quote based on the video brief, design complexity, image preparation, concept count, revisions and turnaround. There is no advertised fixed per-thumbnail rate."},
+      {question: "Can I request recurring YouTube thumbnail design?", answer: "Yes. Share your expected publishing schedule, video topics, supplied assets and review process so the recurring scope and availability can be discussed."},
+      {question: "Is resizing a thumbnail the same as design?", answer: "No. Resizing modifies existing artwork to fit a canvas. A design project develops the visual concept, composition and typography around the video's actual message."},
+      {question: "Will a professionally designed thumbnail guarantee more views?", answer: "No. A clear visual can help viewers understand a video's subject, but views also depend on its content, title, distribution and audience."}
     ]
   }
 );
