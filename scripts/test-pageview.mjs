@@ -22,6 +22,8 @@ function mockDb(){
 test('client and server paths match exactly; private, random and query paths are rejected',()=>{
   assert.deepEqual([...PUBLIC_ANALYTICS_PATHS].sort(),[...PAGEVIEW_PATHS].sort());
   assert.equal(canonicalAnalyticsPath('/blog/'),'/blog');
+  assert.equal(canonicalAnalyticsPath('/blog/youtube-thumbnail-design-cost-india-2026'),'/blog/youtube-thumbnail-design-cost-india-2026');
+  assert.equal(canonicalAnalyticsPath('/blog/restaurant-menu-design'),null);
   assert.equal(canonicalAnalyticsPath('/'),'/');
   for (const path of ['/admin','/admin.html','/api/admin/stats','/services/private-name','/portfolio/private-client','/contact?name=private','/tools#private','/tools//','/%74ools','https://www.creativeskroll.com/tools'])
     assert.equal(canonicalAnalyticsPath(path),null);
