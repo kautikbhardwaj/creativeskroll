@@ -292,6 +292,7 @@ def verify_build(dist: Path, base: str, results: Results):
         results.errors.append(f'Build audit cannot read sitemap/robots: {ex}')
         return
     verify_assets_and_deployment(dist, base, results)
+    verify_redirects(dist, base, urls, results)
     pages = []
     missing_links: set[tuple[str, str]] = set()
     fragments: set[tuple[str, str, str]] = set()
@@ -362,21 +363,48 @@ def verify_assets_and_deployment(dist: Path, base: str, results: Results):
         results.check(any(re.search(r'\b(?:noindex|none)\b', value, re.I) for value in page.robots), f'{name}: expected noindex directive.')
         if name == '404.html':
             results.check(not page.canonicals, '404.html: should not have an indexable canonical URL.')
+    # General deployment checks also detect unsafe catch-all rewrites when
+    # called independently of verify_build().
     redirects = dist / '_redirects'
     if redirects.is_file():
         for line in redirects.read_text(encoding='utf-8').splitlines():
-            line = line.strip()
-            if not line or line.startswith('#'):
-                continue
-            fields = line.split()
-            if len(fields) < 2:
-                results.errors.append(f'_redirects: malformed rule {line!r}.')
-                continue
-            source, target = fields[:2]
-            code = fields[2] if len(fields) >= 3 else '302'
-            results.check(not (source in ('/*', '/:splat') and code.startswith('200')), '_redirects: broad SPA rewrite would mask genuine 404 responses.')
-            if target.startswith('/') and '*' not in target and ':' not in target:
-                results.check(bool(local_path(dist, urljoin(base, target))), f'_redirects: target {target} is missing.')
+            fields = line.strip().split()
+            if fields and not fields[0].startswith('#') and len(fields) >= 3:
+                results.check(not (fields[0] in ('/*', '/:splat') and fields[2].startswith('200')), '_redirects: broad SPA rewrite would mask genuine 404 responses.')
+
+
+def verify_redirects(dist: Path, base: str, urls: list[str], results: Results):
+    """Protect indexable URLs, static redirect destinations and one-hop legacy migrations."""
+    redirects = dist / '_redirects'
+    if not redirects.is_file():
+        return
+    canonical = {normalize(url) for url in urls}
+    exact: dict[str, str] = {}
+    for number, line in enumerate(redirects.read_text(encoding='utf-8').splitlines(), 1):
+        fields = line.strip().split()
+        if not fields or fields[0].startswith('#'):
+            continue
+        if len(fields) not in (2, 3):
+            results.errors.append(f'_redirects line {number}: malformed rule.')
+            continue
+        source, target = fields[:2]
+        code = fields[2] if len(fields) == 3 else '302'
+        results.check(code in ('200', '301', '302', '303', '307', '308'), f'_redirects line {number}: unsupported status {code}.')
+        resolved = urljoin(base + '/', target)
+        if target.startswith('/') and '*' not in target and ':' not in target:
+            results.check(bool(local_path(dist, resolved)), f'_redirects: target {target} is missing.')
+        if '*' in source or ':' in source or not source.startswith('/'):
+            continue  # Wildcards are not classified as exact local legacy routes.
+        key = normalize(urljoin(base + '/', source))
+        if key in exact:
+            results.errors.append(f'_redirects: duplicate exact source {source}.')
+        if key in canonical:
+            results.errors.append(f'_redirects: source {source} conflicts with a canonical sitemap URL.')
+        exact[key] = normalize(resolved)
+    for source, target in exact.items():
+        if target in exact:
+            results.errors.append(f'_redirects: redirect chain or loop from {urlsplit(source).path} to {urlsplit(target).path}; use one hop.')
+    results.notes.append(f'Validated {len(exact)} exact legacy redirect rules against canonical URLs.')
 
 
 def get(url: str, base: str) -> tuple[str, str, str]:
