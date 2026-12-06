@@ -19,6 +19,7 @@ export function SiteFooter() {
           <a href="/pricing" className="hover:text-foreground">Packages & pricing</a>
           <a href="/blog" className="hover:text-foreground">Design journal</a>
           <a href="/tools" className="hover:text-foreground">Free tools</a>
+          <a href="/resources" className="hover:text-foreground">Free design resources</a>
           <a href="/about" className="hover:text-foreground">About</a>
           <a href="/portfolio" className="hover:text-foreground">Portfolio</a>
           <a href="/#motion" className="hover:text-foreground">Motion</a>

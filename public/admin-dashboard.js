@@ -1,7 +1,7 @@
 /* Private studio reports. No sensitive data persisted in the browser or exported. */
-const metricKeys = ['pageviews', 'whatsapp', 'enquiryLinks', 'downloads'];
-const breakdownKeys = ['pages', 'tools', 'countries', 'referrers', 'devices', 'browsers', 'systems'];
-const categoryLabels = {pages:'Pages',tools:'Tools',countries:'Countries',referrers:'Referrers',devices:'Devices',browsers:'Browsers',systems:'Operating systems'};
+const metricKeys = ['pageviews', 'whatsapp', 'enquiryLinks', 'downloads', 'resourceDownloads'];
+const breakdownKeys = ['pages', 'tools', 'resources', 'countries', 'referrers', 'devices', 'browsers', 'systems'];
+const categoryLabels = {pages:'Pages',tools:'Tools',resources:'Resource download clicks',countries:'Countries',referrers:'Referrers',devices:'Devices',browsers:'Browsers',systems:'Operating systems'};
 const visitKeys=['timestamp','ip','city','region','country','device','browser','system','source','page','detailed'];
 const visitTime=new Intl.DateTimeFormat('en-IN',{timeZone:'Asia/Kolkata',dateStyle:'medium',timeStyle:'medium'});
 const countryNames=new Intl.DisplayNames(['en'],{type:'region'});
@@ -23,8 +23,8 @@ const isCount = value => Number.isSafeInteger(value) && value >= 0;
 const isObject = value => value !== null && typeof value === 'object' && !Array.isArray(value);
 
 function readCounts(obj) {
-  if(!isObject(obj) || !metricKeys.every(key => isCount(obj[key]))) throw new Error('Invalid aggregate count.');
-  return Object.fromEntries(metricKeys.map(key=>[key,obj[key]]));
+  if(!isObject(obj) || !metricKeys.every(key => isCount(obj[key]) || (key==='resourceDownloads' && obj[key]===undefined))) throw new Error('Invalid aggregate count.');
+  return Object.fromEntries(metricKeys.map(key=>[key,obj[key]??0]));
 }
 function isDay(value) {
   if(typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
@@ -41,8 +41,9 @@ export function normalizeStats(data, requestedDays, requestedDevice) {
   if(new Set(daily.map(row=>row.day)).size!==daily.length) throw new Error('Duplicate daily row.');
   const groups = {};
   for(const key of breakdownKeys) {
-    if(!Array.isArray(data[key])) throw new Error('Missing breakdown data.');
-    groups[key]=data[key].map(row=>{
+    const rows=key==='resources' && data[key]===undefined ? [] : data[key];
+    if(!Array.isArray(rows)) throw new Error('Missing breakdown data.');
+    groups[key]=rows.map(row=>{
       if(!isObject(row)||typeof row.label!=='string'||!isCount(row.count)) throw new Error('Invalid breakdown row.');
       return {label:row.label,count:row.count};
     });
@@ -98,12 +99,12 @@ function csvCell(value) {
   return '"'+text.replace(/"/g,'""')+'"';
 }
 export function makeCsv(stats) {
-  const rows=[['section','label','pageviews','whatsapp_clicks','enquiry_link_clicks','download_events','count','days','device','tracking_start_utc','country','browser','os','referrer','page']];
+  const rows=[['section','label','pageviews','whatsapp_clicks','enquiry_link_clicks','download_events','resource_download_clicks','count','days','device','tracking_start_utc','country','browser','os','referrer','page']];
   const row=(section,label,counts,count)=>[section,label,...metricKeys.map(key=>counts?.[key]??''),count??'',stats.days,stats.device,stats.startedAt??''];
   rows.push(row('totals','Selected recorded events',stats.totals,null));
   for(const key of overviewKeys)rows.push(row('overview_all_devices',key,null,stats.overview[key]));
   rows.push(row('activity_metadata','Available grouped rows (up to 1000 included)',null,stats.activityRows));
-  for(const item of stats.activity)rows.push(['activity_utc',item.day,item.count,'','','','',stats.days,item.device,stats.startedAt??'',item.country,item.browser,item.system,item.referrer,item.page]);
+  for(const item of stats.activity)rows.push(['activity_utc',item.day,item.count,'','','','','',stats.days,item.device,stats.startedAt??'',item.country,item.browser,item.system,item.referrer,item.page]);
   for(const day of stats.daily) rows.push(row('daily_utc',day.day,day,null));
   for(const key of breakdownKeys) for(const item of sortBreakdown(stats[key],'','count-desc')) rows.push(row(key,item.label,null,item.count));
   return '\uFEFF'+rows.map(values=>Array.from({length:rows[0].length},(_,i)=>csvCell(values[i])).join(',')).join('\r\n')+'\r\n';

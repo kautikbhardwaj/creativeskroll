@@ -50,3 +50,8 @@ The development branch addresses missing static HTML, metadata, headings, schema
 
 ## Release 05: SkrollKit
 Five new unique static tool pages carry self-canonical URLs, titles, descriptions, user instructions, FAQs and appropriate structured data. Homepage and site menu link to the free toolkit. Sitemap grows from 37 to 42 pages. Google indexing and ranking are not guaranteed; verify each URL in Search Console after deploying.
+
+## 2026-12-07 candidate: free design resource hub
+- /resources is a static unique page addressing brand brief, launch checklist and social planning needs; self-canonical, CollectionPage and BreadcrumbList JSON-LD, visible answers, relevant service links, five direct usable downloads.
+- Home/toolkit, footer, articles and international workflow link to the hub. Raw PDF, MD, CSV are not sitemap entries and static header configuration specifies X-Robots-Tag: noindex. Do not block crawler access to these header-bearing URLs.
+- Build audit 70/70 canonical pages reachable, 22 precise redirects, 0 errors/warnings. Production remains previous verified 69-page release pending deployment and preview testing; no prediction of indexing timing or traffic.

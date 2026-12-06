@@ -7,11 +7,26 @@ export function downloadTool(path:string,href:string,origin:string,hasDownload:b
   if (!hasDownload || !downloadableTools.has(slug)) return null;
   try { const url=new URL(href); return url.protocol==='blob:' && url.origin===origin ? slug : null; } catch { return null; }
 }
+const resourceFiles = new Map([
+  ['/resources/downloads/brand-brief.pdf','brand-brief'],
+  ['/resources/downloads/brand-brief.md','brand-brief'],
+  ['/resources/downloads/brand-launch-checklist.pdf','brand-launch-checklist'],
+  ['/resources/downloads/brand-launch-checklist.md','brand-launch-checklist'],
+  ['/resources/downloads/social-content-planner.csv','social-content-planner'],
+]);
+export function downloadResource(path:string,href:string,origin:string,hasDownload:boolean):string|null {
+  if (!hasDownload || path.replace(/\/$/,'') !== '/resources') return null;
+  try {
+    const url=new URL(href,origin);
+    return url.origin===origin && !url.search && !url.hash ? resourceFiles.get(url.pathname)??null : null;
+  } catch { return null; }
+}
 export function pageSection(path: string): string {
   if (path === '/') return 'home';
   if (path.startsWith('/services') || path === '/pricing' || path === '/agency-partnerships' || path === '/international-graphic-design') return 'services';
   if (path.startsWith('/portfolio')) return 'portfolio';
   if (path === '/tools' || additionalToolPaths.has(path) || /^\/(?:image-|bulk-image-|square-image-|reel-size-|color-|social-image-|youtube-thumbnail-|photo-|signature-)/.test(path)) return 'tools';
+  if (path === '/resources') return 'resources';
   if (path.startsWith('/blog')) return 'journal';
   if (path === '/contact') return 'contact';
   return 'other';
@@ -33,9 +48,10 @@ export function installConversionEvents() {
     const href = link?.getAttribute('href');
     if (!href) return;
     const tool = downloadTool(location.pathname, href, location.origin, link?.hasAttribute('download') ?? false);
+    const resource = downloadResource(location.pathname,href,location.origin,link?.hasAttribute('download') ?? false);
     const kind = conversionType(href, location.origin);
-    if (!tool && !kind) return;
-    const payload = tool ? 'tool_download:'+tool : kind + ':' + pageSection(location.pathname);
+    if (!tool && !resource && !kind) return;
+    const payload = tool ? 'tool_download:'+tool : resource ? 'resource_download:'+resource : kind + ':' + pageSection(location.pathname);
     // Never delay navigation or retry failed telemetry.
     void fetch('/api/conversion', {method:'POST',headers:{'Content-Type':'text/plain;charset=UTF-8','X-CS-Device':classifyClient(navigator).device},body:payload,keepalive:true,credentials:'omit',referrerPolicy:'no-referrer'}).catch(()=>{});
   }, {passive:true,capture:true});

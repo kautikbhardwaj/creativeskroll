@@ -1,0 +1,97 @@
+# International acquisition and organic authority — December 2026
+
+**Internal implementation/measurement brief · 7 Dec 2026 (IST) · ₹0 incremental budget through 1 April 2027.**
+Creative Skroll is an India-based remote design studio led by Sanchita Bhatia. This document prepares a controlled first-month acquisition experiment; it neither publishes externally nor claims a foreign office, currency-specific price, monthly search volume, available capacity or ranking. All destinations are existing candidate routes; confirm the production URL and publication readiness before sharing.
+
+## 1. Where to focus
+
+Recorded Search Console web-search baseline (from MARKETING_STRATEGY.md and the recorded 6–7 Dec review):
+
+| Window / segment | Impressions | Clicks |
+|---|---:|---:|
+| 5 Sep–4 Dec 2026, all countries | 207 | 3 |
+| India | 122 | 3 |
+| United States | 47 | 0 |
+| United Kingdom | 11 | 0 |
+| Other countries combined | 27 | 0 |
+| 7 Nov–4 Dec 2026, all countries | 49 | 0 |
+
+Overseas impressions represent 85/207 (41.1%) of the 90-day sample, but have not yet produced a recorded click. US (47) and UK (11) are the first two test markets. US historical weighted average position 7.1 is not a current rank guarantee. Existing 28-day page signals include the legacy restaurant identity URL (16 impressions; retain its one-hop redirect to the restaurant checklist), YouTube thumbnail resizer (7) and compressor (3). Treat the numbers as a small historical observation, not a survey of demand, a forecast or a competitive ranking.
+
+Keep India/local content intact. Use one substantive English international page; route niche intents to existing specialist pages. Google recommends alternate-language/region mappings only for genuinely equivalent localized versions ([localized versions](https://developers.google.com/search/docs/specialty/international/localized-versions), [multiregional sites](https://developers.google.com/search/docs/specialty/international/managing-multi-regional-sites)). Do not create city/country doorway pages, use fake office addresses, or make IP-based redirects. English-language searches in Canada, Australia/NZ and UAE are secondary hypotheses, not proven demand.
+
+## 2. Search intent and landing-page hypotheses
+
+These are qualitative hypotheses based on providers' actual public services, not measured keyword volumes, difficulty or ranking claims. Use natural language, not keyword stuffing; inspect country + page + query data weekly before making further pages.
+
+| Priority / audience | Buyer wording to test | Preferred destination | Evidence and distinct angle |
+|---|---|---|---|
+| P1 US agency / marketing lead | white-label graphic design for agencies; outsourced creative production; overflow design support | /agency-partnerships; /services/monthly-design-support | [Bespire US design services](https://bespire.com/design-services/us/) illustrates agency production language. Show scope, review cadence, confidentiality and capacity to be agreed; no "unlimited" promise. |
+| P1 US hospitality founder | restaurant brand identity checklist; menu and takeout packaging design; design assets for restaurant opening | /blog/restaurant-branding-checklist → /services/restaurant-menu-design or /services/print-packaging | [Reezalt restaurant services](https://reezalt.com/industries/restaurants) illustrates related restaurant deliverables. Use the existing checklist and a rights-cleared related example. |
+| P1 US startup or consumer brand | remote brand identity designer; startup logo and identity package brief | /international-graphic-design → /services/brand-identity; /blog/prepare-a-design-brief | Clarify remote kickoff, client-supplied assets, approvals, licensing and currency-by-agreement. Do not advertise a US office or fixed USD fees. |
+| P1 UK studio lead | white label design support UK; outsourced artwork support; monthly graphic design retainer | /agency-partnerships; /services/monthly-design-support | [Yorkshire Designer studio support](https://yorkshiredesigner.co.uk/studio-support/) and [Vanilla Rain agency support](https://vanillarain.co.uk/design-support-for-agencies/) use overflow, retainer and studio support language. Explain handover and agreed availability instead of copying offers. |
+| P2 Canada small-business marketing lead | ongoing graphic design support; remote graphic designer for small business | /international-graphic-design → /services/monthly-design-support | [Joanne Sunde design support](https://joannesunde.ca/ongoing-design-support/) provides an example of ongoing support language. Test client-side asset lists and planned review cycles. |
+| P2 Australia/NZ consumer brand | remote print-ready packaging artwork; packaging design brief and dieline checklist | /blog/print-ready-packaging-design → /services/print-packaging | [Quirk Design packaging](https://www.quirkdesign.au/packaging-design) and [Soulve Studio packaging](https://soulvestudio.com/packaging) explain printer specifications. Have the buyer supply printer dieline/constraints and approve proofs; no jurisdictional compliance promise. |
+| P2 UAE hospitality brand | remote menu design; bilingual restaurant packaging design brief | /services/restaurant-menu-design; /services/print-packaging | [Lircle packaging](https://lircle.co/packaging-design-dubai) illustrates regional bilingual considerations. Discuss client-provided approved copy/translation, reading direction and printer constraints only; do not claim Arabic translation, regulatory expertise or a Dubai office. |
+
+Research is a small sample of provider descriptions; it does not establish exact local search results or verified service performance. Do not copy competitors' creative, claims or pricing. Global free-tool entry points remain /youtube-thumbnail-resizer, /image-compressor and /tools. Do not restrict visitors by country. A tool download is a successful user task, not necessarily a sales lead; use unobtrusive links to the relevant service.
+
+## 3. Free, legitimate distribution and authority opportunities
+
+Source eligibility reviewed using official platform guidance below. These are editorial/referral discovery opportunities, not a list of guaranteed followed backlinks. Respect moderation and terms, and do not pay for placements, automate spam, exchange links to influence rankings, submit copied work, fabricate reviews or request coordinated votes. See [Google Search spam policies](https://developers.google.com/search/docs/essentials/spam-policies). Check current plan and account eligibility at execution time; the experiment does not approve any fees, purchases, payment activation or external publication.
+
+| Opportunity | Free route / official verification | Specific preparation and eligibility |
+|---|---|---|
+| P1 Behance portfolio | [Free participation](https://help.behance.net/hc/en-us/articles/204483894-What-is-Behance); [profile website field](https://help.behance.net/hc/en-us/articles/360034538213-Guide-Fill-Out-Your-Profile); [text links in projects](https://help.behance.net/hc/en-us/articles/18163998979483-Discontinuing-Linked-Assets). | Prepare one original branding/packaging case study: objective, design decisions, visual evidence, actual deliverables and credits. Link to its relevant portfolio/service route. Confirm studio account and client publication rights. Free membership/profile is not the same as fee-free transactions; no paid pro plan or freelance transaction is needed. |
+| P1 LinkedIn Company Page | [Free Page](https://business.linkedin.com/advertise/linkedin-pages?u=0); [Page best practices](https://business.linkedin.com/advertise/linkedin-pages/best-practices?ss=1). | Draft a useful agency handover checklist linked to /agency-partnerships and a remote brief post linked to /international-graphic-design. Existing authorized account and sufficient page role needed; no unsolicited messages or ads. |
+| P1 Pinterest business account | [Free business account](https://help.pinterest.com/en/business/article/get-a-business-account); [Pin distribution](https://help.pinterest.com/en/business/article/pin-performance-and-distribution). | Prepare two original useful Pins with matching destination links: thumbnail resizing and restaurant checklist. Use an authorized business profile; site claiming is optional and only if ownership verification/approved method is available. No DNS change in this experiment, paid promotion or repetitive mass pins. |
+| P2 Product Hunt | [How it works](https://help.producthunt.com/en/articles/17734306-1-how-product-hunt-works); [launch FAQ](https://help.producthunt.com/en/articles/17734646-8-launch-faq-and-myths); [posting access](https://help.producthunt.com/en/articles/481909-how-can-i-get-access-to-post); [promotion rules](https://help.producthunt.com/en/articles/17734384-5-how-to-promote-your-launch-and-what-to-avoid). | Prepare one SkrollKit launch draft for a live, usable, tested product with real screenshots and maker story. A personal verified maker account and platform posting access are required. Check duplicate launch/product eligibility, no paid placement or solicited/artificial votes. Do not promise featured placement. |
+| P3 Show HN | [Official Show HN guidelines](https://news.ycombinator.com/showhn.html). | Conditional only: post a substantive personally made tool that people can actually try without registering; maker available to discuss technical tradeoffs and feedback. Never treat this as a generic studio advert or link-building submission. No votes requested. |
+| P3 Clutch basic profile | [Plans / get listed](https://clutch.co/get-listed); [listing documentation](https://help.clutch.co/en/knowledge/get-listed-on-clutch); [free features](https://help.clutch.co/en/knowledge/free-features-clutch-offers). | Free basic profile is a discovery candidate, **not a direct website-backlink opportunity**: official plan comparison excludes directory website link and limits features. Verify true company facts (size, services, location, rates and project minimums) and profile eligibility before listing; leave unknown commercial terms unpublished. Contributed editorial content is separate from listings; use only when useful and eligibility confirmed. No paid verification or fabricated/solicited false reviews. |
+| Conditional Google Business Profile | [Eligibility](https://support.google.com/business/answer/13763036?hl=en-GB); [business guidelines](https://support.google.com/business/answer/13762416?hl=en-IN). | Local discovery only if real in-person customer interaction meets the eligibility rules. An online-only design studio is not eligible. Do not create a virtual office, foreign branch, or reveal a private address. Owner verification and Google approval are necessary; do not proceed if facts unavailable. |
+
+No platform accounts have been created and no listings, posts, client messages or submissions have been made by this workstream.
+
+## 4. 30-day sequence (7 Dec–5 Jan, IST)
+
+| Days | Work / prepared assets | Measurement and decision |
+|---|---|---|
+| 1–7 (7–13 Dec) | Confirm existing production canonicals, 200/indexability, enquiry destinations and ownership/consent. Record actual GSC US/UK page-query slices and export the last available complete 28-/90-day periods. Prepare agency checklist/restaurant story, select rights-cleared examples; inventory assets, existing accounts and approvals. | Baseline search impressions/clicks, approved destinations, tool completion and qualified-enquiry count where available. No traffic generation by staff/test clicks. |
+| 8–14 (14–20 Dec) | Finalize one Behance case-study draft and two LinkedIn drafts using actual assets; select one specific landing page per item. If authorized owner account access and editorial/client rights are verified, schedule/publish organically only. | Check platforms' own organic reach, referral/page visits where available, first meaningful enquiry and GSC buyer-query relevance. Record actual publication date; no paid boosts. |
+| 15–21 (21–27 Dec) | Create two meaningful Pinterest Pins (thumbnail tool + restaurant planning), use directly related destinations; prepare SkrollKit Product Hunt screenshots and maker notes. Test download flow and mobile CTA before external promotion. | Where available, track tool downloads and enquiry CTA clicks separately. Product Hunt launch is conditional on real readiness and maker access; skip otherwise. |
+| 22–30 (28 Dec–5 Jan) | Compare latest report window with earlier data; inspect actual US/UK queries + landing pages. Improve snippet/answer clarity and internal links on relevant existing pages if evidence indicates it. Review secondary markets only where real signals occur. | Decide: continue US/UK if relevant new queries/qualified responses appear; revise intent mismatch on pages gaining impressions without clicks; test enquiry clarity if relevant visits produce no enquiries. If no impressions, verify indexability and allow reporting/crawl lag; do not create speculative country pages. |
+
+A report captured before the GSC data is complete is provisional. [Search Console Performance report](https://support.google.com/webmasters/answer/7576553?hl=en-GB) explains country/page/query filters and caveats, including query anonymization. Use complete comparable windows, document lag, retain total/country/query comparison where available, and don't sum hidden query rows as if exhaustive. [Google's starting guide](https://developers.google.com/search/docs/monitor-debug/search-console-start/) explains ongoing monitoring. Standard helpful, crawlable content works across search and AI features; no special AI markup or citation guarantees ([Google AI search guidance](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide?version=published)).
+
+## 5. Copy-ready draft starting points
+
+Use actual graphics and owner-approved facts only; the copy is a preparation aid, not an external publication authorization.
+
+- **LinkedIn agency:** "Need overflow design support without adding another permanent design role? A good handover starts with brand guidelines, named approvers, approved assets, a deliverable list and review cadence. Creative Skroll works remotely and agrees the scope and availability before work starts. Explore our agency collaboration process: https://www.creativeskroll.com/agency-partnerships"
+- **LinkedIn international:** "Working with a remote design studio? Make your brief easier to act on: identify the audience, list required files and usage, share approved copy and brand assets, and agree how reviews and approvals will work. Our international collaboration guide: https://www.creativeskroll.com/international-graphic-design"
+- **Behance structure:** project title · verified context/goal · source material and constraints · why the system looks as it does · original mockups with credits · confirmed deliverables · matching portfolio/service link. Mark concept work as concept work. Omit any unconfirmed client data or results.
+- **Pinterest thumbnail:** "Resize a thumbnail before publishing. Choose crop or fit, preview, then download. SkrollKit by Creative Skroll." Destination: https://www.creativeskroll.com/youtube-thumbnail-resizer. Use an original before/after sample and alt text.
+- **Pinterest restaurant:** "Restaurant opening checklist: logo and colours, menu and signage, takeaway packaging, social graphics." Destination: https://www.creativeskroll.com/blog/restaurant-branding-checklist. Make an original checklist graphic and avoid implying every business needs every item.
+- **SkrollKit launch draft:** "Browser-based design tools for everyday image prep — resize, compress and convert supported images without sending them to a server." Destination: https://www.creativeskroll.com/tools. Verify the release's supported format list, privacy behaviour, functional downloads and actual mobile screenshots before submission. Never claim conversion of arbitrary formats.
+
+## 6. Weekly scorecard and commercial handoff
+
+Record one row per experiment or landing page; use "not yet available" or blank for an unmeasured figure, rather than zero. Measured baseline zeros above are actual recorded search clicks.
+
+| Date window | Market | Destination / channel | Impressions | Clicks | Recorded landings | Tool downloads | CTA clicks | Qualified enquiries | Proposals sent | Accepted paid projects | Spend |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 5 Sep–4 Dec | US | Search, all site | 47 | 0 | — | — | — | — | — | — | ₹0 growth experiment |
+| 5 Sep–4 Dec | UK | Search, all site | 11 | 0 | — | — | — | — | — | — | ₹0 growth experiment |
+| First completed post-launch window | [country] | [actual destination/channel] | — | — | — | — | — | — | — | — | ₹0 target |
+
+Record country dimensions from GSC, platform impressions/clicks from platform reports, and actual anonymized website activity only where already collected. The current local analytics candidate accepts fixed known social tags (including LinkedIn and Pinterest) when browser referrer is absent, with `utm_medium=organic_social`. Example: `https://www.creativeskroll.com/agency-partnerships?utm_source=linkedin&utm_medium=organic_social&utm_campaign=dec26_agency`. These tags are self-declared source labels, **not proof of origin**. The candidate does not retain raw campaign names; labels are only in short-lived recent-event reporting. Behance/Product Hunt/Show HN are not recognized campaign-source allowlist values; use relevant canonical URLs and manual platform/referral reporting rather than misuse the tag schema. Account for consent/opt-out/ad-blocking and analytics lag. Do not store visitor identities, IPs or client personal data in this acquisition scorecard.
+
+A qualified enquiry is a real request matching a studio service, a business need, approximate timing and willingness to discuss scope. A quote request, WhatsApp click, project proposal, accepted engagement and collected payment are distinct milestones. Use the existing prefilled enquiry paths; agree scope, timing, currency, usage rights, source files, client approvals and payment steps privately. No pricing/packages, guarantees, foreign-tax/compliance guidance, payment links or recurring charges approved by this document. Revenue requires genuine customer conversion and cannot be guaranteed by SEO or directory publication.
+
+**Day 30 exit criteria:** current live links and tests recorded; first US and UK query cohorts reviewed; publication status and approval gates separated from completed drafts; week-over-week actual counts (or explicit unavailable data) recorded; one evidence-based next optimization selected. Do not inflate traffic or activity. **Actual incremental spend in this documentation workstream: ₹0.**
+
+## 7. Execution status
+
+- Complete: geographic baseline interpretation, market-to-intent hypotheses, seven verified platform opportunity candidates (including ineligible-unless-confirmed local listing), free 30-day plan, distribution drafts and scorecard.
+- Remaining external gates: production and tool verification by the release owner; property/report access; authorized social/platform account access; editorial and asset/client rights; explicit approved commercial terms when required. Unknown/blocked tasks can wait while measurement and owned-site improvements continue.
+- No new code dependencies, external posting, messages, account creation, DNS change or deployment performed by this workstream.

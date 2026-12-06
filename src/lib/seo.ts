@@ -106,6 +106,7 @@ export function getSeoForPath(router: AnyRouter, pathname: string): { seo: PageS
     "/services": "CollectionPage",
     "/blog": "CollectionPage",
     "/tools": "CollectionPage",
+    "/resources": "CollectionPage",
     "/faqs": "FAQPage",
   };
   const basicData = {
@@ -128,7 +129,7 @@ export function getSeoForPath(router: AnyRouter, pathname: string): { seo: PageS
     publisher: { "@id": organization["@id"] },
   } : node);
   const extra: StructuredData[] = [];
-  const crumbs: Record<string, string> = { "/services": "Services", "/faqs": "FAQs", "/agency-partnerships": "Agency partnerships", "/international-graphic-design": "International design services", "/tools": "Free tools" };
+  const crumbs: Record<string, string> = { "/services": "Services", "/faqs": "FAQs", "/agency-partnerships": "Agency partnerships", "/international-graphic-design": "International design services", "/tools": "Free tools", "/resources": "Free design resources" };
   if (crumbs[page.path]) extra.push({
     "@context": "https://schema.org", "@type": "BreadcrumbList",
     itemListElement: [

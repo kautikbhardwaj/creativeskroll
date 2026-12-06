@@ -43,3 +43,14 @@ Added eight static destinations (five buyer guides, two free design utilities an
 - Verified complete old crawled-not-indexed example list against current live routes; retain genuinely obsolete paths as 404s.
 - Added two exact redirects for packaging quote and logo process legacy URLs plus direct, buyer-focused answers on the corresponding existing canonical pages.
 - No new canonical pages, fake pricing, or sitemap count changes; 22 redirect rules now match both hosting configurations.
+
+## 2026-12-07 IST — Organic release production
+- Merged PR #27 (5/5 checks) into production at 828f202; Cloudflare deploy ef2b934b succeeded.
+- 69/69 live canonical pages, 0 errors/warnings; legacy redirects and target answers verified. Browser thumbnail download successful, source listing cleared.
+- Five changed URLs accepted by IndexNow (HTTP 200). Search ranking and revenue not yet verified. ₹0 additional cost.
+
+## 2026-12-07 — Free resource hub and growth measurement (candidate)
+- Added /resources with original downloadable brand brief, brand launch checklist and social content planner; three resources, five static assets. Linked from home/toolkit, journal, footer, international workflow and relevant services.
+- Added resource click categories and anonymous aggregate dashboard/CSV metrics; existing consent settings and owner authentication retained. Search metadata and pageview allowlists updated; direct file URLs carry noindex in hosting configuration.
+- Added international acquisition, original 30-day campaign, digital-product catalogue and weekly growth measurement documentation. No external publication, checkout or fabricated results.
+- Local production-mode build passes, 70 canonical pages, 22 redirects, 0 audit errors/warnings, 53 JS + 21 Python tests, 5 HTTP file checks. Hosted preview/browser testing and production deployment pending.

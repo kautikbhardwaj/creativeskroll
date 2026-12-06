@@ -68,7 +68,8 @@ export function ArticlePage({ index }: { index: number }) {
             <a href={serviceSlug ? `/contact?service=${serviceSlug}` : "/contact"} className="rounded-full bg-primary px-6 py-3 text-primary-foreground">Discuss your project →</a>
             <a href={article.service} className="rounded-full border border-border px-6 py-3">Related design services</a>
             <a href="/pricing" className="rounded-full border border-border px-6 py-3">Explore project scopes</a>
-            <a href="/tools" className="rounded-full border border-border px-6 py-3">Try the free brief generator</a>
+            <a href="/tools#design-brief" className="rounded-full border border-border px-6 py-3">Try the free brief generator</a>
+            <a href="/resources" className="rounded-full border border-border px-6 py-3">Free design templates</a>
           </div>
         </section>
         <section className="mt-12">
