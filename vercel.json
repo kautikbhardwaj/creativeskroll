@@ -150,6 +150,16 @@
       "source": "/blog/instagram-creatives-business-2025",
       "destination": "/blog/social-media-design-consistency",
       "permanent": true
+    },
+    {
+      "source": "/blog/packaging-design-cost-india-2026",
+      "destination": "/pricing",
+      "permanent": true
+    },
+    {
+      "source": "/blog/logo-design-process-explained",
+      "destination": "/services/logo-design",
+      "permanent": true
     }
   ]
 }

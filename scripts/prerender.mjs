@@ -1,6 +1,7 @@
 import { readFile, writeFile, mkdir, stat } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { getPages, render } from "../dist-ssr/entry-server.js";
+import { gatePrerenderedControls } from "./prerender-controls.mjs";
 
 const base = "https://www.creativeskroll.com";
 const template = await readFile("dist/index.html", "utf8");
@@ -18,7 +19,7 @@ for (const page of pages) {
   const path = page.path === "/" ? "dist/index.html" : join("dist", page.path.slice(1) + ".html");
   await mkdir(dirname(path), { recursive: true });
   const html = template.replace(/<!--SEO_START-->[\s\S]*?<!--SEO_END-->/, () => head)
-    .replace("<!--APP_HTML-->", () => markup);
+    .replace("<!--APP_HTML-->", () => gatePrerenderedControls(markup));
   await writeFile(path, html);
   const images = new Set();
   for (const match of markup.matchAll(/<img\b[^>]*>/gi)) {
@@ -36,7 +37,7 @@ for (const page of pages) {
 const missing = await render("/__nonexistent-page__");
 if (missing.statusCode !== 404) throw new Error("Unknown path must produce a genuine 404");
 await writeFile("dist/404.html", template.replace(/<!--SEO_START-->[\s\S]*?<!--SEO_END-->/, () => missing.head)
-  .replace("<!--APP_HTML-->", () => missing.markup));
+  .replace("<!--APP_HTML-->", () => gatePrerenderedControls(missing.markup)));
 await writeFile("dist/sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n'
   + pages.map(({ path }) => `  <url><loc>${escapeXml(base + path)}</loc>${[...(imageUrls.get(path) || [])].map(url => `<image:image><image:loc>${escapeXml(url)}</image:loc></image:image>`).join("")}</url>`).join("\n")
   + "\n</urlset>\n");

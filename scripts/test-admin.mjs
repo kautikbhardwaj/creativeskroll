@@ -272,3 +272,20 @@ test('recent event log is chronological, consent-gated, owner-only and kept apar
     assert.throws(()=>normalizeStats({...current,visits:[{...anonymous,ip:'192.0.2.42'}]},30,'all'));
   }finally{f.close();}
 });
+
+test('tagged social landing is accepted as a bounded source without changing raw referrer or privacy',async()=>{
+  const f=setup();
+  try{
+    const body={path:'/youtube-thumbnail-resizer',device:'mobile',browser:'safari',system:'ios',referrer:'direct',source:'tagged_linkedin',detailConsent:false};
+    const req=new Request(origin+'/api/pageview',{method:'POST',headers:{Origin:origin,'Content-Type':'application/json'},body:JSON.stringify(body)});
+    assert.equal((await pageviewEndpoint({request:req,env:f.env})).status,204);
+    const stats=await readStats(f.env,{days:7,device:'all'});
+    assert.equal(stats.totals.pageviews,1);
+    assert.deepEqual(stats.referrers,[{label:'direct',count:1}]);
+    assert.equal(stats.visits[0].source,'tagged_linkedin');
+    assert.equal(stats.visits[0].referrer,'direct');
+    assert.equal(stats.visits[0].ip,null);
+    assert.equal(sortVisits(normalizeStats(stats,7,'all').visits,'LinkedIn (tagged)').length,1);
+    assert(!makeCsv(normalizeStats(stats,7,'all')).includes('tagged_linkedin'));
+  }finally{f.close();}
+});

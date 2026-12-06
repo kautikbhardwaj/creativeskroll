@@ -28,3 +28,18 @@ Added eight static destinations (five buyer guides, two free design utilities an
 - Remote graphic design services hub with founder context, practical market briefing, selected portfolio, project workflow and direct Q&A.
 - International enquiry scope and optional quote currency, country, time zone and budget; preserves local review-before-WhatsApp and existing domestic form.
 - Internal links, canonical and Service/BreadcrumbList markup; classification-only service conversion tracking. No new dependencies or costs.
+
+## 2026-12-07 IST — Organic campaign attribution (local candidate)
+- Recognize fixed organic social source labels for tagged direct landing links, without storing arbitrary UTM values or changing aggregate referrer semantics.
+- Distinguish tagged sources in the private recent-visit history; document the limitation and privacy implications; preserve opt-outs and seven-day retention.
+- No new dependencies, database migration, or public routes. International release previously deployed via PR #26; this follow-up remains a local candidate until deployment verified.
+
+## 2026-12-07 IST — Full smoke tests and prerender startup guard (local candidate)
+- Tested all 30 live SkrollKit tools; 27 actual completed downloads across 19 export tools. Verified source selection clears on first download in thumbnail tool, and no WhatsApp message sent.
+- Fixed early interaction loss by disabling native controls in the static prerendered shell until React replaces it, with a short status on pages with form fields. Preserved static content, links, route/mapping, schema and admin page.
+- Added guard regression assertions to existing CI tool catalog tests. 50 JS / 20 Python tests passed; 69 canonical pages, zero SEO audit findings. Preview and deployment still required.
+
+## 2026-12-07 IST — Historic crawl recovery (local candidate)
+- Verified complete old crawled-not-indexed example list against current live routes; retain genuinely obsolete paths as 404s.
+- Added two exact redirects for packaging quote and logo process legacy URLs plus direct, buyer-focused answers on the corresponding existing canonical pages.
+- No new canonical pages, fake pricing, or sitemap count changes; 22 redirect rules now match both hosting configurations.

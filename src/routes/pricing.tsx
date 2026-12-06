@@ -82,6 +82,7 @@ function Pricing() {
       <h2 className="font-serif text-3xl">Pricing questions</h2>
       <QuestionList faqs={[
         { question: 'How much does a graphic design project cost?', answer: 'Creative Skroll does not publish a universal rate. Pricing is quoted for the specific scope, number of assets, creative complexity, revisions and delivery requirements. Share a brief and budget range to discuss the right scope.' },
+        { question: 'What determines packaging design cost?', answer: 'A packaging design quote depends on the number of products and unique layouts, dieline and print constraints, illustration or image requirements, artwork variants, revisions and required final files. Provide supplier dimensions, approved product copy and brand assets. Production and printing costs are scoped separately. Creative Skroll confirms a project-specific estimate rather than publishing an unverified fixed rate.' },
         { question: 'How do one-off projects and monthly design support differ?', answer: 'A one-off project has a defined outcome and asset list. Monthly creative support should specify a recurring workload, asset types and review cadence. Confirm the expected scope and availability before choosing either option.' },
         { question: 'Can an agency request a quote for white-label production?', answer: 'Yes. Discuss the project brief, ongoing workload if relevant, confidentiality, review process and file ownership before agreeing on the quote.' },
       ]} />

@@ -5,7 +5,7 @@ const browsers = new Set(['chrome','safari','firefox','edge','opera','other','un
 const systems = new Set(['windows','macos','android','ios','linux','chromeos','other','unknown']);
 const referrers = new Set(['direct','internal','search','social','other','unknown']);
 export const VISIT_RETENTION_MS=7*86400000;
-export const VISIT_SOURCES=new Set(['direct','internal','google','bing','duckduckgo','yahoo','other_search','chatgpt','perplexity','gemini','copilot','instagram','facebook','linkedin','pinterest','youtube','x','reddit','whatsapp','other_social','other','unknown']);
+export const VISIT_SOURCES=new Set(['direct','internal','google','bing','duckduckgo','yahoo','other_search','chatgpt','perplexity','gemini','copilot','instagram','facebook','linkedin','pinterest','youtube','x','reddit','whatsapp','other_social','other','unknown','tagged_linkedin','tagged_instagram','tagged_pinterest','tagged_facebook','tagged_reddit','tagged_youtube','tagged_whatsapp','tagged_x']);
 const kinds = new Set(['pageview','whatsapp','enquiry_link','tool_download']);
 const schema = [
   `CREATE TABLE IF NOT EXISTS admin_events (
