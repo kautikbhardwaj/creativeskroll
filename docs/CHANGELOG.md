@@ -59,3 +59,9 @@ Added eight static destinations (five buyer guides, two free design utilities an
 - Merged PR #28 after 5/5 checks; Cloudflare deploy 5f42ba55-b288-4ee0-8e27-d8ebd1009aed at 99f7317 successful.
 - Five actual downloads passed in preview and production; all five live responses matched files and noindex headers. 70 sitemap URLs, 40 sampled live URLs audited without errors/warnings.
 - Google indexing request accepted; four IndexNow URLs accepted (HTTP 200). Daily automation checkpoint refreshed. No additional expenditure, external campaign publication or new checkout.
+
+## 2026-12-07 IST — Remaining-task candidate (not deployed)
+- Verified production owner login, filters, resource reporting, CSV export and logout; fixed resource count unit label.
+- Added a targeted, early motion graphics quote enquiry/brief-template link based on the observed generative search signal. No new prices or commitments.
+- Official mobile lab audits confirmed strong resource/tool metrics and identified homepage portrait and contrast opportunities. Added six responsive derivative images, retained originals; clarified WhatsApp link and service-card contrast.
+- Prepared actual distribution fields for Behance, Pinterest and Product Hunt; external publication remains gated. 56 JavaScript + 21 Python tests, TypeScript/build and complete static crawl passed. 70 canonical routes remain, 0 errors/warnings. Git CLI remote auth blocked.

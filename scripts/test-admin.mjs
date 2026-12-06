@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {DatabaseSync} from 'node:sqlite';
 import {authStatus,login,signOut,sessionValid,checkKey} from '../functions/_shared/admin-auth.js';
 import {recordPageview,recordConversion,readStats,statsFilter,VISIT_RETENTION_MS,validVisitIp} from '../functions/_shared/admin-data.js';
-import {normalizeStats,sortActivity,sortVisits,makeCsv} from '../public/admin-dashboard.js';
+import {normalizeStats,sortActivity,sortVisits,makeCsv,breakdownMetricLabel} from '../public/admin-dashboard.js';
 import {onRequestPost as pageviewEndpoint} from '../functions/api/pageview.js';
 import {onRequest as statsEndpoint} from '../functions/api/admin/stats.js';
 // Exercise the actual SQLite DDL, upsert, prepared statements, reporting and
@@ -294,4 +294,10 @@ test('tagged social landing is accepted as a bounded source without changing raw
     assert.equal(sortVisits(normalizeStats(stats,7,'all').visits,'LinkedIn (tagged)').length,1);
     assert(!makeCsv(normalizeStats(stats,7,'all')).includes('tagged_linkedin'));
   }finally{f.close();}
+});
+
+test('report categories identify resource clicks separately from pageviews and tool downloads',()=>{
+  assert.equal(breakdownMetricLabel('resources'),'Resource download clicks');
+  assert.equal(breakdownMetricLabel('tools'),'Download events');
+  for(const category of ['pages','countries','referrers','devices','browsers','systems'])assert.equal(breakdownMetricLabel(category),'Pageview events');
 });

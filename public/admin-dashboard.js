@@ -2,6 +2,11 @@
 const metricKeys = ['pageviews', 'whatsapp', 'enquiryLinks', 'downloads', 'resourceDownloads'];
 const breakdownKeys = ['pages', 'tools', 'resources', 'countries', 'referrers', 'devices', 'browsers', 'systems'];
 const categoryLabels = {pages:'Pages',tools:'Tools',resources:'Resource download clicks',countries:'Countries',referrers:'Referrers',devices:'Devices',browsers:'Browsers',systems:'Operating systems'};
+export function breakdownMetricLabel(category){
+  if(category==='resources')return 'Resource download clicks';
+  if(category==='tools')return 'Download events';
+  return 'Pageview events';
+}
 const visitKeys=['timestamp','ip','city','region','country','device','browser','system','source','page','detailed'];
 const visitTime=new Intl.DateTimeFormat('en-IN',{timeZone:'Asia/Kolkata',dateStyle:'medium',timeStyle:'medium'});
 const countryNames=new Intl.DisplayNames(['en'],{type:'region'});
@@ -173,7 +178,7 @@ function init(){
     }
     $('breakdown-body').replaceChildren(fragment);
     text($('breakdown-caption'),categoryLabels[category]+' aggregate counts');
-    text($('breakdown-meta'),`Showing ${formatNumber(visible.length)} of ${formatNumber(all.length)} returned labels · ${category==='tools'?'Download events':'Pageview events'}. Relative bars use the highest count in this category.`);
+    text($('breakdown-meta'),`Showing ${formatNumber(visible.length)} of ${formatNumber(all.length)} returned labels · ${breakdownMetricLabel(category)}. Relative bars use the highest count in this category.`);
     $('breakdown-empty').hidden=visible.length!==0;
   }
   function drawTop(id,rows){

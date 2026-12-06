@@ -52,7 +52,7 @@ export function ServicesSection() {
             rel="noreferrer"
             className="text-sm uppercase tracking-[0.3em] text-primary hover:opacity-80"
           >
-            Start a project →
+            Discuss a project on WhatsApp →
           </a>
         </div>
 
@@ -69,7 +69,7 @@ export function ServicesSection() {
                 style={{ background: "var(--gradient-gold)" }}
               />
               <div className="relative flex items-start justify-between">
-                <span className="font-serif text-6xl text-primary/40 group-hover:text-primary/70 transition-colors">
+                <span className="font-serif text-6xl text-primary group-hover:text-foreground transition-colors">
                   {s.n}
                 </span>
                 <span className="text-xs uppercase tracking-[0.3em] text-muted-foreground group-hover:text-primary">

@@ -60,3 +60,14 @@ Five new unique static tool pages carry self-canonical URLs, titles, description
 - Production 99f7317; /resources rendered successfully; live sitemap has 70 canonical URLs. Live HTTP audit sampled 40/70, zero errors/warnings. All five resource assets returned 200 with expected bytes and noindex headers.
 - Search Console accepted priority crawl request for /resources, initially unknown/not indexed. IndexNow ownership key verified and endpoint returned HTTP 200 for four changed URLs: /resources, /tools, /international-graphic-design, /privacy.
 - Monitor data after reporting refresh; request acceptance and technical crawlability do not guarantee indexing, rankings, traffic or revenue.
+
+## 2026-12-07 IST — Actual mobile Lighthouse results at production 99f7317
+Official PageSpeed Insights UI, Lighthouse 13.6.0, emulated Moto G Power and slow 4G, single initial loads. API anonymous quota returned 429; official UI returned the following actual lab reports. Field CWV report (5 Dec) states not enough mobile or desktop data. Lab scores are not proof of individual-device usability, organic ranking, or WCAG compliance.
+
+| Route | Performance | Accessibility | Best practices | SEO | LCP | CLS | TBT |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| / | 85 | 95 | 100 | 100 | 4.4s | 0.004 | 0ms |
+| /resources | 97 | 100 | 100 | 100 | 1.5s | 0 | 0ms |
+| /image-compressor | 95 | 100 | 100 | 100 | 3.0s | 0.01 | 0ms |
+
+Homepage report flagged founder portrait and thumbnail sizes, service-card low-contrast gold numbers and ambiguous link labels. Candidate introduces a 400w portrait (20,430 bytes vs original 97,442, 79% smaller for matching source selection), 768w portrait, three small TEDx thumbnails and intermediate 480w sticker, preserving full-resolution artwork. Responsive srcset on home/about; clearer service WhatsApp link and opaque gold card numbers. No claim of post-deploy scores before preview/live testing.

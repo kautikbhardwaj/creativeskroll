@@ -32,3 +32,6 @@
 - Additional spend ₹0. Campaign assets remain drafts, no checkout activation. Daily growth-monitoring automation updated.
 
 - Exact merged production source rebuilt: TypeScript, 53 JS tests, 21 Python tests and full static audit passed.
+
+## 2026-12-07 IST — Remaining-task QA and acquisition candidate
+Base production: 99f73178f66915f78773f58f5a5ce50ed7e65a5c (PR #28). New changes local only. Rollback: keep existing production, no changes to auth/database/DNS. Build, typecheck, 56 JS+21 Python tests and full static audit of all 70 pages (22 redirects, 322 HTML asset references) passed. 584 static files / 23.46 MiB. No new dependencies. Preview and post-deploy mobile performance checks still required. ₹0 additional spend.

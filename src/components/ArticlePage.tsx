@@ -23,6 +23,16 @@ export function ArticlePage({ index }: { index: number }) {
           <h1 className="mt-6 font-serif text-4xl leading-tight md:text-6xl">{article.title}</h1>
           <p className="mt-4 text-sm text-muted-foreground">Creative Skroll studio guide</p>
           <p className="mt-8 text-xl leading-relaxed text-muted-foreground">{article.intro}</p>
+          {article.slug === 'motion-graphics-cost-india-2026' && (
+            <aside className="mt-6 rounded-2xl border border-primary/25 bg-card p-5 sm:p-6" aria-label="Motion graphics project enquiry">
+              <p className="font-serif text-xl">Already have a video project in mind?</p>
+              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">Share the duration, intended platform, available assets and deadline to discuss a project-specific quote. No fixed package or commitment is assumed.</p>
+              <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-3 text-sm">
+                <a href="/contact?service=motion-graphics" className="inline-flex rounded-full bg-primary px-5 py-3 text-primary-foreground">Discuss a motion graphics quote →</a>
+                <a href="/resources" className="text-primary underline underline-offset-4">Get a free design brief template</a>
+              </div>
+            </aside>
+          )}
           {article.sections.map(([heading, body]) => (
             <section className="mt-9" key={heading}>
               <h2 className="font-serif text-3xl">{heading}</h2>
