@@ -28,6 +28,7 @@ export const servicePages: ServicePage[] = [
     ],
     examples: ["logo-1", "logo-4", "logo-7", "logo-8"],
     faqs: [
+      { question: "What is the logo design process?", answer: "A logo project can be scoped around a brief and audience research, exploration of visual directions, review and refinement of the agreed choice, checks at intended sizes and applications, and final handover of agreed files. Confirm the number of concepts, review stages, deliverables and timeline before starting. The logo quote guide explains what to compare." },
       { question: "How much does logo design cost in Jaipur?", answer: "The cost depends on the brief, design exploration, revision requirements and final file formats. Share those details to receive a Creative Skroll quote rather than an estimate based on an unrelated project." },
       { question: "What is the difference between a logo and a brand identity?", answer: "A logo is the identifying mark. A brand identity is the broader visual system, potentially including colour palettes, typography, design rules and real-world applications." },
       { question: "Will I own the final logo?", answer: "Creative Skroll's stated approach is to provide clients ownership of their logo and relevant source files. Confirm the exact handover and any third-party asset licences in your project agreement." }

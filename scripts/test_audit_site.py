@@ -237,6 +237,17 @@ class RecoveredSearchIntentTests(unittest.TestCase):
         self.assertEqual(rules[self.menu_old], self.menu_new)
         self.assertNotIn(self.menu_new, rules, 'Menu replacement must resolve in one hop')
         self.assertNotIn(self.guide, rules, 'Restored canonical must not be redirected')
+        self.assertEqual(rules['/blog/packaging-design-cost-india-2026'], '/pricing')
+        self.assertEqual(rules['/blog/logo-design-process-explained'], '/services/logo-design')
+        for obsolete in ['/blog/graphic-design-trends-india-2025', '/wedding-invitation-designer-jaipur']:
+            self.assertNotIn(obsolete, rules, 'No equivalent content: retain genuine 404')
+
+    def test_recovered_destinations_answer_legacy_intent(self):
+        if not (self.dist / 'sitemap.xml').is_file():
+            self.skipTest('Build first with npm run build.')
+        self.assertIn('What determines packaging design cost?', (self.dist / 'pricing.html').read_text())
+        self.assertIn('What is the logo design process?', (self.dist / 'services/logo-design.html').read_text())
+
 
     def test_youtube_article_and_conversion_links(self):
         if not (self.dist / 'sitemap.xml').is_file():
