@@ -20,6 +20,7 @@ import { Route as PricingRouteImport } from './routes/pricing'
 import { Route as PortfolioRouteImport } from './routes/portfolio'
 import { Route as PhotoSignatureResizerRouteImport } from './routes/photo-signature-resizer'
 import { Route as PhotoCollageMakerRouteImport } from './routes/photo-collage-maker'
+import { Route as InternationalGraphicDesignRouteImport } from './routes/international-graphic-design'
 import { Route as ImageWatermarkMakerRouteImport } from './routes/image-watermark-maker'
 import { Route as ImageToPdfRouteImport } from './routes/image-to-pdf'
 import { Route as ImageResizerRouteImport } from './routes/image-resizer'
@@ -118,6 +119,12 @@ const PhotoCollageMakerRoute = PhotoCollageMakerRouteImport.update({
   path: '/photo-collage-maker',
   getParentRoute: () => rootRouteImport,
 } as any)
+const InternationalGraphicDesignRoute =
+  InternationalGraphicDesignRouteImport.update({
+    id: '/international-graphic-design',
+    path: '/international-graphic-design',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ImageWatermarkMakerRoute = ImageWatermarkMakerRouteImport.update({
   id: '/image-watermark-maker',
   path: '/image-watermark-maker',
@@ -365,6 +372,7 @@ export interface FileRoutesByFullPath {
   '/image-resizer': typeof ImageResizerRoute
   '/image-to-pdf': typeof ImageToPdfRoute
   '/image-watermark-maker': typeof ImageWatermarkMakerRoute
+  '/international-graphic-design': typeof InternationalGraphicDesignRoute
   '/photo-collage-maker': typeof PhotoCollageMakerRoute
   '/photo-signature-resizer': typeof PhotoSignatureResizerRoute
   '/portfolio': typeof PortfolioRouteWithChildren
@@ -420,6 +428,7 @@ export interface FileRoutesByTo {
   '/image-resizer': typeof ImageResizerRoute
   '/image-to-pdf': typeof ImageToPdfRoute
   '/image-watermark-maker': typeof ImageWatermarkMakerRoute
+  '/international-graphic-design': typeof InternationalGraphicDesignRoute
   '/photo-collage-maker': typeof PhotoCollageMakerRoute
   '/photo-signature-resizer': typeof PhotoSignatureResizerRoute
   '/portfolio': typeof PortfolioRouteWithChildren
@@ -476,6 +485,7 @@ export interface FileRoutesById {
   '/image-resizer': typeof ImageResizerRoute
   '/image-to-pdf': typeof ImageToPdfRoute
   '/image-watermark-maker': typeof ImageWatermarkMakerRoute
+  '/international-graphic-design': typeof InternationalGraphicDesignRoute
   '/photo-collage-maker': typeof PhotoCollageMakerRoute
   '/photo-signature-resizer': typeof PhotoSignatureResizerRoute
   '/portfolio': typeof PortfolioRouteWithChildren
@@ -533,6 +543,7 @@ export interface FileRouteTypes {
     | '/image-resizer'
     | '/image-to-pdf'
     | '/image-watermark-maker'
+    | '/international-graphic-design'
     | '/photo-collage-maker'
     | '/photo-signature-resizer'
     | '/portfolio'
@@ -588,6 +599,7 @@ export interface FileRouteTypes {
     | '/image-resizer'
     | '/image-to-pdf'
     | '/image-watermark-maker'
+    | '/international-graphic-design'
     | '/photo-collage-maker'
     | '/photo-signature-resizer'
     | '/portfolio'
@@ -643,6 +655,7 @@ export interface FileRouteTypes {
     | '/image-resizer'
     | '/image-to-pdf'
     | '/image-watermark-maker'
+    | '/international-graphic-design'
     | '/photo-collage-maker'
     | '/photo-signature-resizer'
     | '/portfolio'
@@ -699,6 +712,7 @@ export interface RootRouteChildren {
   ImageResizerRoute: typeof ImageResizerRoute
   ImageToPdfRoute: typeof ImageToPdfRoute
   ImageWatermarkMakerRoute: typeof ImageWatermarkMakerRoute
+  InternationalGraphicDesignRoute: typeof InternationalGraphicDesignRoute
   PhotoCollageMakerRoute: typeof PhotoCollageMakerRoute
   PhotoSignatureResizerRoute: typeof PhotoSignatureResizerRoute
   PortfolioRoute: typeof PortfolioRouteWithChildren
@@ -803,6 +817,13 @@ declare module '@tanstack/react-router' {
       path: '/photo-collage-maker'
       fullPath: '/photo-collage-maker'
       preLoaderRoute: typeof PhotoCollageMakerRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/international-graphic-design': {
+      id: '/international-graphic-design'
+      path: '/international-graphic-design'
+      fullPath: '/international-graphic-design'
+      preLoaderRoute: typeof InternationalGraphicDesignRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/image-watermark-maker': {
@@ -1142,6 +1163,7 @@ const rootRouteChildren: RootRouteChildren = {
   ImageResizerRoute: ImageResizerRoute,
   ImageToPdfRoute: ImageToPdfRoute,
   ImageWatermarkMakerRoute: ImageWatermarkMakerRoute,
+  InternationalGraphicDesignRoute: InternationalGraphicDesignRoute,
   PhotoCollageMakerRoute: PhotoCollageMakerRoute,
   PhotoSignatureResizerRoute: PhotoSignatureResizerRoute,
   PortfolioRoute: PortfolioRouteWithChildren,
