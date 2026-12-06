@@ -27,3 +27,8 @@
 - Add agency partnership enquiries and expand quote-based package scope; treat recurring work and international terms as individually scoped, not fixed commitments.
 - Follow the four-week publishing calendar and 120-day organic strategy in MARKETING_STRATEGY.md, CONTENT_CALENDAR.md, KEYWORD_MAP.md and SOCIAL_DRAFTS.md. Publishing is subject to access and independent authorization; no unsolicited outreach.
 - Validate the new static site locally and preserve an archive while GitHub write authorization and commercial hosting eligibility remain unresolved.
+
+## Phase 2 addition — free resource acquisition and measurement
+- Resource hub, original starter downloads and related services build a useful non-gated path from discovery to project enquiry. See DIGITAL_PRODUCTS.md, INTERNATIONAL_ACQUISITION.md and ORGANIC_CAMPAIGN_EXECUTION.md.
+- Use GROWTH_SCORECARD.csv and GROWTH_MEASUREMENT.md for weekly measurement with verified owner outcomes. Keep completed scorecards with sensitive commercial numbers privately, not in Git.
+- Maintain the active scheduled growth check; publish new content only after validation, and avoid duplicate index requests. Paid offers/checkout cannot be activated without verified pricing, terms, provider and owner approval.

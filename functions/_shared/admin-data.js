@@ -6,7 +6,7 @@ const systems = new Set(['windows','macos','android','ios','linux','chromeos','o
 const referrers = new Set(['direct','internal','search','social','other','unknown']);
 export const VISIT_RETENTION_MS=7*86400000;
 export const VISIT_SOURCES=new Set(['direct','internal','google','bing','duckduckgo','yahoo','other_search','chatgpt','perplexity','gemini','copilot','instagram','facebook','linkedin','pinterest','youtube','x','reddit','whatsapp','other_social','other','unknown','tagged_linkedin','tagged_instagram','tagged_pinterest','tagged_facebook','tagged_reddit','tagged_youtube','tagged_whatsapp','tagged_x']);
-const kinds = new Set(['pageview','whatsapp','enquiry_link','tool_download']);
+const kinds = new Set(['pageview','whatsapp','enquiry_link','tool_download','resource_download']);
 const schema = [
   `CREATE TABLE IF NOT EXISTS admin_events (
     day TEXT NOT NULL, kind TEXT NOT NULL, category TEXT NOT NULL,
@@ -92,7 +92,7 @@ export async function recordPageview(env,{path,device,browser,system,referrer,co
   return true;
 }
 export async function recordConversion(env,{event,section,device}) {
-  if (!['whatsapp','enquiry_link','tool_download'].includes(event)) return false;
+  if (!['whatsapp','enquiry_link','tool_download','resource_download'].includes(event)) return false;
   return addEvent(env,event,section,device,'unknown','unknown','unknown','unknown');
 }
 const validDays = new Set([1,7,30,90]);
@@ -106,8 +106,8 @@ export function statsFilter(url) {
   return {days,device};
 }
 function number(n) { return Number.isSafeInteger(Number(n))&&Number(n)>=0?Number(n):0; }
-const fields = Object.freeze({pageview:'pageviews',whatsapp:'whatsapp',enquiry_link:'enquiryLinks',tool_download:'downloads'});
-const empty = () => ({pageviews:0,whatsapp:0,enquiryLinks:0,downloads:0});
+const fields = Object.freeze({pageview:'pageviews',whatsapp:'whatsapp',enquiry_link:'enquiryLinks',tool_download:'downloads',resource_download:'resourceDownloads'});
+const empty = () => ({pageviews:0,whatsapp:0,enquiryLinks:0,downloads:0,resourceDownloads:0});
 export async function readStats(env,{days,device},now=Date.now()) {
   if(!validDays.has(days)||!(device==='all'||devices.has(device))) throw new Error('invalid-filter');
   const db = await ensureAdminDb(env);
@@ -141,7 +141,8 @@ export async function readStats(env,{days,device},now=Date.now()) {
     db.prepare('DELETE FROM admin_visit_events WHERE occurred_at < ?').bind(now-VISIT_RETENTION_MS),
     visitQ(`SELECT occurred_at AS timestamp,page,country,region,city,ip,device,browser,system,referrer,source,detailed
       FROM admin_visit_events WHERE ${visitBase} ORDER BY occurred_at DESC,id DESC LIMIT 500`),
-    visitQ(`SELECT COUNT(*) AS rows FROM admin_visit_events WHERE ${visitBase}`)
+    visitQ(`SELECT COUNT(*) AS rows FROM admin_visit_events WHERE ${visitBase}`),
+    list('resource_download','category')
   ];
   const data = await db.batch(queries);
   const result = (i)=>Array.isArray(data[i]?.results)?data[i].results:[];
@@ -162,5 +163,5 @@ export async function readStats(env,{days,device},now=Date.now()) {
   const visits=result(13).map(row=>({timestamp:number(row.timestamp),page:row.page,country:row.country,
     region:row.detailed===1?row.region:null,city:row.detailed===1?row.city:null,ip:row.detailed===1?row.ip:null,
     device:row.device,browser:row.browser,system:row.system,referrer:row.referrer,source:row.source,detailed:row.detailed===1}));
-  return {visits,visitRows:number(result(14)[0]?.rows),overview,activity,activityRows,days,device,startedAt:typeof startedAt==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(startedAt)?startedAt:null,totals,daily:[...dayMap.values()],countries:breakdown(1),referrers:breakdown(2),pages:breakdown(3),devices:breakdown(4),browsers:breakdown(5),systems:breakdown(6),tools:breakdown(7)};
+  return {visits,visitRows:number(result(14)[0]?.rows),overview,activity,activityRows,days,device,startedAt:typeof startedAt==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(startedAt)?startedAt:null,totals,daily:[...dayMap.values()],countries:breakdown(1),referrers:breakdown(2),pages:breakdown(3),devices:breakdown(4),browsers:breakdown(5),systems:breakdown(6),tools:breakdown(7),resources:breakdown(15)};
 }

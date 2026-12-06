@@ -129,18 +129,19 @@
           <article class="stat-card"><div class="stat-card-label">WhatsApp clicks</div><div class="stat-card-value" id="total-whatsapp">—</div><div class="stat-card-sub">Recorded clicks</div></article>
           <article class="stat-card"><div class="stat-card-label">Enquiry links</div><div class="stat-card-value" id="total-enquiryLinks">—</div><div class="stat-card-sub">Recorded clicks, not leads</div></article>
           <article class="stat-card"><div class="stat-card-label">Tool downloads</div><div class="stat-card-value" id="total-downloads">—</div><div class="stat-card-sub">Download events</div></article>
+          <article class="stat-card"><div class="stat-card-label">Resource download clicks</div><div class="stat-card-value" id="total-resourceDownloads">—</div><div class="stat-card-sub">Recorded clicks, not completed downloads</div></article>
         </section>
         <section class="extra-report" aria-labelledby="daily-heading">
           <h2 id="daily-heading">Daily activity</h2>
           <div class="table-wrap" tabindex="0" role="region" aria-label="Daily activity">
-            <table><caption class="visually-hidden">Daily recorded activity</caption><thead><tr><th scope="col">Day (UTC)</th><th scope="col" class="numeric">Pageviews</th><th scope="col" class="numeric">WhatsApp</th><th scope="col" class="numeric">Enquiry links</th><th scope="col" class="numeric">Downloads</th></tr></thead><tbody id="daily-body"></tbody></table>
+            <table><caption class="visually-hidden">Daily recorded activity</caption><thead><tr><th scope="col">Day (UTC)</th><th scope="col" class="numeric">Pageviews</th><th scope="col" class="numeric">WhatsApp</th><th scope="col" class="numeric">Enquiry links</th><th scope="col" class="numeric">Downloads</th><th scope="col" class="numeric">Resource clicks</th></tr></thead><tbody id="daily-body"></tbody></table>
           </div>
           <p id="daily-empty" class="table-note" hidden>No daily rows returned.</p>
         </section>
         <section class="extra-report" aria-labelledby="breakdown-heading">
           <h2 id="breakdown-heading">Audience &amp; content</h2>
           <div class="table-controls"><div class="table-left">
-            <div class="filter-field"><label for="breakdown">Category</label><select id="breakdown"><option value="pages">Pages</option><option value="tools">Tools</option><option value="countries">Countries</option><option value="referrers">Referrers</option><option value="devices">Devices</option><option value="browsers">Browsers</option><option value="systems">Operating systems</option></select></div>
+            <div class="filter-field"><label for="breakdown">Category</label><select id="breakdown"><option value="pages">Pages</option><option value="tools">Tools</option><option value="resources">Resource download clicks</option><option value="countries">Countries</option><option value="referrers">Referrers</option><option value="devices">Devices</option><option value="browsers">Browsers</option><option value="systems">Operating systems</option></select></div>
             <label class="visually-hidden" for="search">Find a label</label><input id="search" class="search-input" type="search" placeholder="Search this category" maxlength="200" autocomplete="off">
             <div class="filter-field"><label for="sort">Sort by</label><select id="sort"><option value="count-desc">Highest count</option><option value="count-asc">Lowest count</option><option value="label-asc">Label A–Z</option><option value="label-desc">Label Z–A</option></select></div>
           </div></div>

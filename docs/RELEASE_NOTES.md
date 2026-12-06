@@ -17,3 +17,10 @@
 - 50 JS + 21 Python tests, five GitHub checks, Cloudflare build and 69/69 live sitemap audit passed. Real 1280×720 image download and immediate source-list cleanup passed.
 - IndexNow HTTP 200 for five changed URLs. Google/Bing indexing, organic conversion and revenue remain ongoing measurements.
 - Documentation-only checkpoint; no production changes needed to record verification. Additional spend ₹0.
+
+## Free resources & acquisition — 7 Dec 2026 candidate
+- Previous verified production: 828f2022927afb2114d26d9ebdd36bda990cc0cf.
+- New route /resources (70 canonical pages total), 3 original resources in 5 files, 30 existing SkrollKit tools preserved.
+- Resource download-click analytics, aggregate admin reporting and CSV export; no schema or authentication changes.
+- 30-day international and domestic campaign, product preparation and growth scorecard (draft/measurement, no evidence of publication or new revenue).
+- Validation: 53 JS + 21 Python tests, build/typecheck, 70/70 reachability and 22 redirects; 0 audit errors and warnings. Local static preview 200 for all five files with byte equality. Local real browser unavailable because Chromium binary is missing; hosted-preview interaction and production gates remain pending; no deployment performed.

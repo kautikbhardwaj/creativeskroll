@@ -14,6 +14,7 @@ import { Route as ToolsRouteImport } from './routes/tools'
 import { Route as SquareImageMakerRouteImport } from './routes/square-image-maker'
 import { Route as SocialImageSizePlannerRouteImport } from './routes/social-image-size-planner'
 import { Route as SocialBannerMakerRouteImport } from './routes/social-banner-maker'
+import { Route as ResourcesRouteImport } from './routes/resources'
 import { Route as ReelSizeMakerRouteImport } from './routes/reel-size-maker'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as PricingRouteImport } from './routes/pricing'
@@ -87,6 +88,11 @@ const SocialImageSizePlannerRoute = SocialImageSizePlannerRouteImport.update({
 const SocialBannerMakerRoute = SocialBannerMakerRouteImport.update({
   id: '/social-banner-maker',
   path: '/social-banner-maker',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ResourcesRoute = ResourcesRouteImport.update({
+  id: '/resources',
+  path: '/resources',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ReelSizeMakerRoute = ReelSizeMakerRouteImport.update({
@@ -379,6 +385,7 @@ export interface FileRoutesByFullPath {
   '/pricing': typeof PricingRoute
   '/privacy': typeof PrivacyRoute
   '/reel-size-maker': typeof ReelSizeMakerRoute
+  '/resources': typeof ResourcesRoute
   '/social-banner-maker': typeof SocialBannerMakerRoute
   '/social-image-size-planner': typeof SocialImageSizePlannerRoute
   '/square-image-maker': typeof SquareImageMakerRoute
@@ -435,6 +442,7 @@ export interface FileRoutesByTo {
   '/pricing': typeof PricingRoute
   '/privacy': typeof PrivacyRoute
   '/reel-size-maker': typeof ReelSizeMakerRoute
+  '/resources': typeof ResourcesRoute
   '/social-banner-maker': typeof SocialBannerMakerRoute
   '/social-image-size-planner': typeof SocialImageSizePlannerRoute
   '/square-image-maker': typeof SquareImageMakerRoute
@@ -492,6 +500,7 @@ export interface FileRoutesById {
   '/pricing': typeof PricingRoute
   '/privacy': typeof PrivacyRoute
   '/reel-size-maker': typeof ReelSizeMakerRoute
+  '/resources': typeof ResourcesRoute
   '/social-banner-maker': typeof SocialBannerMakerRoute
   '/social-image-size-planner': typeof SocialImageSizePlannerRoute
   '/square-image-maker': typeof SquareImageMakerRoute
@@ -550,6 +559,7 @@ export interface FileRouteTypes {
     | '/pricing'
     | '/privacy'
     | '/reel-size-maker'
+    | '/resources'
     | '/social-banner-maker'
     | '/social-image-size-planner'
     | '/square-image-maker'
@@ -606,6 +616,7 @@ export interface FileRouteTypes {
     | '/pricing'
     | '/privacy'
     | '/reel-size-maker'
+    | '/resources'
     | '/social-banner-maker'
     | '/social-image-size-planner'
     | '/square-image-maker'
@@ -662,6 +673,7 @@ export interface FileRouteTypes {
     | '/pricing'
     | '/privacy'
     | '/reel-size-maker'
+    | '/resources'
     | '/social-banner-maker'
     | '/social-image-size-planner'
     | '/square-image-maker'
@@ -719,6 +731,7 @@ export interface RootRouteChildren {
   PricingRoute: typeof PricingRoute
   PrivacyRoute: typeof PrivacyRoute
   ReelSizeMakerRoute: typeof ReelSizeMakerRoute
+  ResourcesRoute: typeof ResourcesRoute
   SocialBannerMakerRoute: typeof SocialBannerMakerRoute
   SocialImageSizePlannerRoute: typeof SocialImageSizePlannerRoute
   SquareImageMakerRoute: typeof SquareImageMakerRoute
@@ -775,6 +788,13 @@ declare module '@tanstack/react-router' {
       path: '/social-banner-maker'
       fullPath: '/social-banner-maker'
       preLoaderRoute: typeof SocialBannerMakerRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/resources': {
+      id: '/resources'
+      path: '/resources'
+      fullPath: '/resources'
+      preLoaderRoute: typeof ResourcesRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/reel-size-maker': {
@@ -1170,6 +1190,7 @@ const rootRouteChildren: RootRouteChildren = {
   PricingRoute: PricingRoute,
   PrivacyRoute: PrivacyRoute,
   ReelSizeMakerRoute: ReelSizeMakerRoute,
+  ResourcesRoute: ResourcesRoute,
   SocialBannerMakerRoute: SocialBannerMakerRoute,
   SocialImageSizePlannerRoute: SocialImageSizePlannerRoute,
   SquareImageMakerRoute: SquareImageMakerRoute,

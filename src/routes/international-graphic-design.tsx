@@ -68,7 +68,7 @@ function InternationalDesign() {
         <li><strong>Review:</strong> nominate the decision-maker and agree how consolidated feedback, local-language approvals and production proofs will be handled.</li>
         <li><strong>Handover:</strong> agree the editable files and final exports, responsible parties for supplier checks, and how project materials may be reused or displayed.</li>
       </ol>
-      <p className="mt-5"><a href="/blog/prepare-a-design-brief" className="text-primary underline">Prepare a design brief</a> · <a href="/blog/design-file-handover-checklist" className="text-primary underline">File handover checklist</a> · <a href="/pricing" className="text-primary underline">Estimate and package factors</a></p>
+      <p className="mt-5"><a href="/blog/prepare-a-design-brief" className="text-primary underline">Prepare a design brief</a> · <a href="/resources" className="text-primary underline">Download free templates</a> · <a href="/blog/design-file-handover-checklist" className="text-primary underline">File handover checklist</a> · <a href="/pricing" className="text-primary underline">Estimate and package factors</a></p>
     </section>
     <section className="mt-14"><h2 className="font-serif text-3xl">Explore actual portfolio examples</h2>
       <p className="mt-3 text-muted-foreground">These are published examples of Creative Skroll’s design work. They are not evidence of clients in particular countries.</p>

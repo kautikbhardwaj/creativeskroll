@@ -48,6 +48,15 @@
           "value": "noindex, nofollow"
         }
       ]
+    },
+    {
+      "source": "/resources/downloads/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        }
+      ]
     }
   ],
   "redirects": [

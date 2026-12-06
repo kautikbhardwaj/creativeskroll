@@ -25,6 +25,8 @@ test('client and server paths match exactly; private, random and query paths are
   assert.equal(canonicalAnalyticsPath('/blog/youtube-thumbnail-design-cost-india-2026'),'/blog/youtube-thumbnail-design-cost-india-2026');
   assert.equal(canonicalAnalyticsPath('/blog/restaurant-menu-design'),null);
   assert.equal(canonicalAnalyticsPath('/'),'/');
+  assert.equal(canonicalAnalyticsPath('/resources'),'/resources');
+  assert.equal(canonicalAnalyticsPath('/resources/downloads/brand-brief.pdf'),null);
   for (const path of ['/admin','/admin.html','/api/admin/stats','/services/private-name','/portfolio/private-client','/contact?name=private','/tools#private','/tools//','/%74ools','https://www.creativeskroll.com/tools'])
     assert.equal(canonicalAnalyticsPath(path),null);
 });

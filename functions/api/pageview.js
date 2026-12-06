@@ -13,7 +13,7 @@ export const PAGEVIEW_PATHS = new Set([
   '/image-format-converter','/image-grayscale-converter','/image-resizer','/image-to-pdf',
   '/image-watermark-maker','/photo-collage-maker','/photo-signature-resizer','/portfolio',
   '/portfolio/letterhead-chhaunk','/portfolio/logo-1','/portfolio/logo-4','/portfolio/menu-restaurant',
-  '/portfolio/tedx-1','/pricing','/privacy','/reel-size-maker',
+  '/portfolio/tedx-1','/pricing','/privacy','/reel-size-maker','/resources',
   '/services','/services/brand-identity','/services/logo-design','/services/meta-ad-creatives',
   '/services/monthly-design-support','/services/motion-graphics','/services/print-packaging','/services/restaurant-menu-design',
   '/services/social-media-design','/services/youtube-thumbnail-design','/social-banner-maker','/social-image-size-planner',
