@@ -55,3 +55,8 @@ Five new unique static tool pages carry self-canonical URLs, titles, description
 - /resources is a static unique page addressing brand brief, launch checklist and social planning needs; self-canonical, CollectionPage and BreadcrumbList JSON-LD, visible answers, relevant service links, five direct usable downloads.
 - Home/toolkit, footer, articles and international workflow link to the hub. Raw PDF, MD, CSV are not sitemap entries and static header configuration specifies X-Robots-Tag: noindex. Do not block crawler access to these header-bearing URLs.
 - Build audit 70/70 canonical pages reachable, 22 precise redirects, 0 errors/warnings. Production remains previous verified 69-page release pending deployment and preview testing; no prediction of indexing timing or traffic.
+
+## 2026-12-07 IST — Verified live resource release
+- Production 99f7317; /resources rendered successfully; live sitemap has 70 canonical URLs. Live HTTP audit sampled 40/70, zero errors/warnings. All five resource assets returned 200 with expected bytes and noindex headers.
+- Search Console accepted priority crawl request for /resources, initially unknown/not indexed. IndexNow ownership key verified and endpoint returned HTTP 200 for four changed URLs: /resources, /tools, /international-graphic-design, /privacy.
+- Monitor data after reporting refresh; request acceptance and technical crawlability do not guarantee indexing, rankings, traffic or revenue.
