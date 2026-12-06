@@ -1,7 +1,7 @@
 /** First-party pageviews. No IP, full URL, raw referrer, raw user-agent,
  * file content or persistent identifier is sent by the browser. */
 export const PUBLIC_ANALYTICS_PATHS = new Set([
-  '/','/about','/hire-graphic-designer-jaipur','/agency-partnerships','/aspect-ratio-calculator',
+  '/','/about','/hire-graphic-designer-jaipur','/agency-partnerships','/international-graphic-design','/aspect-ratio-calculator',
   '/blog','/blog/design-file-handover-checklist','/blog/fashion-brand-launch-design','/blog/logo-design-quote',
   '/blog/logo-vs-brand-identity','/blog/meta-ad-creative-brief','/blog/motion-graphics-vs-video-editing','/blog/motion-graphics-cost-india-2026','/blog/motion-graphics-vs-static-design','/blog/social-media-design-packages-india-2026','/blog/prepare-a-design-brief',
   '/blog/print-ready-packaging-design','/blog/restaurant-branding-checklist','/blog/social-media-design-consistency','/blog/youtube-thumbnail-design-cost-india-2026','/bulk-image-compressor',

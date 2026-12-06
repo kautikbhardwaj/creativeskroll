@@ -270,5 +270,33 @@ class RecoveredSearchIntentTests(unittest.TestCase):
         self.assertEqual(article_schema['mainEntityOfPage'], {'@id': webpage['@id']})
 
 
+class InternationalEnquiryTests(unittest.TestCase):
+    dist = Path(__file__).resolve().parents[1] / 'dist'
+    path = '/international-graphic-design'
+
+    def test_international_page_discoverable_and_truthful(self):
+        if not (self.dist / 'sitemap.xml').is_file():
+            self.skipTest('Build first with npm run build.')
+        result = audit.Results()
+        urls = audit.sitemap_urls((self.dist / 'sitemap.xml').read_text(), BASE, result)
+        self.assertIn(BASE + self.path, urls)
+        for path in ('/', '/services', '/pricing', '/agency-partnerships', '/contact'):
+            self.assertIn(self.path, audit.Page(audit.local_path(self.dist, BASE + path).read_text()).links)
+        markup = audit.local_path(self.dist, BASE + self.path).read_text()
+        page = audit.check_page(BASE + self.path, markup, result)
+        self.assertFalse(result.errors, result.report())
+        self.assertEqual(page.canonicals, [BASE + self.path])
+        self.assertIn('/contact?scope=international', page.links)
+        for slug in ('brand-identity', 'social-media-design', 'print-packaging', 'motion-graphics', 'monthly-design-support', 'white-label'):
+            self.assertIn('/contact?scope=international&service=' + slug, page.links)
+        schema = json.loads(re.search(r'<script[^>]*id="page-structured-data"[^>]*>(.*?)</script>', markup, re.S).group(1))
+        service = next(item for item in schema if item['@type'] == 'Service')
+        self.assertEqual(service['areaServed'], 'Worldwide')
+        self.assertEqual(service['provider'], {'@id': BASE + '/#organization'})
+        self.assertNotIn('offers', service)
+        self.assertIn('Creative Skroll is based in Jaipur, India', markup)
+        self.assertNotIn('hreflang=', markup)
+
+
 if __name__ == '__main__':
     unittest.main()

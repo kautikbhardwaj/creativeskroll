@@ -24,6 +24,7 @@ test('categorizes known links without returning query text',()=>{
   assert.equal(conversionType('https://wa.me.evil.example/',origin),null);
   assert.equal(pageSection('/image-resizer'),'tools');
   assert.equal(pageSection('/contact'),'contact');
+  assert.equal(pageSection('/international-graphic-design'),'services');
 });
 
 test('downloads use only allowlisted tool identifiers; never blob URL or file name',async()=>{
