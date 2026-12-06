@@ -60,3 +60,33 @@ test('every standalone tool has accurate free WebApplication and breadcrumb data
     assert.deepEqual(crumbs.itemListElement.map(item => item.item), [site + '/', site + '/tools', site + tool.href]);
   }
 });
+
+import { gatePrerenderedControls } from './prerender-controls.mjs';
+
+test('prerendered controls cannot accept data before React replaces the shell', () => {
+  const example = '<main><h1>Tool</h1><a href="/tools">Keep link</a><input type="file" aria-label="A disabled > word"/><button disabled="">Already disabled</button><select name="format"><option>PNG</option></select><textarea name="brief"></textarea><button type="button">Create</button></main>';
+  const output = gatePrerenderedControls(example);
+  assert.match(output, /<input disabled="" type="file"/);
+  assert.match(output, /<select disabled="" name="format"/);
+  assert.match(output, /<textarea disabled="" name="brief"/);
+  assert.match(output, /<button disabled="" type="button"/);
+  assert.match(output, /<button disabled="">Already disabled/);
+  assert.ok(!output.includes('disabled="" disabled=""'));
+  assert.ok(output.includes('<a href="/tools">Keep link</a>'));
+  assert.equal((output.match(/data-prerender-controls/g) || []).length, 1);
+  const navOnly = gatePrerenderedControls('<h1>About</h1><button>Menu</button><a href="/contact">Contact</a>');
+  assert.ok(navOnly.includes('<button disabled="">'));
+  assert.ok(!navOnly.includes('data-prerender-controls'));
+});
+test('all prerendered tools and contact controls are gated while links remain crawlable', () => {
+  for (const path of [...new Set(tools.map(tool => tool.href.split('#')[0])), '/contact']) {
+    const { html } = jsonLd(path);
+    assert.ok(html.includes('data-prerender-controls'), 'Missing initial readiness notice for '+path);
+    const tags = [...html.matchAll(/<(?:button|input|select|textarea)(?=[\s/>])(?:[^"'<>]|"[^"]*"|'[^']*')*>/gi)].map(match=>match[0]);
+    assert.ok(tags.length>0, 'No controls in '+path);
+    for(const tag of tags) {
+      assert.match(tag.replace(/"[^"]*"|'[^']*'/g,'""'), /\sdisabled(?=[\s=/>])/, 'Ungated control in '+path+': '+tag);
+    }
+    assert.ok(html.includes('href="/tools"'), 'Lost tools link: '+path);
+  }
+});
