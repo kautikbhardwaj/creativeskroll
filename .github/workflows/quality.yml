@@ -11,7 +11,7 @@ concurrency:
 jobs:
   checks:
     name: Build and static SEO audit
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 8
     steps:
       - uses: actions/checkout@v4
@@ -30,6 +30,8 @@ jobs:
         run: node --experimental-strip-types --test scripts/test-conversion-events.mjs scripts/test-pageview.mjs scripts/test-admin.mjs
       - name: Validate static website output
         run: python3 scripts/audit-site.py --dist dist --summary "$GITHUB_STEP_SUMMARY"
+      - name: Mobile browser smoke test (synthetic files and local enquiry)
+        run: node scripts/mobile-browser-smoke.mjs
       - name: Check dependency advisory information
         # Non-blocking: npm may report current transitive advisories or an unavailable registry.
         # This is not a vulnerability scan of the deployed website and never changes lockfiles.

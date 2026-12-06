@@ -65,3 +65,7 @@ Added eight static destinations (five buyer guides, two free design utilities an
 - Added a targeted, early motion graphics quote enquiry/brief-template link based on the observed generative search signal. No new prices or commitments.
 - Official mobile lab audits confirmed strong resource/tool metrics and identified homepage portrait and contrast opportunities. Added six responsive derivative images, retained originals; clarified WhatsApp link and service-card contrast.
 - Prepared actual distribution fields for Behance, Pinterest and Product Hunt; external publication remains gated. 56 JavaScript + 21 Python tests, TypeScript/build and complete static crawl passed. 70 canonical routes remain, 0 errors/warnings. Git CLI remote auth blocked.
+
+### 2026-12-07 — Mobile browser regression gate (candidate)
+- Add loopback-only ChromeDriver mobile touch and download smoke test to the existing free CI quality workflow, with synthetic fixtures and no outgoing lead message.
+- Verified static/ordinary tests locally; real Chrome run pending on hosted runner because local ChromeDriver is absent. Do not deploy on failed checks.
