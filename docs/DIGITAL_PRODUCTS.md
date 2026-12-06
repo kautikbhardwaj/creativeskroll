@@ -1,6 +1,6 @@
 # Creative Skroll - Digital-product starter catalogue
 
-**Release candidate:** 7 December 2026 (IST)  
+**Release candidate:** 7 December 2026 (IST)
 **Scope:** original, free starter templates; no checkout, payment provider, subscription, account creation or collection of completed templates. **Additional fixed cost: ₹0.** Availability is verified only after the preview and production checks described below.
 
 ## Download catalogue

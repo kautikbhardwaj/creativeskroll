@@ -14,8 +14,8 @@ What do you sell or do, and what business problem should the design solve?
 
 **Your notes:**
 
-- 
-- 
+-
+-
 
 
 ### Audience and context
@@ -24,8 +24,8 @@ Who should recognise, trust or choose the brand? Describe their needs and contex
 
 **Your notes:**
 
-- 
-- 
+-
+-
 
 
 ### Position and differentiation
@@ -34,8 +34,8 @@ What alternatives do buyers consider? What can you truthfully claim that makes y
 
 **Your notes:**
 
-- 
-- 
+-
+-
 
 
 ### Brand character
@@ -44,8 +44,8 @@ Choose three descriptive qualities. What should the brand never feel or sound li
 
 **Your notes:**
 
-- 
-- 
+-
+-
 
 
 ### Goal and measure
@@ -54,8 +54,8 @@ Choose one outcome to assess after launch, such as relevant enquiries or clearer
 
 **Your notes:**
 
-- 
-- 
+-
+-
 
 
 ### Existing material and constraints
@@ -64,8 +64,8 @@ List available brand files, approved copy, languages, reference links and constr
 
 **Your notes:**
 
-- 
-- 
+-
+-
 
 
 ## 02 - Project scope and handover
@@ -76,8 +76,8 @@ List the required designs, quantities, formats and intended placements. Identify
 
 **Your notes:**
 
-- 
-- 
+-
+-
 
 
 ### Technical specifications
@@ -86,8 +86,8 @@ List confirmed dimensions, print supplier requirements, file formats, accessibil
 
 **Your notes:**
 
-- 
-- 
+-
+-
 
 
 ### Budget and timing
@@ -96,8 +96,8 @@ Note your budget range, desired launch date, dependencies and the dates when fee
 
 **Your notes:**
 
-- 
-- 
+-
+-
 
 
 ### Inputs and permissions
@@ -106,8 +106,8 @@ Identify who supplies copy, images and trademarks, and who confirms that these a
 
 **Your notes:**
 
-- 
-- 
+-
+-
 
 
 ### Review and ownership
@@ -116,8 +116,8 @@ Record the decision-maker, feedback process, approval points, expected source fi
 
 **Your notes:**
 
-- 
-- 
+-
+-
 
 
 ### Exclusions and next action
@@ -126,8 +126,8 @@ State what is outside this project and the first agreed step. Flag open question
 
 **Your notes:**
 
-- 
-- 
+-
+-
 
 
 ---
