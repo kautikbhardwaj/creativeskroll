@@ -22,6 +22,7 @@ export function ContactSection() {
               and worldwide. Typical project start within 1–2 weeks.
             </p>
 
+            <p className="mt-4"><a href="/international-graphic-design" className="text-primary underline">Working from outside India? Explore our international design services →</a></p>
             <div className="mt-10 flex flex-wrap gap-4">
               <a href="/contact" className="inline-flex items-center gap-3 rounded-full border border-primary px-8 py-4 text-sm uppercase tracking-[0.25em] text-primary hover:bg-primary hover:text-primary-foreground">Get a project quote</a>
               <a

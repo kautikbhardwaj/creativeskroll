@@ -23,3 +23,8 @@ Added eight static destinations (five buyer guides, two free design utilities an
 - Added two image resizing tools and their searchable static pages.
 - Added ten legacy URL redirects and anonymous, opt-out-aware CTA click instrumentation. The analytics dataset binding is not yet configured.
 - No paid dependencies or server-side image uploads.
+
+## 2026-12-06 — International growth candidate
+- Remote graphic design services hub with founder context, practical market briefing, selected portfolio, project workflow and direct Q&A.
+- International enquiry scope and optional quote currency, country, time zone and budget; preserves local review-before-WhatsApp and existing domestic form.
+- Internal links, canonical and Service/BreadcrumbList markup; classification-only service conversion tracking. No new dependencies or costs.

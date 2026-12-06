@@ -13,6 +13,7 @@ export function SiteFooter() {
         <div className="flex flex-col gap-2 text-sm text-muted-foreground">
           <a href="/" className="hover:text-foreground">Home</a>
           <a href="/services" className="hover:text-foreground">Services</a>
+          <a href="/international-graphic-design" className="hover:text-foreground">International design services</a>
           <a href="/agency-partnerships" className="hover:text-foreground">Agency partnerships</a>
           <a href="/faqs" className="hover:text-foreground">FAQs</a>
           <a href="/pricing" className="hover:text-foreground">Packages & pricing</a>

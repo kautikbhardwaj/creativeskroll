@@ -53,6 +53,7 @@ function Pricing() {
     <Breadcrumbs current="Pricing and packages" />
     <h1 className="font-serif text-5xl md:text-7xl">Design packages <span className="italic text-gold">&amp; pricing.</span></h1>
     <p className="mt-5 max-w-3xl text-lg text-muted-foreground">Every business has different requirements. Creative Skroll prepares individual quotes for clients in India and internationally based on project scope, turnaround, deliverables and revision needs. These are typical package scopes, not fixed-price offers.</p>
+    <p className="mt-4 text-muted-foreground">Outside India? <a href="/contact?scope=international" className="text-primary underline">Request an international quote</a> in your preferred currency, or learn about <a href="/international-graphic-design" className="text-primary underline">remote project collaboration</a>.</p>
     <div className="mt-10 grid gap-6 md:grid-cols-2">
       {offers.map(o => <section key={o.title} className="flex flex-col rounded-3xl border border-border bg-card p-8">
         <h2 className="font-serif text-3xl"><a className="hover:text-primary hover:underline" href={'/services/' + o.slug}>{o.title}</a></h2>

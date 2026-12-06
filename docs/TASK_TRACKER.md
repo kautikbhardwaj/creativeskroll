@@ -90,3 +90,11 @@ No production changes, DNS changes, or payment commitments as of this checkpoint
 - [x] Implemented anonymous allowlisted CTA click instrumentation, with opt-out signals respected and no enquiry text, uploaded images or visitor identifiers recorded.
 - [ ] Preview, bind CONVERSIONS on Workers Free, verify aggregate events and deploy only after passing CI.
 - [ ] GitHub direct push still unavailable; combined preview includes pending legacy redirects.
+
+## 2026-12-06 — International enquiry expansion
+- [x] Added a single remote graphic design service hub for international brands, with honest Jaipur origin, market-specific briefing considerations, real work samples, direct answers and internally linked services.
+- [x] International brief preselection combines service and scope, with optional country, preferred review window, currency and budget; no entries saved to server or included in analytics. Quote and billing terms remain negotiated.
+- [x] Added global navigation links through the footer, home contact section, services, pricing, agency and contact pages; route-derived canonical, XML sitemap, Service and BreadcrumbList JSON-LD.
+- [ ] Validate and deploy; notify IndexNow of actual changed URLs; inspect international country data in Search Console when available.
+- [ ] Do not create country clones or false office claims. Review country/query evidence before genuinely localized pages or hreflang. No expenditure, paid promotion or external publication.
+- Local release checks: 69/69 sitemap URLs reachable, 0 errors/warnings, 20 exact legacy redirects maintained, 46 JS tests and 20 Python tests pass, typecheck/build pass. Analytics public route allowlists remain exact; no other changes to authentication or consent.

@@ -39,7 +39,7 @@ function AgencyPartnerships(){ return <PageFrame><div className="mx-auto max-w-5
       <li><strong>Project terms:</strong> discuss quote currency, invoicing requirements, payment milestones, usage rights and confidentiality before work starts.</li>
       <li><strong>Client materials:</strong> share only materials you are authorised to use, through an agreed file-sharing method. Confirm whether work can be shown publicly.</li>
     </ul>
-    <p className="mt-5 text-muted-foreground">Use our <a href="/blog/prepare-a-design-brief" className="text-primary underline">design brief guide</a> and <a href="/blog/design-file-handover-checklist" className="text-primary underline">file handover checklist</a> to define a scope. <a href="/pricing" className="text-primary underline">Compare pricing factors</a> before requesting a tailored estimate.</p>
+    <p className="mt-5 text-muted-foreground">See the <a href="/international-graphic-design" className="text-primary underline">international design services guide</a> for market-specific briefing considerations. Use our <a href="/blog/prepare-a-design-brief" className="text-primary underline">design brief guide</a> and <a href="/blog/design-file-handover-checklist" className="text-primary underline">file handover checklist</a> to define a scope. <a href="/pricing" className="text-primary underline">Compare pricing factors</a> before requesting a tailored estimate.</p>
     <div className="mt-6 flex flex-wrap items-center gap-4">
       <a href="/contact?service=white-label" className="rounded-full bg-primary px-6 py-3 text-primary-foreground">Discuss agency support →</a>
       <a href="/portfolio" className="text-primary underline">View portfolio</a>

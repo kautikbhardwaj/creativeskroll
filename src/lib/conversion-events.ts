@@ -9,7 +9,7 @@ export function downloadTool(path:string,href:string,origin:string,hasDownload:b
 }
 export function pageSection(path: string): string {
   if (path === '/') return 'home';
-  if (path.startsWith('/services') || path === '/pricing' || path === '/agency-partnerships') return 'services';
+  if (path.startsWith('/services') || path === '/pricing' || path === '/agency-partnerships' || path === '/international-graphic-design') return 'services';
   if (path.startsWith('/portfolio')) return 'portfolio';
   if (path === '/tools' || additionalToolPaths.has(path) || /^\/(?:image-|bulk-image-|square-image-|reel-size-|color-|social-image-|youtube-thumbnail-|photo-|signature-)/.test(path)) return 'tools';
   if (path.startsWith('/blog')) return 'journal';
