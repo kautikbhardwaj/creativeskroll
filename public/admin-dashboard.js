@@ -5,7 +5,7 @@ const categoryLabels = {pages:'Pages',tools:'Tools',countries:'Countries',referr
 const visitKeys=['timestamp','ip','city','region','country','device','browser','system','source','page','detailed'];
 const visitTime=new Intl.DateTimeFormat('en-IN',{timeZone:'Asia/Kolkata',dateStyle:'medium',timeStyle:'medium'});
 const countryNames=new Intl.DisplayNames(['en'],{type:'region'});
-const visitSourceLabels={google:'Google',bing:'Bing',chatgpt:'ChatGPT',perplexity:'Perplexity',gemini:'Gemini',copilot:'Copilot',duckduckgo:'DuckDuckGo',yahoo:'Yahoo',instagram:'Instagram',facebook:'Facebook',linkedin:'LinkedIn',pinterest:'Pinterest',youtube:'YouTube',x:'X / Twitter',reddit:'Reddit',whatsapp:'WhatsApp',other_search:'Other search',other_social:'Other social',direct:'Direct',internal:'Internal',other:'Other',unknown:'Unknown'};
+const visitSourceLabels={google:'Google',bing:'Bing',chatgpt:'ChatGPT',perplexity:'Perplexity',gemini:'Gemini',copilot:'Copilot',duckduckgo:'DuckDuckGo',yahoo:'Yahoo',instagram:'Instagram',facebook:'Facebook',linkedin:'LinkedIn',pinterest:'Pinterest',youtube:'YouTube',x:'X / Twitter',reddit:'Reddit',whatsapp:'WhatsApp',other_search:'Other search',other_social:'Other social',direct:'Direct',internal:'Internal',other:'Other',unknown:'Unknown',tagged_linkedin:'LinkedIn (tagged)',tagged_instagram:'Instagram (tagged)',tagged_pinterest:'Pinterest (tagged)',tagged_facebook:'Facebook (tagged)',tagged_reddit:'Reddit (tagged)',tagged_youtube:'YouTube (tagged)',tagged_whatsapp:'WhatsApp (tagged)',tagged_x:'X / Twitter (tagged)'};
 function visitLabel(row,key){
   if(key==='timestamp')return visitTime.format(new Date(row.timestamp));
   if(key==='detailed')return row.detailed?'Detailed allowed':'Anonymous only';

@@ -54,6 +54,7 @@ export async function onRequestPost({request,env}) {
   if(Object.keys(data).length!==expected.length||!expected.every(field=>Object.hasOwn(data,field)))return result(400);
   if(extended&&(typeof data.detailConsent!=='boolean'||!VISIT_SOURCES.has(data.source)))return result(400);
   const {path,device,browser,system,referrer}=data;
+  if(extended&&data.source.startsWith('tagged_')&&referrer!=='direct')return result(400);
   if(!PAGEVIEW_PATHS.has(path)||!devices.has(device)||!browsers.has(browser)||!systems.has(system)||!referrers.has(referrer))return result(400);
   if(!env?.ADMIN_DB)return result(503);
   const cfCountry=request.cf?.country;

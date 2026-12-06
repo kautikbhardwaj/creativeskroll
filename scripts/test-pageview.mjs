@@ -3,7 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {PAGEVIEW_PATHS,onRequestPost as pageview,onRequestGet} from '../functions/api/pageview.js';
 import {onRequestPost as conversion} from '../functions/api/conversion.js';
-import {PUBLIC_ANALYTICS_PATHS,canonicalAnalyticsPath,privacyOptOut,classifyClient,categorizeReferrer,identifySource,createPageviewTracker,getAnalyticsPreference,setAnalyticsPreference} from '../src/lib/admin-analytics.ts';
+import {PUBLIC_ANALYTICS_PATHS,canonicalAnalyticsPath,privacyOptOut,classifyClient,categorizeReferrer,identifySource,identifyLandingSource,createPageviewTracker,getAnalyticsPreference,setAnalyticsPreference} from '../src/lib/admin-analytics.ts';
 
 const origin='https://www.creativeskroll.com';
 const payload={path:'/image-compressor',device:'mobile',browser:'chrome',system:'android',referrer:'search'};
@@ -53,6 +53,19 @@ test('referrer classification never returns a raw URL or query',()=>{
   assert.equal(identifySource('https://private.organization.invalid/foo',origin),'other');
   assert.equal(identifySource(origin+'/tools',origin),'internal');
 });
+test('landing attribution uses only allowlisted organic-social labels when referrer is absent',()=>{
+  const tags='?utm_source=linkedin&utm_medium=organic_social&utm_campaign=private';
+  assert.equal(identifyLandingSource('',origin,tags),'tagged_linkedin');
+  for(const source of ['linkedin','instagram','pinterest','facebook','reddit','youtube','whatsapp','x']){
+    assert.equal(identifyLandingSource('',origin,'?utm_source='+source+'&utm_medium=organic_social'),'tagged_'+source);
+  }
+  assert.equal(identifyLandingSource('https://www.google.com/search?q=private',origin,tags),'google');
+  assert.equal(identifyLandingSource('https://www.linkedin.com/feed',origin,tags),'linkedin');
+  assert.equal(identifyLandingSource(origin+'/tools',origin,tags),'internal');
+  for(const query of ['?utm_source=private.example&utm_medium=organic_social','?utm_source=linkedin&utm_medium=cpc','?utm_source=google&utm_medium=organic_social','?utm_source=linkedin','?utm_source=linkedin&utm_source=instagram&utm_medium=organic_social','?utm_source=linkedin&utm_medium=organic_social&utm_medium=cpc']){
+    assert.equal(identifyLandingSource('',origin,query),'direct');
+  }
+});
 test('pageview endpoint stores a single day/category aggregate row with coarse dimensions',async()=>{
   const {rows,db}=mockDb();
   const r=await pageview({request:request(),env:{ADMIN_DB:db}});
@@ -74,6 +87,7 @@ test('pageview enforces origin, MIME, byte cap, strict schema and DNT/GPC',async
   await check(request(JSON.stringify({...payload,detailConsent:true})),400);
   await check(request(JSON.stringify({...payload,source:'google',detailConsent:'yes'})),400);
   await check(request(JSON.stringify({...payload,source:'private.example',detailConsent:true})),400);
+  await check(request(JSON.stringify({...payload,source:'tagged_linkedin',detailConsent:false})),400);
   await check(request(JSON.stringify({...payload,source:'google',detailConsent:true,ip:'192.0.2.9'})),400);
   for(const patch of [{path:'/tools?private=name'},{path:'/admin'},{path:'/portfolio/private'},{device:'raw-UA'},{browser:'Chrome/124'},{system:'private-device'},{referrer:'https://www.google.com/search?q=private'}]) await check(request(JSON.stringify({...payload,...patch})),400);
   await check(request(undefined,{'DNT':'1'}),204);
@@ -124,6 +138,14 @@ test('tracker counts initial and distinct path navigation, sends no sensitive fi
     setAnalyticsPreference('anonymous');track('/services');assert.equal(JSON.parse(calls[4].init.body).detailConsent,false);
     setAnalyticsPreference('off');track('/privacy');assert.equal(calls.length,5);
     setAnalyticsPreference('anonymous');
+    globalThis.document.referrer='';
+    globalThis.location.search='?utm_source=linkedin&utm_medium=organic_social&utm_campaign=private';
+    const tagged=createPageviewTracker();
+    tagged('/tools');tagged('/contact');
+    assert.equal(JSON.parse(calls[5].init.body).source,'tagged_linkedin');
+    assert.equal(JSON.parse(calls[5].init.body).referrer,'direct');
+    assert.equal(JSON.parse(calls[6].init.body).source,'internal');
+    assert(!calls[5].init.body.includes('private'));
   }finally{
     for(const [key,descriptor] of Object.entries(descriptors)){if(descriptor)Object.defineProperty(globalThis,key,descriptor);else delete globalThis[key];}
   }

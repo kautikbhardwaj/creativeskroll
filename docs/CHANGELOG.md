@@ -28,3 +28,8 @@ Added eight static destinations (five buyer guides, two free design utilities an
 - Remote graphic design services hub with founder context, practical market briefing, selected portfolio, project workflow and direct Q&A.
 - International enquiry scope and optional quote currency, country, time zone and budget; preserves local review-before-WhatsApp and existing domestic form.
 - Internal links, canonical and Service/BreadcrumbList markup; classification-only service conversion tracking. No new dependencies or costs.
+
+## 2026-12-07 IST — Organic campaign attribution (local candidate)
+- Recognize fixed organic social source labels for tagged direct landing links, without storing arbitrary UTM values or changing aggregate referrer semantics.
+- Distinguish tagged sources in the private recent-visit history; document the limitation and privacy implications; preserve opt-outs and seven-day retention.
+- No new dependencies, database migration, or public routes. International release previously deployed via PR #26; this follow-up remains a local candidate until deployment verified.

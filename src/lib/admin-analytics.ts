@@ -128,6 +128,19 @@ export function identifySource(referrer:string,origin:string):string {
   return channel==='search'?'other_search':channel==='social'?'other_social':'other';
 }
 
+/** A fixed channel label for our explicitly tagged organic-social links,
+ * only when no browser referrer is available. This is self-declared marketing
+ * attribution, not a verified referring site. Never store URL/tag values. */
+export function identifyLandingSource(referrer:string,origin:string,search:string):string {
+  const source=identifySource(referrer,origin);
+  if(source!=='direct')return source;
+  const params=new URLSearchParams(search);
+  if(params.getAll('utm_medium').length!==1||params.get('utm_medium')!=='organic_social'||params.getAll('utm_source').length!==1)return source;
+  const tagged=params.get('utm_source');
+  const known=['linkedin','instagram','pinterest','facebook','reddit','youtube','whatsapp','x'];
+  return tagged&&known.includes(tagged)?'tagged_'+tagged:source;
+}
+
 /** Called on initial router load and after resolved path navigations. Same
  * canonical path (including query/hash-only changes) is not counted again. */
 export function createPageviewTracker(): (path:string)=>void {
@@ -141,7 +154,7 @@ export function createPageviewTracker(): (path:string)=>void {
     lastPath=path;
     if(!path||browserPrivacyOptOut())return;
     const payload={path,...classifyClient(navigator),referrer:initial?categorizeReferrer(document.referrer,location.origin):'internal',
-      source:initial?identifySource(document.referrer,location.origin):'internal',
+      source:initial?identifyLandingSource(document.referrer,location.origin,location.search):'internal',
       detailConsent:getAnalyticsPreference()==='detailed'};
     // Browser-level privacy opt-outs are honored server-side too.
     void fetch('/api/pageview',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload),credentials:'omit',referrerPolicy:'no-referrer',keepalive:true}).catch(()=>{});
