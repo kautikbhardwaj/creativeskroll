@@ -1,3 +1,4 @@
+import { responsiveImage } from "@/lib/responsive-image";
 
 const floatingTags = [
   "Brand Identity",
@@ -77,6 +78,7 @@ export function Hero() {
             >
               <img
                 src="/assets/sanchita.webp"
+                {...responsiveImage("/assets/sanchita.webp", "(max-width: 767px) calc(100vw - 3rem), (max-width: 1023px) 42vw, 448px")}
                 alt="Sanchita Bhatia — Founder of Creativeskroll, graphic designer in Jaipur"
                 className="h-full w-full object-cover"
                 fetchPriority="high"

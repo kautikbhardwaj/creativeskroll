@@ -19,3 +19,11 @@ Updated 7 December 2026 (IST). Use GROWTH_SCORECARD.csv as a template and keep p
 3. If free-resource interest but little qualified business interest: test the contextual services and brief handoff, not more pop-ups.
 4. If enquiries with few accepted projects: review scope clarity and follow-up process with the owner. Don't invent pricing or outcomes.
 5. Only increase content or product catalogue scope after evidence of need. No paid advertising, artificial backlinks or subscriptions.
+
+## 7 Dec IST — owner-verified baseline after deployment
+- Google Web 5 Sep–4 Dec: 207 impressions, 3 clicks, 1.4% CTR, avg position 15. Previous 28-day 49/0 noted above.
+- Google generative AI beta 5 Sep–4 Dec: 17 impressions, zero clicks; country breakdown India 17. Most visible page row is motion graphics cost guide (14 impressions). The page rows aren't additive to the site aggregate. No proven AI-driven visit.
+- Microsoft Copilot and partners AI Performance 6 Sep–5 Dec: zero citations and average cited pages zero. Google coverage 30 Nov unchanged (13 indexed, 34 not indexed); existing sitemap success last read 6 Dec, 69 discovered, against 70 now live. Resource URL unknown to Google, prior request accepted; Bing IndexNow list confirms four changed URLs and /resources crawl Pending, Not Indexed. No repeat submission.
+- Authenticated owner aggregate report, mobile device filter, resource category, actual aggregate CSV download and logout verified. Exact private dashboard baseline belongs in the owner monitoring record, not this public repository. No personal visit data exported into source control.
+- Google reported backlinks 3 across 2 referring domains (Behance 2, Edverise 1). Relevant, rights-cleared editorial distribution is the next acquisition opportunity.
+- No verified revenue data. All new aggregate metrics are baseline observations, not attributed to PR #28 or its successor. Additional spend ₹0.

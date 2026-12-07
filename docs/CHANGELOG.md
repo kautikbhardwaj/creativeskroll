@@ -54,3 +54,18 @@ Added eight static destinations (five buyer guides, two free design utilities an
 - Added resource click categories and anonymous aggregate dashboard/CSV metrics; existing consent settings and owner authentication retained. Search metadata and pageview allowlists updated; direct file URLs carry noindex in hosting configuration.
 - Added international acquisition, original 30-day campaign, digital-product catalogue and weekly growth measurement documentation. No external publication, checkout or fabricated results.
 - Local production-mode build passes, 70 canonical pages, 22 redirects, 0 audit errors/warnings, 53 JS + 21 Python tests, 5 HTTP file checks. Hosted preview/browser testing and production deployment pending.
+
+## 2026-12-07 IST — Resource hub production confirmed
+- Merged PR #28 after 5/5 checks; Cloudflare deploy 5f42ba55-b288-4ee0-8e27-d8ebd1009aed at 99f7317 successful.
+- Five actual downloads passed in preview and production; all five live responses matched files and noindex headers. 70 sitemap URLs, 40 sampled live URLs audited without errors/warnings.
+- Google indexing request accepted; four IndexNow URLs accepted (HTTP 200). Daily automation checkpoint refreshed. No additional expenditure, external campaign publication or new checkout.
+
+## 2026-12-07 IST — Remaining-task candidate (not deployed)
+- Verified production owner login, filters, resource reporting, CSV export and logout; fixed resource count unit label.
+- Added a targeted, early motion graphics quote enquiry/brief-template link based on the observed generative search signal. No new prices or commitments.
+- Official mobile lab audits confirmed strong resource/tool metrics and identified homepage portrait and contrast opportunities. Added six responsive derivative images, retained originals; clarified WhatsApp link and service-card contrast.
+- Prepared actual distribution fields for Behance, Pinterest and Product Hunt; external publication remains gated. 56 JavaScript + 21 Python tests, TypeScript/build and complete static crawl passed. 70 canonical routes remain, 0 errors/warnings. Git CLI remote auth blocked.
+
+### 2026-12-07 — Mobile browser regression gate (candidate)
+- Add loopback-only ChromeDriver mobile touch and download smoke test to the existing free CI quality workflow, with synthetic fixtures and no outgoing lead message.
+- Verified static/ordinary tests locally; real Chrome run pending on hosted runner because local ChromeDriver is absent. Do not deploy on failed checks.

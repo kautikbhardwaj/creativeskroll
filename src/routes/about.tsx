@@ -1,3 +1,4 @@
+import { responsiveImage } from "@/lib/responsive-image";
 import { aboutSeo } from "@/lib/seo";
 import { createFileRoute } from "@tanstack/react-router";
 import { SiteNav } from "@/components/SiteNav";
@@ -49,7 +50,7 @@ function AboutPage() {
         <section className="mx-auto mt-24 grid max-w-6xl gap-16 px-6 md:grid-cols-[1fr_1.3fr] md:px-10">
           <div>
             <div className="tilt-card overflow-hidden rounded-3xl border border-primary/20" style={{ boxShadow: "var(--shadow-luxe)" }}>
-              <img src="/assets/sanchita.webp" alt="Sanchita Bhatia, founder of Creativeskroll" className="w-full" />
+              <img src="/assets/sanchita.webp" {...responsiveImage("/assets/sanchita.webp", "(max-width: 767px) calc(100vw - 3rem), 42vw")} alt="Sanchita Bhatia, founder of Creativeskroll" className="w-full" />
             </div>
             <div className="mt-8 grid grid-cols-3 gap-6 border-t border-border/50 pt-6">
               {[{ n: "8+", l: "Years" }, { n: "60+", l: "Brands" }, { n: "∞", l: "Ideas" }].map((s) => (
@@ -73,7 +74,7 @@ function AboutPage() {
           <div className="mt-10 grid gap-6 md:grid-cols-3">
             {philosophy.map((p, i) => (
               <div key={p.title} className="tilt-card rounded-3xl border border-border/60 bg-card p-8" style={{ boxShadow: "var(--shadow-card)" }}>
-                <div className="font-serif text-5xl text-primary/40">0{i + 1}</div>
+                <div className="font-serif text-5xl text-primary">0{i + 1}</div>
                 <h3 className="mt-6 font-serif text-2xl">{p.title}</h3>
                 <p className="mt-3 text-muted-foreground">{p.body}</p>
               </div>

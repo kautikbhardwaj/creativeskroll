@@ -34,3 +34,33 @@ test('five resource downloads exist, are linked and excluded from independent se
   assert.match(read('dist/_headers'),/\/resources\/downloads\/\*\n\s+X-Robots-Tag: noindex/);
   assert.ok(JSON.parse(read('vercel.json')).headers.some(x=>x.source==='/resources/downloads/(.*)'&&x.headers.some(h=>h.key==='X-Robots-Tag'&&h.value==='noindex')));
 });
+
+test('motion quote guide offers an early scoped enquiry and free template, without requiring a purchase',()=>{
+  const html=read('dist/blog/motion-graphics-cost-india-2026.html');
+  const start=html.indexOf('aria-label="Motion graphics project enquiry"');
+  assert.ok(start>0);
+  const end=html.indexOf('</aside>',start);
+  const section=html.slice(start,end);
+  assert.match(section,/href="\/contact\?service=motion-graphics"/);
+  assert.match(section,/href="\/resources"/);
+  assert.ok(start<html.indexOf('Start with the type of video'));
+  assert.match(section,/project-specific quote/);
+});
+
+test('homepage and about use compact responsive portrait with original fallback; service-card text remains legible',()=>{
+  const home=read('dist/index.html');
+  const about=read('dist/about.html');
+  for(const html of [home,about]){
+    const portrait=[...html.matchAll(/<img\b[^>]*>/g)].map(x=>x[0]).find(x=>x.includes('src="/assets/sanchita.webp"'));
+    assert.ok(portrait);
+    assert.match(portrait,/\/assets\/previews\/sanchita-400\.webp 400w/);
+    assert.match(portrait,/\/assets\/previews\/sanchita-768\.webp 768w/);
+    assert.match(portrait,/\/assets\/sanchita\.webp 1086w/);
+    assert.match(portrait,/sizes="/);
+  }
+  const original=readFileSync(new URL('../public/assets/sanchita.webp',import.meta.url));
+  const compact=readFileSync(new URL('../dist/assets/previews/sanchita-400.webp',import.meta.url));
+  assert.ok(compact.length<original.length/2);
+  assert.doesNotMatch(home,/font-serif text-6xl text-primary\/40/);
+  assert.match(home,/Discuss a project on WhatsApp/);
+});
