@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {DatabaseSync} from 'node:sqlite';
 import {authStatus,login,signOut,sessionValid,checkKey} from '../functions/_shared/admin-auth.js';
 import {recordPageview,recordConversion,readStats,statsFilter,VISIT_RETENTION_MS,validVisitIp} from '../functions/_shared/admin-data.js';
-import {normalizeStats,sortActivity,sortVisits,makeCsv,breakdownMetricLabel} from '../public/admin-dashboard.js';
+import {normalizeStats,sortActivity,sortVisits,makeCsv,breakdownMetricLabel,summarizeVisitCoverage} from '../public/admin-dashboard.js';
 import {onRequestPost as pageviewEndpoint} from '../functions/api/pageview.js';
 import {onRequest as statsEndpoint} from '../functions/api/admin/stats.js';
 // Exercise the actual SQLite DDL, upsert, prepared statements, reporting and
@@ -257,7 +257,14 @@ test('recent event log is chronological, consent-gated, owner-only and kept apar
     assert.equal(sortVisits(visits,'fixture City').length,1);
     assert.equal(sortVisits(visits,'192.0.2.42').length,1);
     assert.equal(sortVisits(visits,'India').length,2);
-    assert.equal(sortVisits(visits,'','timestamp','desc',true).length,1);
+    assert.equal(sortVisits(visits,'','timestamp','desc','detailed').length,1);
+    assert.equal(sortVisits(visits,'','timestamp','desc','ip').length,1);
+    assert.equal(sortVisits(visits,'','timestamp','desc','anonymous').length,1);
+    assert.equal(sortVisits(visits,'','timestamp','desc','missing').length,0);
+    const mixed=[...visits,{...full,ip:null,city:null,region:null}];
+    assert.deepEqual(summarizeVisitCoverage(mixed),{ip:1,anonymous:1,missing:1});
+    assert.equal(sortVisits(mixed,'','timestamp','desc','missing').length,1);
+    assert.throws(()=>sortVisits(mixed,'','timestamp','desc','invalid'));
     assert.ok(!makeCsv(normalizeStats(current,30,'all')).includes('192.0.2.42'));
     assert.ok(!JSON.stringify(current).includes('198.51.100.77'));
     assert.ok(!JSON.stringify(current).includes('12.345'));

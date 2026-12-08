@@ -69,3 +69,10 @@ Added eight static destinations (five buyer guides, two free design utilities an
 ### 2026-12-07 — Mobile browser regression gate (candidate)
 - Add loopback-only ChromeDriver mobile touch and download smoke test to the existing free CI quality workflow, with synthetic fixtures and no outgoing lead message.
 - Verified static/ordinary tests locally; real Chrome run pending on hosted runner because local ChromeDriver is absent. Do not deploy on failed checks.
+
+## 2026-12-08 IST — Visitor IP visibility (candidate)
+- Production baseline 17bb3da (PR #29, Cloudflare release 1b9007c9) succeeded and the production dependency audit returned zero vulnerabilities.
+- Investigated missing IPs: anonymous-only events deliberately do not retain IP/city/state; historical anonymous records cannot be reconstructed from this database.
+- New preference-free pageviews wait up to 15 seconds for a choice, then flush once on choice, timeout, navigation, or page exit. Explicit detailed permission can cover the pending landing page; no choice stays anonymous, and opting out discards the pending event. No re-identification or historical enrichment, identifiers, database schema/auth changes, or additional costs.
+- Added IP-recorded, detailed, anonymous and permitted-but-unavailable filters, plus coverage counts for loaded recent pageviews. Clarified public privacy notice and admin labels; retention and aggregate-only CSV remain unchanged.
+- Recorded local tests/build/static audit; see release checks before deploying. No production deployment implied by candidate.
