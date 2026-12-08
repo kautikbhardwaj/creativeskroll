@@ -169,3 +169,8 @@ No production changes, DNS changes, or payment commitments as of this checkpoint
 - [x] JavaScript syntax and workflow YAML validated; production build and typecheck, 56 JS and 21 Python unit tests, 70 static pages, 22 redirects, 322 references, zero audit errors/warnings.
 - [ ] Full browser run not verified locally: ChromeDriver is missing and the Chromium launcher has no executable. Run the real mobile CI test after branch push; correct any failures before deployment. Do not mark mobile end-to-end CI passed before observing it.
 - [ ] GitHub write, hosted preview, deployment, refreshed search data and owned-channel publication remain external gates; no additional cost. Maintain daily growth monitoring and no duplicate indexing requests.
+
+### 2026-12-08 IST — Visitor reporting fix
+- [x] Explain anonymous vs unavailable edge metadata; avoid retroactive identification of anonymous visitors.
+- [x] Hold unchosen pageview briefly in memory to respect timely explicit detailed/anonymous/off choice, flush exactly once, preserve opt-outs, and show IP coverage and filter in private dashboard.
+- [ ] Verify candidate hosted CI, production deployment and owner report; never bypass privacy preference or change retention.
