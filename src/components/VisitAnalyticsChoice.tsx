@@ -22,11 +22,11 @@ export function VisitAnalyticsChoice() {
   return <aside aria-label="Website analytics preferences" className="fixed z-[100] bottom-3 left-3 right-3 sm:left-auto sm:right-6 sm:bottom-6 sm:max-w-md border border-border bg-background shadow-xl rounded-lg p-4 text-sm text-foreground">
     <h2 className="font-semibold">Website analytics</h2>
     {signalOff?<p className="text-muted-foreground mt-2">Your browser privacy signal is active. First-party analytics are disabled.</p>:<>
-      <p className="text-muted-foreground mt-2">We count anonymous page activity to improve our free tools. You can choose to allow detailed visit logging (network IP and approximate city/state, kept in a private report for 7 days), keep anonymous-only logging, or disable first-party analytics. Your choice applies to subsequent activity.</p>
+      <p className="text-muted-foreground mt-2">Choose how Creative Skroll records website activity. Detailed analytics includes your network IP and approximate city/state in a private report for 7 days. Anonymous analytics records broad information such as country, without the network IP or city/state. You can also disable first-party analytics. Your choice applies to events not yet recorded and future activity.</p>
       {current&&<p className="text-xs mt-2">Current preference: {current==='detailed'?'Detailed':current==='off'?'Off':'Anonymous only'}</p>}
       <div className="flex flex-wrap gap-2 mt-3">
         <button type="button" className="rounded border border-border px-3 py-2 font-medium hover:border-primary" onClick={()=>choose('anonymous')}>Anonymous only</button>
-        <button type="button" className="rounded border border-border px-3 py-2 font-medium hover:border-primary" onClick={()=>choose('detailed')}>Allow detailed</button>
+        <button type="button" className="rounded border border-border px-3 py-2 font-medium hover:border-primary" onClick={()=>choose('detailed')}>Allow detailed (IP &amp; city)</button>
         <button type="button" className="rounded border border-border px-3 py-2 font-medium hover:border-primary" onClick={()=>choose('off')}>Disable analytics</button>
       </div>
     </>}
