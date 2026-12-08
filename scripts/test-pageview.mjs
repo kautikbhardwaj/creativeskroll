@@ -114,14 +114,57 @@ test('conversion Analytics Engine response is preserved; optional mirror records
   assert.equal((await conversion({request:make(),env:{...env,ADMIN_DB:{prepare(){throw new Error('D1 unavailable');}}}})).status,204);
   assert.equal(points.length,3);
 });
-test('tracker counts initial and distinct path navigation, sends no sensitive fields, honors opt-out',()=>{
-  const preferenceStore=new Map(); const replacements={localStorage:{getItem:key=>preferenceStore.get(key)??null,setItem:(key,value)=>preferenceStore.set(key,value)},navigator:{userAgent:'Mozilla Android Mobile Chrome/124 Safari/537.36',doNotTrack:'0'},window:{},document:{referrer:'https://www.google.com/search?q=private'},location:{origin},fetch:(url,init)=>{calls.push({url,init});return Promise.resolve(new Response(null,{status:204}));}};
+function browserFixture(){
+  const preferenceStore=new Map(); const replacements={localStorage:{getItem:key=>preferenceStore.get(key)??null,setItem:(key,value)=>preferenceStore.set(key,value)},navigator:{userAgent:'Mozilla Android Mobile Chrome/124 Safari/537.36',doNotTrack:'0'},window:new EventTarget(),document:Object.assign(new EventTarget(),{referrer:'https://www.google.com/search?q=private',visibilityState:'visible'}),location:{origin},fetch:(url,init)=>{calls.push({url,init});return Promise.resolve(new Response(null,{status:204}));}};
   const descriptors={};const calls=[];
   for(const [key,value] of Object.entries(replacements)){
     descriptors[key]=Object.getOwnPropertyDescriptor(globalThis,key);
     Object.defineProperty(globalThis,key,{value,configurable:true,writable:true});
   }
+  return {calls,restore(){for(const [key,descriptor] of Object.entries(descriptors)){if(descriptor)Object.defineProperty(globalThis,key,descriptor);else delete globalThis[key];}}};
+}
+test('tracker waits briefly for a first choice; counts timeout and exit anonymously and never upgrades stored visits',async t=>{
+  const {calls,restore}=browserFixture();
+  t.mock.timers.enable({apis:['setTimeout']});
   try{
+    const track=createPageviewTracker();
+    track('/');track('/');
+    assert.equal(calls.length,0);
+    t.mock.timers.tick(15000);
+    assert.equal(calls.length,1);assert.equal(JSON.parse(calls[0].init.body).detailConsent,false);
+    track('/tools');track('/contact');
+    assert.equal(calls.length,2);assert.equal(JSON.parse(calls[1].init.body).path,'/tools');
+    window.dispatchEvent(new Event('pagehide'));
+    assert.equal(calls.length,3);assert.equal(JSON.parse(calls[2].init.body).detailConsent,false);
+    track('/about');document.visibilityState='hidden';document.dispatchEvent(new Event('visibilitychange'));
+    assert.equal(calls.length,4);document.visibilityState='visible';
+    track('/services');t.mock.timers.tick(6000);
+    assert.equal(calls.length,4);
+    setAnalyticsPreference('detailed');
+    assert.equal(calls.length,5);assert.equal(JSON.parse(calls[4].init.body).path,'/services');assert.equal(JSON.parse(calls[4].init.body).detailConsent,true);
+    assert.equal(JSON.parse(calls[0].init.body).detailConsent,false);
+    t.mock.timers.tick(15000);window.dispatchEvent(new Event('pagehide'));track('/services');
+    assert.equal(calls.length,5);
+    track('/privacy');assert.equal(JSON.parse(calls[5].init.body).detailConsent,true);
+  }finally{restore();}
+});
+test('a pending landing page is discarded on disable and browser opt-out',async t=>{
+  const fresh=await import('../src/lib/admin-analytics.ts?fresh-privacy-choice');
+  const {calls,restore}=browserFixture();
+  t.mock.timers.enable({apis:['setTimeout']});
+  try{
+    const track=fresh.createPageviewTracker();track('/');
+    navigator.doNotTrack='1';t.mock.timers.tick(15000);
+    assert.equal(calls.length,0);navigator.doNotTrack='0';
+    track('/about');fresh.setAnalyticsPreference('off');
+    assert.equal(calls.length,0);t.mock.timers.tick(15000);window.dispatchEvent(new Event('pagehide'));
+    assert.equal(calls.length,0);track('/tools');assert.equal(calls.length,0);
+  }finally{restore();}
+});
+test('tracker counts initial and distinct path navigation, sends no sensitive fields, honors opt-out',()=>{
+  const {calls,restore}=browserFixture();
+  try{
+    setAnalyticsPreference('anonymous');
     const track=createPageviewTracker();
     track('/');track('/');track('/tools');track('/tools/');track('/admin');track('/tools');
     assert.equal(calls.length,3);
@@ -148,9 +191,7 @@ test('tracker counts initial and distinct path navigation, sends no sensitive fi
     assert.equal(JSON.parse(calls[5].init.body).referrer,'direct');
     assert.equal(JSON.parse(calls[6].init.body).source,'internal');
     assert(!calls[5].init.body.includes('private'));
-  }finally{
-    for(const [key,descriptor] of Object.entries(descriptors)){if(descriptor)Object.defineProperty(globalThis,key,descriptor);else delete globalThis[key];}
-  }
+  }finally{restore();}
 });
 
 test('built sitemap has exactly the allowlisted analytics paths',()=>{
