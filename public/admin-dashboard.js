@@ -14,7 +14,7 @@ const visitSourceLabels={google:'Google',bing:'Bing',chatgpt:'ChatGPT',perplexit
 function visitLabel(row,key){
   if(key==='timestamp')return visitTime.format(new Date(row.timestamp));
   if(key==='detailed')return row.detailed?'Detailed allowed':'Anonymous only';
-  if(['ip','city','region'].includes(key))return row.detailed?(row[key]??'Unavailable'):'Not shared';
+  if(['ip','city','region'].includes(key))return row.detailed?(row[key]??'Unavailable from edge'):'Not shared — anonymous';
   if(key==='country'){try{return row.country==='unknown'?'Unknown':countryNames.of(row.country)||row.country;}catch{return row.country;}}
   if(key==='source')return visitSourceLabels[row.source]??'Unknown';
   return row[key];
@@ -89,10 +89,15 @@ export function sortActivity(rows,query,key='day',direction='desc'){
     return (direction==='asc'?order:-order)||b.day.localeCompare(a.day);
   });
 }
-export function sortVisits(rows,query,key='timestamp',direction='desc',detailedOnly=false){
+const visitPrivacyFilters={all:()=>true,ip:row=>row.detailed&&row.ip!==null,detailed:row=>row.detailed,anonymous:row=>!row.detailed,missing:row=>row.detailed&&row.ip===null};
+export function summarizeVisitCoverage(rows){
+  return {ip:rows.filter(visitPrivacyFilters.ip).length,anonymous:rows.filter(visitPrivacyFilters.anonymous).length,missing:rows.filter(visitPrivacyFilters.missing).length};
+}
+export function sortVisits(rows,query,key='timestamp',direction='desc',privacy='all'){
   if(!visitKeys.includes(key)||!['asc','desc'].includes(direction))throw new Error('Invalid visit sort');
+  if(!Object.hasOwn(visitPrivacyFilters,privacy))throw new Error('Invalid visit privacy filter');
   const term=query.trim().toLocaleLowerCase();
-  return rows.filter(row=>(!detailedOnly||row.detailed)&&visitKeys.some(k=>String(visitLabel(row,k)).toLocaleLowerCase().includes(term))).sort((a,b)=>{
+  return rows.filter(row=>visitPrivacyFilters[privacy](row)&&visitKeys.some(k=>String(visitLabel(row,k)).toLocaleLowerCase().includes(term))).sort((a,b)=>{
     const order=key==='timestamp'?a.timestamp-b.timestamp:String(visitLabel(a,key)).localeCompare(String(visitLabel(b,key)));
     return (direction==='asc'?order:-order)||b.timestamp-a.timestamp;
   });
@@ -121,7 +126,7 @@ function init(){
   const statusAccess=$('access-status'), statusStats=$('stats-status'), statsContent=$('stats-content');
   const days=$('days'), device=$('device'), breakdown=$('breakdown'), search=$('search'), sort=$('sort');
   const activitySearch=$('activity-search'),activitySortButtons=[...document.querySelectorAll('[data-activity-sort]')],deviceButtons=[...document.querySelectorAll('[data-device]')];
-  const detailOnly=$('detailed-only'),visitSortButtons=[...document.querySelectorAll('[data-visit-sort]')];
+  const visitPrivacy=$('visit-privacy-filter'),visitSortButtons=[...document.querySelectorAll('[data-visit-sort]')];
   let visitSort='timestamp',visitDirection='desc';
   let activitySort='day',activityDirection='desc';
   let authMode='key';
@@ -136,7 +141,7 @@ function init(){
     for(const key of metricKeys)text($('total-'+key),'—');
     for(const key of overviewKeys)text($('stat-'+key),'—');
     for(const id of ['top-countries-list','top-referrers-list'])text($(id),'—');
-    $('visit-tbody').replaceChildren();$('visit-table').hidden=false;$('visit-empty').hidden=true;text($('visit-result-count'),'');
+    $('visit-tbody').replaceChildren();$('visit-table').hidden=false;$('visit-empty').hidden=true;text($('visit-result-count'),'');text($('visit-coverage'),'');
     $('visitors-tbody').replaceChildren();$('visitors-table').hidden=false;$('empty-state').hidden=true;text($('result-count'),'');
     text($('last-updated'),'');
     $('daily-body').replaceChildren();$('breakdown-body').replaceChildren();
@@ -144,7 +149,7 @@ function init(){
     $('daily-empty').hidden=true;$('breakdown-empty').hidden=true;
   }
   function showAccess(message,{canLogin=false,canRetry=false,signOutPending=false,error=false}={}){
-    authenticated=false;clearStats();activitySearch.value='';detailOnly.checked=false;dashboard.hidden=true;access.hidden=false;
+    authenticated=false;clearStats();activitySearch.value='';visitPrivacy.value='all';dashboard.hidden=true;access.hidden=false;
     keyInput.value='';passwordInput.value='';login.hidden=!canLogin;loginButton.disabled=!canLogin;
     const usePassword=authMode==='password';
     keyFields.hidden=usePassword;keyInput.disabled=usePassword;keyInput.required=!usePassword;
@@ -210,7 +215,9 @@ function init(){
   }
   function drawVisits(){
     if(!authenticated||!currentStats)return;
-    const rows=sortVisits(currentStats.visits,activitySearch.value,visitSort,visitDirection,detailOnly.checked);
+    const rows=sortVisits(currentStats.visits,activitySearch.value,visitSort,visitDirection,visitPrivacy.value);
+    const coverage=summarizeVisitCoverage(currentStats.visits);
+    text($('visit-coverage'),`Of ${formatNumber(currentStats.visits.length)} loaded recent pageviews: ${formatNumber(coverage.ip)} with recorded IP · ${formatNumber(coverage.anonymous)} anonymous · ${formatNumber(coverage.missing)} allowed details but IP unavailable.`);
     const fragment=document.createDocumentFragment();
     for(const item of rows){
       const tr=document.createElement('tr');
@@ -357,7 +364,7 @@ function init(){
   for(const button of deviceButtons)button.addEventListener('click',()=>{device.value=button.dataset.device;syncFilters();void loadStats();});
   $('filter-today').addEventListener('click',()=>{days.value=days.value==='1'?'30':'1';device.value='all';syncFilters();void loadStats();});
   activitySearch.addEventListener('input',()=>{drawActivity();drawVisits();});
-  detailOnly.addEventListener('change',drawVisits);
+  visitPrivacy.addEventListener('change',drawVisits);
   for(const button of visitSortButtons)button.addEventListener('click',()=>{const key=button.dataset.visitSort;visitDirection=key===visitSort&&visitDirection==='desc'?'asc':'desc';visitSort=key;drawVisits();});
   for(const button of activitySortButtons)button.addEventListener('click',()=>{const key=button.dataset.activitySort;activityDirection=key===activitySort&&activityDirection==='desc'?'asc':'desc';activitySort=key;drawActivity();});
   breakdown.addEventListener('change',()=>{search.value='';drawBreakdown();});

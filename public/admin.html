@@ -84,7 +84,8 @@
       </form>
       <div id="stats-content" hidden>
         <section class="extra-report" aria-labelledby="visit-heading">
-          <div class="table-controls"><h2 id="visit-heading">Recent visit history</h2><label class="detail-filter"><input type="checkbox" id="detailed-only"> Show detailed visits only</label></div>
+          <div class="table-controls"><h2 id="visit-heading">Recent visit history</h2><div class="filter-field"><label for="visit-privacy-filter">Visitor detail filter</label><select id="visit-privacy-filter"><option value="all">All visits</option><option value="ip">IP recorded only</option><option value="detailed">Detailed allowed</option><option value="anonymous">Anonymous only</option><option value="missing">Details allowed, IP unavailable</option></select></div></div>
+          <p class="table-note" id="visit-coverage" role="status"></p>
           <p class="table-note">One row per recorded pageview · Time shown in IST (India Standard Time). IP and approximate city/state appear only for visitors who allow detailed analytics. Tagged sources are self-declared links, not verified referrers. History shows the most recent 7 days; date filters are UTC. These are pageviews, not unique people.</p>
           <div class="table-wrap" tabindex="0" role="region" aria-label="Recent visit history">
             <table id="visit-table"><caption class="visually-hidden">Recent individual pageview events</caption><thead><tr>
@@ -102,7 +103,7 @@
             </tr></thead><tbody id="visit-tbody"></tbody></table>
             <div class="empty-state" id="visit-empty" hidden><h3>No recent pageviews in this view</h3><p>New visits appear as they are recorded. Earlier grouped counts cannot be reconstructed as individual history. Try all devices and a wider date range.</p></div>
           </div>
-          <p class="table-note">Network-based location is approximate. Anonymous-only events show “Not shared”; missing edge metadata is shown as “Unavailable”. Export CSV includes aggregate data only, not private IPs.</p>
+          <p class="table-note">Network-based location is approximate. “Not shared — anonymous” means the visitor did not allow detailed analytics; the fields were not stored and cannot be recovered from this report. “Unavailable from edge” means the visitor allowed details but the hosting provider did not supply a usable value. Export CSV includes aggregate data only, not private IPs.</p>
         </section>
         <section class="extra-report" aria-labelledby="grouped-heading">
         <div class="table-controls"><h2 id="grouped-heading">Historical grouped activity</h2><span class="result-count" id="result-count" role="status"></span></div>
