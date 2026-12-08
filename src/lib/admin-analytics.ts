@@ -40,6 +40,8 @@ export function privacyOptOut(signals:ClientSignals,legacyTrack?:string|null):bo
 }
 export type AnalyticsPreference='anonymous'|'detailed'|'off';
 const preferenceKey='cs-visit-analytics-v1';
+const preferenceEvent='cs-visit-analytics-choice';
+export const PAGEVIEW_CHOICE_WAIT_MS=15000;
 let memoryPreference:AnalyticsPreference|null=null;
 export function getAnalyticsPreference():AnalyticsPreference|null {
   try {
@@ -51,6 +53,7 @@ export function getAnalyticsPreference():AnalyticsPreference|null {
 export function setAnalyticsPreference(preference:AnalyticsPreference):void {
   memoryPreference=preference;
   try{localStorage.setItem(preferenceKey,preference);}catch{}
+  window.dispatchEvent(new Event(preferenceEvent));
 }
 export function browserSignalOptOut():boolean {
   return privacyOptOut(navigator,(window as Window&{doNotTrack?:string|null}).doNotTrack);
@@ -142,21 +145,47 @@ export function identifyLandingSource(referrer:string,origin:string,search:strin
 }
 
 /** Called on initial router load and after resolved path navigations. Same
- * canonical path (including query/hash-only changes) is not counted again. */
+ * canonical path (including query/hash-only changes) is not counted again.
+ * While a first-time visitor is deciding, hold only the coarse event in memory
+ * briefly. Record it once on choice, timeout, navigation or page exit. Never
+ * upgrade an already-recorded event or associate it with a persistent ID. */
 export function createPageviewTracker(): (path:string)=>void {
   let lastPath:string|null=null;
   let trackedNavigation=false;
+  type PendingPageview={path:string;device:Device;browser:Browser;system:System;referrer:Referrer;source:string};
+  let pending:PendingPageview|null=null;
+  let timer:ReturnType<typeof setTimeout>|undefined;
+  function flush(){
+    if(!pending)return;
+    const event=pending;
+    pending=null;
+    if(timer!==undefined)clearTimeout(timer);
+    timer=undefined;
+    window.removeEventListener(preferenceEvent,flush);
+    window.removeEventListener('pagehide',flush);
+    document.removeEventListener('visibilitychange',flushHidden);
+    if(browserPrivacyOptOut())return;
+    const payload={...event,detailConsent:getAnalyticsPreference()==='detailed'};
+    // Browser-level privacy opt-outs are honored server-side too.
+    void fetch('/api/pageview',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload),credentials:'omit',referrerPolicy:'no-referrer',keepalive:true}).catch(()=>{});
+  }
+  function flushHidden(){if(document.visibilityState==='hidden')flush();}
   return rawPath=>{
     const path=canonicalAnalyticsPath(rawPath);
     if(path!==null && path===lastPath)return;
+    flush(); // Keep the preceding page's own source/path before moving on.
     const initial=!trackedNavigation;
     trackedNavigation=true;
     lastPath=path;
     if(!path||browserPrivacyOptOut())return;
-    const payload={path,...classifyClient(navigator),referrer:initial?categorizeReferrer(document.referrer,location.origin):'internal',
-      source:initial?identifyLandingSource(document.referrer,location.origin,location.search):'internal',
-      detailConsent:getAnalyticsPreference()==='detailed'};
-    // Browser-level privacy opt-outs are honored server-side too.
-    void fetch('/api/pageview',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload),credentials:'omit',referrerPolicy:'no-referrer',keepalive:true}).catch(()=>{});
+    pending={path,...classifyClient(navigator),referrer:initial?categorizeReferrer(document.referrer,location.origin):'internal',
+      source:initial?identifyLandingSource(document.referrer,location.origin,location.search):'internal'};
+    if(getAnalyticsPreference()!==null){flush();return;}
+    // A choice is optional; visits from people who do not choose are counted
+    // anonymously. The timer never grants detailed consent by itself.
+    window.addEventListener(preferenceEvent,flush);
+    window.addEventListener('pagehide',flush);
+    document.addEventListener('visibilitychange',flushHidden);
+    timer=setTimeout(flush,PAGEVIEW_CHOICE_WAIT_MS);
   };
 }
