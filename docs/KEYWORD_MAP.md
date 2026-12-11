@@ -1,10 +1,10 @@
 # Organic keyword map — Creative Skroll
 
-2 December 2026. These are hypotheses derived from business services and competitor content, **not measured monthly search volumes, difficulty scores or current positions**. Validate via actual search queries in Search Console once property and live pages are verified. Use natural language and answer search intent before optimizing terms. No duplicate city doorway pages.
+Updated 11 December 2026. These are hypotheses derived from business services and a qualitative public competitor review, **not measured monthly search volumes, difficulty scores or current positions**. Validate via actual search queries in Search Console once property and live pages are verified. Use natural language and answer search intent before optimizing terms. No duplicate city doorway pages.
 
 | Intent | Primary topic | Secondary questions / variants | Preferred destination (local release) | Priority |
 |---|---|---|---|---|
-| Commercial/local | graphic design services Jaipur | design studio Jaipur, creative design studio India | /services | P1; Jaipur only if service location confirmed |
+| Commercial/local | hire a graphic designer in Jaipur | graphic design services Jaipur, design studio Jaipur | /hire-graphic-designer-jaipur; supporting /services | P1; Jaipur location is confirmed |
 | Commercial | logo design services | business logo design, startup logo designer | /services/logo-design | P1 |
 | Commercial | brand identity design services | visual identity design, brand identity package, brand guidelines | /services/brand-identity | P1 |
 | Commercial | packaging design services | label design, product packaging graphics, print artwork | /services/print-packaging | P1 |
@@ -30,6 +30,17 @@
 | Tool | colour contrast checker | accessible text contrast, colour pairing check | /color-contrast-checker | P2 |
 | Tool | social image size planner | aspect ratio dimension calculator | /social-image-size-planner | P2 |
 | Commercial | white-label design support | agency creative production, recurring design collaboration | /agency-partnerships | P1 |
+
+## Competitor snapshot — 11 December 2026
+
+This is a small public search and page review, not a rank-tracking or search-volume report. Search-result ordering varies by location, account and device; competitor claims belong to those sites and have not been independently verified.
+
+| Search cluster | Pages observed | Useful comparison | Creative Skroll action |
+|---|---|---|---|
+| Jaipur branding, packaging and graphic design | [The Foundry by KINO](https://www.thefoundrybykino.com/jaipur-design-studio), [Brandsthan](https://brandsthan.in/) | Both present a clear Jaipur studio identity, broad service navigation and substantial work or recognition sections. | Keep the existing Jaipur landing page as the local intent target. Strengthen its links to real portfolio examples and the founder profile; do not copy awards, client counts or unsupported outcome claims. |
+| Free image compressor and browser tools | [TinyPNG](https://tinypng.com/compress), [SuperPixMia](https://www.superpixmia.com/) | These pages explain supported formats, workflow and usage limits. SuperPixMia positions browser-local processing prominently; TinyPNG foregrounds format coverage and batch limits. | Keep tool pages specific about supported inputs, outputs and privacy behavior. Improve the existing related-tool paths and avoid generic duplicate tool articles or superiority claims. |
+
+Prioritize exact service and buyer-intent pages that already exist: `/hire-graphic-designer-jaipur`, `/services/brand-identity`, `/services/print-packaging`, `/blog/logo-design-quote` and `/image-compressor`. Measure changes against verified Search Console queries when access is available; public competitor copy does not prove demand or ranking potential.
 
 ## Next content experiments (not published by this document)
 

@@ -20,8 +20,8 @@ const philosophy = [
     body: "Trends are temporary. I design with longevity in mind — every decision rooted in what is true about the brand, not what is popular this month.",
   },
   {
-    title: "Full ownership for every client",
-    body: "You pay for a logo, you own the logo — completely. Every source file, every format, every variant. No licensing arrangements, no ongoing dependency.",
+    title: "Rights and handover agreed in writing",
+    body: "The project agreement should identify the deliverables, editable files and usage rights. Fonts, stock assets and other third-party materials may have separate licence terms. Confirm the handover and permitted uses in writing before production.",
   },
 ];
 
@@ -102,7 +102,7 @@ function AboutPage() {
                 Start a project with <span className="italic text-gold">Creativeskroll</span>.
               </h2>
               <p className="mt-6 max-w-xl text-muted-foreground">
-                The fastest way to start a conversation is WhatsApp. Send a brief description of your project and I'll respond within a few hours. Typical project start within 1–2 weeks.
+                Send a brief project enquiry to discuss your requirements. Response timing, availability and proposed start dates are confirmed for each project before you commit.
               </p>
               <div className="mt-8 flex flex-wrap gap-4">
                 <a href={socials.whatsapp} target="_blank" rel="noreferrer"
