@@ -88,7 +88,7 @@ The homepage report estimates 141 KiB of potential image-delivery savings and 11
 
 The public `robots.txt` permits `*` and explicitly permits `OAI-SearchBot`, while excluding `/admin` and `/update-bot`; it points to the canonical HTTPS sitemap. Google Search Console and Bing Webmaster reports could not be refreshed: the signed-in Google account lacked access to the Creative Skroll property, and the signed-in Bing account listed only `echelbee.in`. No ownership, account-access, DNS, index-submission or validation settings were changed. The 7 December private-report snapshot remains historical; current indexing exclusions, clicks and backlinks are unknown.
 
-This candidate improves article attribution by linking the Creative Skroll publisher to the founder page, qualifies rights and file-handover language, and removes unverified response-time and project-start promises. No new client, award, ranking, price or outcome claims were added. A fresh preview and production comparison remain release checks; these local changes are not live.
+This candidate improves article attribution by linking the Creative Skroll publisher to the founder page, qualifies rights and file-handover language, and removes unverified response-time and project-start promises from the About and contact sections and service FAQs. No new client, award, ranking, price or outcome claims were added. A preview and production comparison remain release checks; these candidate changes are not live.
 
 ### Local, international, image/video and crawler review
 

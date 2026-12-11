@@ -177,7 +177,7 @@ No production changes, DNS changes, or payment commitments as of this checkpoint
 
 ### 2026-12-11 IST — SEO refresh candidate (not deployed)
 - [x] Refreshed the qualitative keyword map and public competitor snapshot. No search volumes, rank positions, competitor outcomes or awards are represented as measured facts; Jaipur intent maps to the existing `/hire-graphic-designer-jaipur` page.
-- [x] Updated article attribution to name the Creative Skroll publisher and link its founder profile; qualified rights/file-handover language and removed unverified response/start-time promises from About and service FAQs.
+- [x] Updated article attribution to name the Creative Skroll publisher and link its founder profile; qualified rights/file-handover language and removed unverified response/start-time promises from About, homepage contact section and service FAQs.
 - [x] Reviewed local/international page structure, Organization address data, image alternatives/responsive previews, video embeds and crawler directives. Jaipur remains the sole physical location; international work is described as remote. No unsupported `VideoObject` metadata was added.
 - [x] Refreshed public evidence: live crawl sample 40/70 sitemap URLs, 0 errors and 0 warnings; live robots permits public crawling and OAI-SearchBot; unauthenticated admin API returns 401 and `/admin` is `noindex, nofollow`.
 - [x] Official mobile PageSpeed lab runs: homepage 90/100/100/100, `/resources` 92/100/100/100, `/image-compressor` 93/100/100/100 (performance/accessibility/best practices/SEO). CrUX reported no field data; this is not an actual-device interaction or field Core Web Vitals result.

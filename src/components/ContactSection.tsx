@@ -19,7 +19,7 @@ export function ContactSection() {
             </h2>
             <p className="mt-6 max-w-xl text-lg text-muted-foreground">
               Available for brand identity, social media, motion and packaging projects — in Jaipur, across India,
-              and worldwide. Typical project start within 1–2 weeks.
+              and worldwide. Share your scope and preferred timing; availability and a proposed start date are confirmed before you commit.
             </p>
 
             <p className="mt-4"><a href="/international-graphic-design" className="text-primary underline">Working from outside India? Explore our international design services →</a></p>
@@ -69,8 +69,8 @@ export function ContactSection() {
                 <div className="mt-1 font-serif text-2xl">Worldwide · Remote</div>
               </div>
               <div>
-                <div className="text-xs uppercase tracking-[0.3em] text-muted-foreground">Response</div>
-                <div className="mt-1 font-serif text-2xl">Within a few hours</div>
+                <div className="text-xs uppercase tracking-[0.3em] text-muted-foreground">Project timing</div>
+                <div className="mt-1 font-serif text-2xl">Agreed per project</div>
               </div>
             </div>
           </div>

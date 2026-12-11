@@ -3,6 +3,11 @@ import {test} from 'node:test';
 import {readFileSync} from 'node:fs';
 const read=path=>readFileSync(new URL('../'+path,import.meta.url),'utf8').replace(/\r\n/g,'\n');
 const files=['brand-brief.pdf','brand-brief.md','brand-launch-checklist.pdf','brand-launch-checklist.md','social-content-planner.csv'];
+test('homepage avoids unverified response and project-start promises',()=>{
+  const html=read('dist/index.html');
+  assert.doesNotMatch(html,/Within a few hours|Typical project start within 1[–-]2 weeks/i);
+  assert.match(html,/Project timing/i);
+});
 test('resource hub is statically rendered, indexable and linked from homepage and tools',()=>{
   const html=read('dist/resources.html');
   const sitemap=read('dist/sitemap.xml');
