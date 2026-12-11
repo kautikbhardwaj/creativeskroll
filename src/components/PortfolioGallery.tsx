@@ -254,7 +254,7 @@ export function PortfolioGallery() {
                     boxShadow: isActive ? "var(--shadow-gold)" : "none",
                   }}
                 >
-                  <img src={item.src} {...responsiveImage(item.src, "100px")} alt={item.alt} decoding="async" className="h-full w-full object-cover" loading="lazy" />
+                  <img src={item.src} {...responsiveImage(item.src, isActive ? "96px" : "68px")} alt={item.alt} decoding="async" className="h-full w-full object-cover" loading="lazy" />
                 </button>
               );
             })}
