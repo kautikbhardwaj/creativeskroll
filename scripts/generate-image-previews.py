@@ -25,7 +25,7 @@ for source in sources:
     total_original += source.stat().st_size
     variants = []
     widths = ((400, 768) if source == portrait else
-              (160, 320, 768) if relative.parts[0] == "tedx" else
+              (160, 200, 320, 768) if relative.parts[0] == "tedx" else
               (320, 480, 768) if source.name == "50_shades_of_noodles_sticker.jpg" else
               (320, 768))
     for width in widths:

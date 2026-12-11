@@ -69,3 +69,16 @@ test('homepage and about use compact responsive portrait with original fallback;
   assert.doesNotMatch(home,/font-serif text-6xl text-primary\/40/);
   assert.match(home,/Discuss a project on WhatsApp/);
 });
+
+test('homepage coverflow thumbnails use accurate widths and compact TEDx variants',()=>{
+  const home=read('dist/index.html');
+  const rail=[...home.matchAll(/<img\b[^>]*alt="TEDx event design ([123])"[^>]*>/g)];
+  assert.equal(rail.length,3);
+  for(const match of rail){
+    assert.match(match[0],/sizes="(?:68|96)px"/);
+    assert.match(match[0],/TED_X_[123]-200\.webp 200w/);
+    const small=readFileSync(new URL('../dist/assets/previews/tedx/TED_X_'+match[1]+'-200.webp',import.meta.url));
+    const large=readFileSync(new URL('../dist/assets/previews/tedx/TED_X_'+match[1]+'-320.webp',import.meta.url));
+    assert.ok(small.length<large.length);
+  }
+});
