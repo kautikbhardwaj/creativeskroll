@@ -148,7 +148,7 @@ export function PortfolioGallery() {
                         filter: "blur(1px)",
                       }}
                     >
-                      <img src={it.src} {...responsiveImage(it.src, "160px")} alt="" loading="lazy" decoding="async" className="h-full w-full object-cover" />
+                      <img src={it.src} {...responsiveImage(it.src, "160px")} alt={it.alt} loading="lazy" decoding="async" className="h-full w-full object-cover" />
                     </div>
                   );
                 })}
@@ -254,7 +254,7 @@ export function PortfolioGallery() {
                     boxShadow: isActive ? "var(--shadow-gold)" : "none",
                   }}
                 >
-                  <img src={item.src} {...responsiveImage(item.src, "100px")} alt="" decoding="async" className="h-full w-full object-cover" loading="lazy" />
+                  <img src={item.src} {...responsiveImage(item.src, "100px")} alt={item.alt} decoding="async" className="h-full w-full object-cover" loading="lazy" />
                 </button>
               );
             })}
