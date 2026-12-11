@@ -51,7 +51,7 @@ export const servicePages: ServicePage[] = [
     faqs: [
       { question: "What is included in a brand identity package?", answer: "A typical identity scope can include a logo, colour palette, typography, brand guidelines and selected applications. The required set is agreed after understanding your business and where the brand will appear." },
       { question: "Can you redesign an existing brand identity?", answer: "Creative Skroll can discuss a redesign brief based on your current brand assets, audience and what needs to change. Share your existing identity and the reason for the refresh." },
-      { question: "How long does branding take?", answer: "The schedule depends on project scope and feedback. Creative Skroll advertises a typical project start within one to two weeks; this is not a guarantee of completion within that time." }
+      { question: "How long does branding take?", answer: "Timelines depend on the project scope, current availability, supplied materials and feedback. Ask for a proposed start date and milestone schedule before confirming the project." }
     ],
     related: ["logo-design", "social-media-design", "print-packaging"]
   },
@@ -205,7 +205,7 @@ export const commonFaqs = [
   { question: "What design services does Creative Skroll offer?", answer: "The studio offers logo and brand identity design, social media and advertising graphics, print and packaging design, motion graphics and video, restaurant menus and YouTube thumbnails." },
   { question: "Do you work with clients outside Jaipur?", answer: "Yes. Creative Skroll works with clients across India and internationally; remote projects are supported." },
   { question: "How do I get a design quote?", answer: "Share your business, required deliverables, budget range and preferred timeline. Creative Skroll can then discuss the scope and provide a project-specific quote." },
-  { question: "How soon can a project begin?", answer: "Creative Skroll currently advertises a typical start within one to two weeks. Availability and delivery timelines are confirmed for each project." },
+  { question: "How soon can a project begin?", answer: "Start dates depend on the project scope and current availability. Share your preferred timing and confirm a proposed start date before committing." },
   { question: "Do you take recurring design work?", answer: "Recurring social media or other design requirements can be discussed. Share expected volume, formats and timeline so a suitable scope can be agreed." },
   { question: "Can I see examples of your past work?", answer: "Yes. Creative Skroll publishes an interactive graphic design portfolio, examples on individual service pages and a motion film showcase." }
 ];

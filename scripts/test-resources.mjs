@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import {test} from 'node:test';
 import {readFileSync} from 'node:fs';
-const read=path=>readFileSync(new URL('../'+path,import.meta.url),'utf8');
+const read=path=>readFileSync(new URL('../'+path,import.meta.url),'utf8').replace(/\r\n/g,'\n');
 const files=['brand-brief.pdf','brand-brief.md','brand-launch-checklist.pdf','brand-launch-checklist.md','social-content-planner.csv'];
 test('resource hub is statically rendered, indexable and linked from homepage and tools',()=>{
   const html=read('dist/resources.html');

@@ -174,3 +174,14 @@ No production changes, DNS changes, or payment commitments as of this checkpoint
 - [x] Explain anonymous vs unavailable edge metadata; avoid retroactive identification of anonymous visitors.
 - [x] Hold unchosen pageview briefly in memory to respect timely explicit detailed/anonymous/off choice, flush exactly once, preserve opt-outs, and show IP coverage and filter in private dashboard.
 - [ ] Verify candidate hosted CI, production deployment and owner report; never bypass privacy preference or change retention.
+
+### 2026-12-11 IST — SEO refresh candidate (not deployed)
+- [x] Refreshed the qualitative keyword map and public competitor snapshot. No search volumes, rank positions, competitor outcomes or awards are represented as measured facts; Jaipur intent maps to the existing `/hire-graphic-designer-jaipur` page.
+- [x] Updated article attribution to name the Creative Skroll publisher and link its founder profile; qualified rights/file-handover language and removed unverified response/start-time promises from About and service FAQs.
+- [x] Reviewed local/international page structure, Organization address data, image alternatives/responsive previews, video embeds and crawler directives. Jaipur remains the sole physical location; international work is described as remote. No unsupported `VideoObject` metadata was added.
+- [x] Refreshed public evidence: live crawl sample 40/70 sitemap URLs, 0 errors and 0 warnings; live robots permits public crawling and OAI-SearchBot; unauthenticated admin API returns 401 and `/admin` is `noindex, nofollow`.
+- [x] Official mobile PageSpeed lab runs: homepage 90/100/100/100, `/resources` 92/100/100/100, `/image-compressor` 93/100/100/100 (performance/accessibility/best practices/SEO). CrUX reported no field data; this is not an actual-device interaction or field Core Web Vitals result.
+- [x] Local candidate checks: production build, TypeScript, 21 Python tests, 58 JavaScript tests, full 70-page/22-redirect/322-reference static audit (0 errors/warnings), and production dependency audit (0 high-severity findings).
+- [ ] Current Search Console indexing/click/enquiry and backlink reports remain unavailable: signed-in Google account has no Creative Skroll property access; Bing Webmaster lists only `echelbee.in`. No access, ownership, DNS or index-submission settings were changed. Historical reports are not treated as current.
+- [ ] PR CI mobile browser gate and hosted preview review remain release gates. Production has not been changed; do not merge/deploy until the preview is reviewed and CI passes.
+- [ ] Genuine editorial links and owned-channel organic distribution require appropriate existing account access and an authorized, relevant placement. No unsolicited outreach, posts, paid placement or fabricated backlink activity was performed; additional spend remains ₹0.

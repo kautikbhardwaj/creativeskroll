@@ -21,7 +21,7 @@ export function ArticlePage({ index }: { index: number }) {
         </nav>
         <article>
           <h1 className="mt-6 font-serif text-4xl leading-tight md:text-6xl">{article.title}</h1>
-          <p className="mt-4 text-sm text-muted-foreground">Creative Skroll studio guide</p>
+          <p className="mt-4 text-sm text-muted-foreground">Prepared by Creative Skroll. <a className="text-primary underline underline-offset-4" href="/about">Meet founder Sanchita Bhatia</a>.</p>
           <p className="mt-8 text-xl leading-relaxed text-muted-foreground">{article.intro}</p>
           {article.slug === 'motion-graphics-cost-india-2026' && (
             <aside className="mt-6 rounded-2xl border border-primary/25 bg-card p-5 sm:p-6" aria-label="Motion graphics project enquiry">

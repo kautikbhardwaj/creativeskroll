@@ -71,3 +71,29 @@ Official PageSpeed Insights UI, Lighthouse 13.6.0, emulated Moto G Power and slo
 | /image-compressor | 95 | 100 | 100 | 100 | 3.0s | 0.01 | 0ms |
 
 Homepage report flagged founder portrait and thumbnail sizes, service-card low-contrast gold numbers and ambiguous link labels. Candidate introduces a 400w portrait (20,430 bytes vs original 97,442, 79% smaller for matching source selection), 768w portrait, three small TEDx thumbnails and intermediate 480w sticker, preserving full-resolution artwork. Responsive srcset on home/about; clearer service WhatsApp link and opaque gold card numbers. No claim of post-deploy scores before preview/live testing.
+
+## 2026-12-11 IST — refreshed public crawl and mobile lab
+
+- Live audit: `python scripts/audit-site.py --live-full --limit 40` checked 40 of 70 sitemap URLs, with 0 errors and 0 warnings. This is a bounded sample, not a 70-page live crawl.
+- Local candidate build: 70 of 70 canonical sitemap pages, 22 exact redirects, 322 local HTML asset references, 0 static audit errors/warnings; 584 generated files, 23.46 MiB total output.
+- PageSpeed Insights used Lighthouse 13.7.0, emulated Moto G Power, slow 4G, single initial load. CrUX showed “No Data”; these are lab results, not field Core Web Vitals or a guarantee of individual-device accessibility.
+
+| Route | Performance | Accessibility | Best practices | SEO | FCP | LCP | TBT | CLS | Speed Index | Report |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|
+| `/` | 90 | 100 | 100 | 100 | 0.9 s | 3.6 s | 0 ms | 0.004 | 1.5 s | [PageSpeed](https://pagespeed.web.dev/analysis/https-www-creativeskroll-com/ciomzpuvw4v80b1en4sfhj?form_factor=mobile) |
+| `/resources` | 92 | 100 | 100 | 100 | 0.9 s | 3.3 s | 10 ms | 0.029 | 1.1 s | [PageSpeed](https://pagespeed.web.dev/analysis/https-www-creativeskroll-com-resources/cz23knt0ije9vzj21ivkxe?form_factor=mobile) |
+| `/image-compressor` | 93 | 100 | 100 | 100 | 0.9 s | 3.2 s | 0 ms | 0.001 | 1.2 s | [PageSpeed](https://pagespeed.web.dev/analysis/https-www-creativeskroll-com-image-compressor/tt6ek2629s36dx8xgkjxs5?form_factor=mobile) |
+
+The homepage report estimates 141 KiB of potential image-delivery savings and 110 ms from render-blocking requests. Performance remains at 90; inspect the specific asset recommendations before changing image quality or layout. Accessibility scores are automated checks and do not replace keyboard, screen-reader or touch testing.
+
+The public `robots.txt` permits `*` and explicitly permits `OAI-SearchBot`, while excluding `/admin` and `/update-bot`; it points to the canonical HTTPS sitemap. Google Search Console and Bing Webmaster reports could not be refreshed: the signed-in Google account lacked access to the Creative Skroll property, and the signed-in Bing account listed only `echelbee.in`. No ownership, account-access, DNS, index-submission or validation settings were changed. The 7 December private-report snapshot remains historical; current indexing exclusions, clicks and backlinks are unknown.
+
+This candidate improves article attribution by linking the Creative Skroll publisher to the founder page, qualifies rights and file-handover language, and removes unverified response-time and project-start promises. No new client, award, ranking, price or outcome claims were added. A fresh preview and production comparison remain release checks; these local changes are not live.
+
+### Local, international, image/video and crawler review
+
+- The existing Jaipur service landing page is the local-intent destination; Organization structured data identifies Jaipur, Rajasthan, India. The international page explicitly describes remote collaboration from Jaipur and disclaims foreign physical offices. It is a single English page with no translated or region-specific variants, so no `hreflang` set was added.
+- Existing portfolio and service images use descriptive alternative text where they convey project content; decorative thumbnails use empty alt text. The image sitemap is generated. Responsive source sets and WebP previews already exist for supported artwork. No additional image changes were justified from the sampled mobile lab results alone.
+- Video showcase embeds use Google Drive. Publicly verifiable upload dates, durations, transcripts and stable video file URLs were not available in the audited source, so no `VideoObject` data or transcript claims were added.
+- The live `robots.txt` permits public crawling for `*` and explicitly for `OAI-SearchBot`, disallows `/admin` and `/update-bot`, and names the HTTPS sitemap. The live admin API returns HTTP 401 without a session; `/admin` returns `X-Robots-Tag: noindex, nofollow`.
+- No current indexing-exclusion or backlink report can be asserted without Creative Skroll property access in Search Console or Bing Webmaster Tools. Historical 7 December figures remain historical, not a refreshed baseline.
