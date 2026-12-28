@@ -1,5 +1,20 @@
 # Current release: growth/zero-cost-foundation
 
+## Current status — 2026-12-28 IST
+
+This section is authoritative. Checkboxes in the dated sections below are historical snapshots and may have been superseded by later merged work or refreshed reports.
+
+- [x] Production source, responsive imagery, sitemap, redirects, crawler rules, service/local/international pages, portfolio, and browser-only tools reviewed against the current branch. No justified source change remained after the current live exclusions review.
+- [x] Google Search Console and Bing Webmaster reports refreshed. Their account-only performance and indexing figures are kept out of this public repository; the public sitemap discrepancy is closed at 70 pages.
+- [x] Build, typecheck, JavaScript suites (60 tests), Python audit suite (21 tests), and the 70-page static audit passed on this checkpoint. Latest production branch commit is `84a7959` (PR #35); this documentation refresh is tracked in PR #36.
+- [x] Existing keyword/competitor mapping, E-E-A-T edits, local and international page review, image alternatives and responsive image review, video metadata review, and AI crawler access review are complete as recorded below and in `SEO_AUDIT.md`.
+- [ ] Wait for Bing's sitemap processing after its 28 December resubmission; confirm the processed URL count on the next report review. Do not resubmit while processing.
+- [ ] Review genuine editorial backlink opportunities and publish prepared organic material only through an authorized studio account and a relevant placement. No outreach or social posts have been sent; no paid placement or fabricated links.
+- [ ] Owner review remains necessary for historical Firebase credentials/rules/retention, Cloudflare plan and Analytics Engine binding, and the private owner report. No private data or database was accessed. The public conversion endpoint was not sent synthetic events.
+- [ ] Supply verified prices, client-approved case material, outcomes, and rights before publishing any such claims. Current pages continue to use scoped enquiries without invented proof.
+- [ ] Owner to confirm domain renewal before 24 March 2027; no purchase or billing change was made.
+- [ ] Continue periodic GSC/Bing observation and separate actual enquiries from anonymous CTA clicks. No automatic daily report monitor is configured.
+
 ## Completed locally (2 December 2026)
 - [x] Repository audit and baseline commit 8844996.
 - [x] Static HTML generation and route-derived sitemap (26 routes).

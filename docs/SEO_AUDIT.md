@@ -1,5 +1,15 @@
 # SEO audit — 2 December 2026
 
+## 2026-12-28 IST — refreshed search reports and exclusion review
+
+- Google Search Console's sitemap report is successful for `https://www.creativeskroll.com/sitemap.xml`: last read 25 December, 70 pages discovered. This closes the earlier 69-versus-70 count discrepancy.
+- Google Search Console performance and indexing panels were refreshed. Account-only metrics are not copied into this public repository. The current sitemap report confirms all 70 submitted pages were discovered, closing the earlier sitemap discrepancy.
+- Checked all 9 listed soft-404 examples on production. Six already redirect to closely related current destinations (`/blog/social-media-design-packages-india`, `/services/brand-identity-design-india`, `/hire`, `/blog/brand-identity-design-cost-india-2026`, `/blog/brand-identity-for-startups-india`, `/blog/logo-design-cost-jaipur-2026`); three obsolete city/how-to paths return 404. No unrelated redirects were added. Four other reported historical 404 paths were also checked; each returns 404 and has no current source reference, so no misleading replacement link or redirect was added.
+- Bing Webmaster performance, URL, AI-citation, and backlink panels were refreshed; account-only values are not copied into this public repository. Its older sitemap report was stale, so the canonical sitemap was resubmitted on 28 December and accepted for processing. Recheck after processing completes before recording a new discovered count.
+- Live contact and image-compressor pages rendered and their controls became available after hydration. No enquiry was submitted and no client file was selected. The current local branch's build and static review passed; this does not replace owner-only dashboard checks.
+- The qualitative competitor/keyword map and the existing service/local/international, attribution/E-E-A-T, image and video, and crawler reviews remain as documented in the 11 December sections. No fabricated volume, client outcomes, prices, video details, office locations, or backlink claims were introduced. `robots.txt` permits `OAI-SearchBot` and public crawling while excluding private admin paths.
+- Remaining account-dependent checks: Bing sitemap processing; Cloudflare account plan and `CONVERSIONS` binding; private owner conversion report; owner review of legacy Firebase security/credentials; authorized social publishing and legitimate editorial link opportunities. No paid service, account permission, DNS, production setting, or telemetry was changed.
+
 ## Production baseline (unchanged live site)
 A sampled HTTP fetch of the existing homepage and sitemap reports 46 sitemap URLs, 11 errors and 2 warnings. The expanded audit is stricter than previous releases. Only the homepage was sampled; these results do not characterize every live page.
 
