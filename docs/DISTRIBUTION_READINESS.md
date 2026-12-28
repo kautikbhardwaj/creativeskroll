@@ -1,6 +1,6 @@
 # Zero-cost distribution readiness — 7 December 2026 (IST)
 
-Status: prepared, not submitted or published. Do not create accounts, send unsolicited messages, or purchase placement. Owner-owned profiles and confirmed editorial rights only. The current baseline is small; measure actual clicks and inquiries instead of promising traffic.
+Status: Product Hunt launch draft created and scheduled for 29 December 2026 at 12:01 AM PST; it is not public yet. Behance is deferred per owner instruction. The official Creative Skroll Pinterest profile has two Pins published on the public Free Design Tools by Creative Skroll board. Two original 2:3 graphics are saved under docs/marketing/pinterest and mirrored under public/assets/pinterest. PR #40 adds page-specific social images for Pinterest import; production deployment is pending. Do not create accounts, send unsolicited messages, or purchase placement. Use owner-owned profiles and confirmed editorial rights; measure actual clicks and inquiries instead of promising traffic.
 
 ## Genuine existing discovery
 - Google Search Console Links report on 7 Dec: 3 external links to the homepage, from behance.net (2) and edverise.com (1). These are Google's reported links, not an exhaustive inventory.
@@ -20,11 +20,14 @@ Do not claim client results, awards, sponsored placement or proprietary third-pa
 ## Priority 2 — Pinterest first two organic Pins (not ads)
 1. Title: Resize a YouTube thumbnail to 1280 × 720
    Description: Pick a supported image, choose crop or fit, preview and export. Browser-based image processing.
-   Art: 01-thumbnail-resizer.png. Landing page: https://www.creativeskroll.com/youtube-thumbnail-resizer?utm_source=pinterest&utm_medium=organic_social&utm_campaign=skrollkit
+   Art: docs/marketing/pinterest/youtube-thumbnail-resizer.png (site asset: /assets/pinterest/youtube-thumbnail-resizer.png). Alt: illustrated landscape sample in a compact frame beside a 16:9 1280 × 720 thumbnail, with crop and fit options. Landing page: https://www.creativeskroll.com/youtube-thumbnail-resizer?utm_source=pinterest&utm_medium=organic_social&utm_campaign=skrollkit
 2. Title: Reduce image file size with a target-size compressor
    Description: Select the image, choose an output format and optional target size, then preview and save. Exact target size depends on the image and codec.
-   Art: 02-image-compressor.png. Landing page: https://www.creativeskroll.com/image-compressor?utm_source=pinterest&utm_medium=organic_social&utm_campaign=skrollkit
-   Use honest accessible alt text from existing asset map. Organic pin help: https://help.pinterest.com/en-gb/article/create-a-pin-from-an-image-or-video
+   Art: docs/marketing/pinterest/image-compressor.png (site asset: /assets/pinterest/image-compressor.png). Alt: image file illustration with JPG, PNG and WebP formats, an optional target-size control, and preview/save labels. Landing page: https://www.creativeskroll.com/image-compressor?utm_source=pinterest&utm_medium=organic_social&utm_campaign=skrollkit
+   Organic pin help: https://help.pinterest.com/en-gb/article/create-a-pin-from-an-image-or-video
+
+Published Pin 1: https://www.pinterest.com/pin/284430532717054900/ (AI-modified disclosure enabled; saved to the public Free Design Tools by Creative Skroll board).
+Published Pin 2: https://www.pinterest.com/pin/284430532717055483/ (AI-modified disclosure enabled; title, description, browser-processing claim, destination and board verified).
 
 ## Priority 3 — Product Hunt launch submission fields
 Name: SkrollKit by Creative Skroll
@@ -35,7 +38,7 @@ Suggested tags (confirm from available platform tags): Design Tools, Productivit
 Maker note draft: Creative Skroll built SkrollKit to make common image preparation and design planning tasks easier to complete without switching to a paid app. We would welcome feedback on the workflows and supported formats. The free browser tools are usable without a sign-in.
 Gallery: use actual screenshots of /tools, /image-compressor, /youtube-thumbnail-resizer and /resources, with synthetic sample imagery only; pair with the original campaign graphics. Logo: current studio-owned brand mark. Capture/verify responsive screenshot set before launch.
 Gate: a verified personal maker account, product URL, tagline, description, logo, gallery and launch tags are required. Launch itself is free; no paid promotion, incentivized votes or fake reviews. https://help.producthunt.com/en/articles/17734646-8-launch-faq-and-myths and https://help.producthunt.com/en/articles/17734384-5-how-to-promote-your-launch-and-what-to-avoid
-Not submitted; no maker account verified in this execution.
+The founder maker account is verified. The draft has its product link, approved name/tagline/description, existing gallery image, Design Tools and Productivity tags, maker attribution and first comment. It is scheduled for 29 December 2026 at 12:01 AM PST. One of three recommended gallery images is present; no extra image or paid asset was added.
 
 ## Priority 4 — B2B referral and relationship approach
 Start with established relationships, including an actual referring publisher where the studio recognizes an existing collaboration. Ask permission to share a helpful, accurate portfolio or resource link only when there is a genuine editorial reason. No mass outreach, link swaps or purchased links. Use the website's agency-partnerships page and editable brief to qualify incoming enquiries; never send speculative client claims or publish confidential work. See https://developers.google.com/search/docs/essentials/spam-policies.
