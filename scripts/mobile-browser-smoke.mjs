@@ -109,6 +109,7 @@ try {
     }
   }
   await waitFor('analytics choice dismissed', () => execute("return !document.querySelector('aside[aria-label=\"Website analytics preferences\"]')"));
+  assert.ok(await execute('return document.documentElement.scrollWidth <= innerWidth + 2'), 'homepage horizontal overflow');
   await tapMenu();
   await click('#mobile-navigation a[href="/tools"]');
   await waitFor('tools navigation', () => execute("return location.pathname==='/tools' && !!document.querySelector('#tool-search:not(:disabled)')"));
