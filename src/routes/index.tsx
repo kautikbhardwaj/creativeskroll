@@ -20,7 +20,7 @@ export const Route = createFileRoute("/")({
 function Index() {
   const [variant, setVariant] = useState<"stage" | "orbit" | "prism">("stage");
   return (
-    <div className="relative min-h-screen">
+    <div className="relative min-h-screen overflow-x-clip">
       <SiteNav />
       <main id="main-content" tabIndex={-1} className="relative z-10">
         <Hero />

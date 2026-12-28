@@ -235,7 +235,7 @@ export function PortfolioGallery() {
 
         {/* Coverflow rail */}
         {total > 1 && (
-          <div className="mt-12 flex items-center justify-center gap-3 md:gap-4" style={{ perspective: "1200px" }}>
+          <div className="mt-12 flex items-center justify-center gap-3 overflow-x-clip md:gap-4" style={{ perspective: "1200px" }}>
             {rail.map(({ item, offset, idx }) => {
               const isActive = offset === 0;
               return (
