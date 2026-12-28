@@ -1,6 +1,6 @@
 # Zero-cost distribution readiness — 7 December 2026 (IST)
 
-Status: Product Hunt launch draft created and scheduled for 29 December 2026 at 12:01 AM PST; it is not public yet. Behance is deferred per owner instruction. The official Creative Skroll Pinterest profile is signed in; one Pin is published, and the second is being prepared. Two original 2:3 graphics are saved under docs/marketing/pinterest, mirrored under public/assets/pinterest, and set as page-specific social images so Pinterest can import from the actual destination pages. Do not create accounts, send unsolicited messages, or purchase placement. Use owner-owned profiles and confirmed editorial rights; measure actual clicks and inquiries instead of promising traffic.
+Status: Product Hunt launch draft created and scheduled for 29 December 2026 at 12:01 AM PST; it is not public yet. Behance is deferred per owner instruction. The official Creative Skroll Pinterest profile has two Pins published on the public Free Design Tools by Creative Skroll board. Two original 2:3 graphics are saved under docs/marketing/pinterest and mirrored under public/assets/pinterest. PR #40 adds page-specific social images for Pinterest import; production deployment is pending. Do not create accounts, send unsolicited messages, or purchase placement. Use owner-owned profiles and confirmed editorial rights; measure actual clicks and inquiries instead of promising traffic.
 
 ## Genuine existing discovery
 - Google Search Console Links report on 7 Dec: 3 external links to the homepage, from behance.net (2) and edverise.com (1). These are Google's reported links, not an exhaustive inventory.
@@ -26,7 +26,8 @@ Do not claim client results, awards, sponsored placement or proprietary third-pa
    Art: docs/marketing/pinterest/image-compressor.png (site asset: /assets/pinterest/image-compressor.png). Alt: image file illustration with JPG, PNG and WebP formats, an optional target-size control, and preview/save labels. Landing page: https://www.creativeskroll.com/image-compressor?utm_source=pinterest&utm_medium=organic_social&utm_campaign=skrollkit
    Organic pin help: https://help.pinterest.com/en-gb/article/create-a-pin-from-an-image-or-video
 
-First published Pin: https://www.pinterest.com/pin/284430532717054900/ (AI-modified disclosure enabled; saved to the public Free Design Tools by Creative Skroll board).
+Published Pin 1: https://www.pinterest.com/pin/284430532717054900/ (AI-modified disclosure enabled; saved to the public Free Design Tools by Creative Skroll board).
+Published Pin 2: https://www.pinterest.com/pin/284430532717055483/ (AI-modified disclosure enabled; title, description, browser-processing claim, destination and board verified).
 
 ## Priority 3 — Product Hunt launch submission fields
 Name: SkrollKit by Creative Skroll
