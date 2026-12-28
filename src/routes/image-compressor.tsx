@@ -4,7 +4,7 @@ import { SiteFooter } from '@/components/SiteFooter';
 import { useEffect, useRef, useState } from 'react';
 
 export const Route = createFileRoute('/image-compressor')({
-  staticData: { seo: { title: 'Free Image Compressor Online | Creative Skroll', description: 'Compress images to 20 KB, 50 KB, 100 KB or 200 KB with JPG, PNG or WebP output. Free browser-based image compression without uploading.' } },
+  staticData: { seo: { title: 'Free Image Compressor Online | Creative Skroll', description: 'Compress images to 20 KB, 50 KB, 100 KB or 200 KB with JPG, PNG or WebP output. Free browser-based image compression without uploading.', image: '/assets/pinterest/image-compressor.png' } },
   component: Compressor,
 });
 const input = 'w-full rounded-xl border border-border bg-background px-4 py-3';

@@ -200,6 +200,15 @@ class GeneratedToolSeoTests(unittest.TestCase):
                 self.assertFalse(result.errors, result.report())
                 self.assertIn('/tools', page.links, 'Tool needs a crawlable link back to the directory')
                 self.assertEqual(len(page.h1), 1)
+                social_images = {
+                    '/youtube-thumbnail-resizer': '/assets/pinterest/youtube-thumbnail-resizer.png',
+                    '/image-compressor': '/assets/pinterest/image-compressor.png',
+                }
+                if path in social_images:
+                    image_url = BASE + social_images[path]
+                    self.assertEqual(page.meta.get('og:image'), [image_url])
+                    self.assertEqual(page.meta.get('twitter:image'), [image_url])
+                    self.assertIsNotNone(audit.local_path(self.dist, image_url))
                 all_pages.append((BASE + path, page))
                 script = re.search(r'<script[^>]*id="page-structured-data"[^>]*>(.*?)</script>', markup, re.S)
                 self.assertIsNotNone(script)

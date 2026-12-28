@@ -1,6 +1,6 @@
 # Zero-cost distribution readiness — 7 December 2026 (IST)
 
-Status: Product Hunt launch draft created and scheduled for 29 December 2026 at 12:01 AM PST; it is not public yet. Behance is deferred per owner instruction. The official Creative Skroll Pinterest profile is signed in; one Pin is published, and the second is being prepared. Two original 2:3 graphics are saved under docs/marketing/pinterest and mirrored under public/assets/pinterest for a no-upload Pin import. Do not create accounts, send unsolicited messages, or purchase placement. Use owner-owned profiles and confirmed editorial rights; measure actual clicks and inquiries instead of promising traffic.
+Status: Product Hunt launch draft created and scheduled for 29 December 2026 at 12:01 AM PST; it is not public yet. Behance is deferred per owner instruction. The official Creative Skroll Pinterest profile is signed in; one Pin is published, and the second is being prepared. Two original 2:3 graphics are saved under docs/marketing/pinterest, mirrored under public/assets/pinterest, and set as page-specific social images so Pinterest can import from the actual destination pages. Do not create accounts, send unsolicited messages, or purchase placement. Use owner-owned profiles and confirmed editorial rights; measure actual clicks and inquiries instead of promising traffic.
 
 ## Genuine existing discovery
 - Google Search Console Links report on 7 Dec: 3 external links to the homepage, from behance.net (2) and edverise.com (1). These are Google's reported links, not an exhaustive inventory.
