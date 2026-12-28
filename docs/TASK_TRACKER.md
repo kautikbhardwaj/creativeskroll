@@ -6,7 +6,7 @@ This section is authoritative. Checkboxes in the dated sections below are histor
 
 - [x] Production source, responsive imagery, sitemap, redirects, crawler rules, service/local/international pages, portfolio, and browser-only tools reviewed against the current branch. No justified source change remained after the current live exclusions review.
 - [x] Google Search Console and Bing Webmaster reports refreshed. Their account-only performance and indexing figures are kept out of this public repository; the public sitemap discrepancy is closed at 70 pages.
-- [x] Build, typecheck, JavaScript suites (60 tests), Python audit suite (21 tests), and the 70-page static audit passed on this checkpoint. No open pull requests were found; latest production branch commit is `84a7959` (PR #35).
+- [x] Build, typecheck, JavaScript suites (60 tests), Python audit suite (21 tests), and the 70-page static audit passed on this checkpoint. Latest production branch commit is `84a7959` (PR #35); this documentation refresh is tracked in PR #36.
 - [x] Existing keyword/competitor mapping, E-E-A-T edits, local and international page review, image alternatives and responsive image review, video metadata review, and AI crawler access review are complete as recorded below and in `SEO_AUDIT.md`.
 - [ ] Wait for Bing's sitemap processing after its 28 December resubmission; confirm the processed URL count on the next report review. Do not resubmit while processing.
 - [ ] Review genuine editorial backlink opportunities and publish prepared organic material only through an authorized studio account and a relevant placement. No outreach or social posts have been sent; no paid placement or fabricated links.
