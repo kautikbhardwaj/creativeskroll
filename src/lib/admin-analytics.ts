@@ -39,7 +39,10 @@ export function privacyOptOut(signals:ClientSignals,legacyTrack?:string|null):bo
   return signals.globalPrivacyControl===true || ['1','yes'].includes((signals.doNotTrack??'').toLowerCase()) || ['1','yes'].includes((legacyTrack??'').toLowerCase());
 }
 export type AnalyticsPreference='anonymous'|'detailed'|'off';
-const preferenceKey='cs-visit-analytics-v1';
+// Version 2 adds network organization/ASN to detailed analytics, so previous
+// detailed choices are not reused for this expanded collection.
+const preferenceKey='cs-visit-analytics-v2';
+const legacyPreferenceKey='cs-visit-analytics-v1';
 const preferenceEvent='cs-visit-analytics-choice';
 export const PAGEVIEW_CHOICE_WAIT_MS=15000;
 let memoryPreference:AnalyticsPreference|null=null;
@@ -47,6 +50,10 @@ export function getAnalyticsPreference():AnalyticsPreference|null {
   try {
     const stored=localStorage.getItem(preferenceKey);
     if(stored==='anonymous'||stored==='detailed'||stored==='off')return stored;
+    const legacy=localStorage.getItem(legacyPreferenceKey);
+    // Keep earlier anonymous/off choices. Earlier detailed consent did not
+    // cover network organization/ASN, so ask again before collecting those.
+    if(legacy==='anonymous'||legacy==='off')return legacy;
   }catch{}
   return memoryPreference;
 }

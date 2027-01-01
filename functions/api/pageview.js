@@ -66,7 +66,8 @@ export async function onRequestPost({request,env}) {
     // Cloudflare edge metadata is used, and only when the visitor opted in.
     const details=extended?{consent,source:data.source,
       ip:consent&&edge?(validVisitIp(request.headers.get('CF-Connecting-IPv6'))||validVisitIp(request.headers.get('CF-Connecting-IP'))):null,
-      city:consent?edge?.city:null,region:consent?edge?.region:null}:undefined;
+      city:consent?edge?.city:null,region:consent?edge?.region:null,
+      asn:consent?edge?.asn:null,network:consent?edge?.asOrganization:null}:undefined;
     await recordPageview(env,{path,device,browser,system,referrer,country},details);
     return result(204);
   }catch{return result(503);}

@@ -46,4 +46,13 @@ Track publication/qualified enquiry in the private campaign ledger; track direct
 
 ## Deployment state and monitoring
 - PR #28 production 99f7317 / 70 canonicals confirmed. Follow active daily growth monitor. Search Console and Bing report dates lag release; not a reason to repeatedly request indexing.
-- Marketing kit already contains 16 drafts and 25 graphics. These additional exact listing fields use that kit; no external account modification or submission was made.
+- Marketing kit already contains 16 drafts and 25 graphics. The owner submitted the GoodFirms profile through the owner-controlled account; review is pending. No unsolicited contact or paid placement was made.
+
+## GoodFirms — submitted, review pending
+The owner submitted the free company profile through the owner-controlled account. The dashboard confirmed successful registration and said GoodFirms would review the information and notify the owner when the listing is live. It showed 60% profile completion (14/21 items); this is not evidence that the public listing is live. GoodFirms may contact two or three client references, while the owner authorized exactly one consenting reference. Do not provide any additional reference or contact information without explicit permission. Do not select a paid visibility plan. Sources: [GoodFirms listing options](https://www.goodfirms.co/get-listed/) and [profile-claim instructions](https://help.goodfirms.co/how-can-i-claim-ownership-of-my-company-profile-on-goodfirms/).
+
+**Draft company description:** Creative Skroll is a founder-led graphic design and brand identity studio based in Jaipur, India. Services include logo and brand identity design, social media and advertising graphics, print and packaging artwork, motion graphics, restaurant menus and YouTube thumbnails. Projects are scoped to the client's brief and deliverables. The studio works remotely across India and internationally. View the portfolio at https://www.creativeskroll.com/portfolio.
+
+List only publicly verifiable studio services and portfolio work. Do not add client reviews, awards, fixed prices, delivery promises or extra office locations. The owner supplied 2025 as the founding year and Freelancer as the employee band, approved `creativeskroll@gmail.com` as the public sales email, and authorized one consenting client reference. Keep reference contact details out of repository docs. GoodFirms' eligibility guidance mentions legal registration and an official website; do not claim legal registration unless the owner verifies it.
+
+Use `N/A` for hourly rate because the studio provides project-specific quotes. Verify the public listing after GoodFirms completes review; do not describe it as live before then.

@@ -217,3 +217,23 @@ No production changes, DNS changes, or payment commitments as of this checkpoint
 - [x] Repeat production Lighthouse (11 December, 20:37 IST) remains Performance 90, 0.9 s FCP, 3.6 s LCP, 0 ms TBT and 0.004 CLS; CrUX has no field data. This supports treating the preview-versus-production score difference as host/run variance; the post-deployment run is recorded below.
 - [x] PR #34 merged to `growth/zero-cost-foundation` as `620e8c7a3061650d54ad3fecc707eb057862f57e`; production homepage includes all three 200 px TEDx WebP candidates and corrected 68/96 px responsive `sizes`, and the homepage plus each new asset returned HTTP 200. The production quality workflow passed.
 - [x] Post-deploy PageSpeed mobile run (11 December, 20:41 IST): Performance 90, FCP 0.9 s, LCP 3.6 s, TBT 0 ms, CLS 0.004; CrUX has no field data. Estimated image-delivery opportunity is 89 KiB versus 141 KiB in the pre-change run, a 52 KiB lower estimate, not measured transferred-byte savings. Performance score remained 90; no field-performance improvement is claimed.
+
+## 2026-12-28 IST — Search platform follow-up
+- [x] Refreshed Google Search Console performance and indexing views. Sitemap remains successful with all 70 current URLs discovered; Manual Actions and Security Issues show no detected issues. Private query-level metrics and URL lists are not copied here.
+- [x] Refreshed Bing Search Performance, AI Performance, sitemap and backlink views. The sitemap processed successfully with 70 URLs after submission on 28 December. Private report values are not copied here.
+- [x] Bing live URL checks for the image compressor and YouTube thumbnail resizer both report eligible for indexing and no SEO/GEO issues. Cached index state is not consistent for both URLs; no duplicate indexing request was sent.
+- [ ] Bing Site Scan for the submitted 70-URL sitemap still shows Queued (the dashboard says 6 hours ago); no pages or results are reported. Review the completed scan before marking the platform audit complete.
+- [ ] Genuine editorial links still require a relevant, owner-authorized relationship. No unsolicited outreach, purchased placement or fabricated links were used; Behance remains deferred and Product Hunt remains scheduled.
+- [x] Owner submitted the zero-cost GoodFirms company profile. The dashboard confirmed successful registration and said admin review is pending; the public listing is not yet confirmed live. The dashboard showed 60% profile completion (14/21 items). Owner-provided founding year: 2025; employee band: Freelancer; approved public sales email: creativeskroll@gmail.com; exactly one consenting client reference authorized. Client contact details are not recorded here. Do not state legal registration unless verified by the owner.
+- [ ] Check the GoodFirms review outcome and public listing status. GoodFirms may contact two or three references; the owner authorized only one, so do not add or share another reference without explicit permission.
+- [x] Rebuilt and typechecked the current branch; all JavaScript test files, 21 Python audit tests and the full 70-page static audit passed (0 errors, 0 warnings).
+
+## 2026-12-29 IST — Production spot check
+- [x] robots.txt and sitemap return HTTP 200; the sitemap contains 70 unique URLs. Homepage, Jaipur service page, international service page, image compressor and YouTube thumbnail resizer return HTTP 200 with one H1 and self-canonical URLs. robots.txt allows general crawling and OAI-SearchBot while disallowing /admin and /update-bot.
+- [ ] A fresh mobile PageSpeed run was rate-limited with HTTP 429 for all three requested URLs. No new mobile score is claimed; the latest successful lab measurements remain the 11 December runs, and Search Console still has no field CWV data.
+- [ ] Bing Site Scan still shows Queued, last dashboard label “6 hours ago,” with no pages or results reported.
+
+## Unreleased — visitor analytics detail
+- [x] Extended the existing explicit detailed-analytics choice to include Cloudflare network organization/ASN, alongside network IP and approximate city/state, in the owner-only seven-day visit report. Added a schema upgrade for existing databases and updated the public choice/privacy text.
+- [x] Versioned analytics preference so previously detailed choices are asked again before the expanded fields are collected; previous anonymous/off choices and browser DNT/GPC opt-outs remain honored. Existing anonymous history cannot be reconstructed.
+- [x] Build and typecheck passed; 62 JavaScript tests, 21 Python audit tests and the 70-URL static audit passed (0 errors, 0 warnings). Manual interactive preview checks remain before any production release.

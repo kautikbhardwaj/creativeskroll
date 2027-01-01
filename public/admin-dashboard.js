@@ -7,13 +7,18 @@ export function breakdownMetricLabel(category){
   if(category==='tools')return 'Download events';
   return 'Pageview events';
 }
-const visitKeys=['timestamp','ip','city','region','country','device','browser','system','source','page','detailed'];
+const visitKeys=['timestamp','ip','network','city','region','country','device','browser','system','source','page','detailed'];
 const visitTime=new Intl.DateTimeFormat('en-IN',{timeZone:'Asia/Kolkata',dateStyle:'medium',timeStyle:'medium'});
 const countryNames=new Intl.DisplayNames(['en'],{type:'region'});
 const visitSourceLabels={google:'Google',bing:'Bing',chatgpt:'ChatGPT',perplexity:'Perplexity',gemini:'Gemini',copilot:'Copilot',duckduckgo:'DuckDuckGo',yahoo:'Yahoo',instagram:'Instagram',facebook:'Facebook',linkedin:'LinkedIn',pinterest:'Pinterest',youtube:'YouTube',x:'X / Twitter',reddit:'Reddit',whatsapp:'WhatsApp',other_search:'Other search',other_social:'Other social',direct:'Direct',internal:'Internal',other:'Other',unknown:'Unknown',tagged_linkedin:'LinkedIn (tagged)',tagged_instagram:'Instagram (tagged)',tagged_pinterest:'Pinterest (tagged)',tagged_facebook:'Facebook (tagged)',tagged_reddit:'Reddit (tagged)',tagged_youtube:'YouTube (tagged)',tagged_whatsapp:'WhatsApp (tagged)',tagged_x:'X / Twitter (tagged)'};
 function visitLabel(row,key){
   if(key==='timestamp')return visitTime.format(new Date(row.timestamp));
   if(key==='detailed')return row.detailed?'Detailed allowed':'Anonymous only';
+  if(key==='network'){
+    if(!row.detailed)return 'Not shared — anonymous';
+    const values=[row.network,row.asn===null?null:`AS${row.asn}`].filter(Boolean);
+    return values.length?values.join(' · '):'Unavailable from edge';
+  }
   if(['ip','city','region'].includes(key))return row.detailed?(row[key]??'Unavailable from edge'):'Not shared — anonymous';
   if(key==='country'){try{return row.country==='unknown'?'Unknown':countryNames.of(row.country)||row.country;}catch{return row.country;}}
   if(key==='source')return visitSourceLabels[row.source]??'Unknown';
@@ -67,7 +72,10 @@ export function normalizeStats(data, requestedDays, requestedDevice) {
   const visits=rawVisits.map(row=>{
     if(!isObject(row)||!isCount(row.timestamp)||!Number.isFinite(new Date(row.timestamp).getTime())||typeof row.detailed!=='boolean'||!['page','country','device','browser','system','referrer','source'].every(key=>typeof row[key]==='string'&&row[key].length<=200))throw new Error('Invalid visit row');
     for(const key of ['ip','city','region'])if(row[key]!==null&&(typeof row[key]!=='string'||row[key].length>100||!row.detailed))throw new Error('Unexpected detail field');
-    return Object.fromEntries([...visitKeys,'referrer'].map(key=>[key,row[key]]));
+    const network=row.network??null,asn=row.asn??null;
+    if(network!==null&&(typeof network!=='string'||network.length>100||!row.detailed))throw new Error('Unexpected network field');
+    if(asn!==null&&(!isCount(asn)||asn<1||asn>4294967295||!row.detailed))throw new Error('Unexpected ASN field');
+    return {...Object.fromEntries([...visitKeys,'referrer'].map(key=>[key,key==='network'?network:row[key]])),asn};
   });
   return {visits,visitRows,days:data.days,device:data.device,startedAt,totals:readCounts(data.totals),daily,...groups,overview:Object.fromEntries(overviewKeys.map(key=>[key,data.overview[key]])),activity,activityRows:data.activityRows};
 }

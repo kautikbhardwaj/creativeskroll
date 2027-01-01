@@ -15,7 +15,7 @@ function request(body=JSON.stringify(payload),headers={},country='IN'){
 function mockDb(){
   const rows=[];
   return {rows,db:{
-    prepare(sql){return {bind(...params){return {async run(){rows.push(params);}};},sql};},
+    prepare(sql){return {async run(){},bind(...params){return {async run(){rows.push(params);}};},sql};},
     async batch(){return [];},
   }};
 }
@@ -121,8 +121,16 @@ function browserFixture(){
     descriptors[key]=Object.getOwnPropertyDescriptor(globalThis,key);
     Object.defineProperty(globalThis,key,{value,configurable:true,writable:true});
   }
-  return {calls,restore(){for(const [key,descriptor] of Object.entries(descriptors)){if(descriptor)Object.defineProperty(globalThis,key,descriptor);else delete globalThis[key];}}};
+  return {calls,preferenceStore,restore(){for(const [key,descriptor] of Object.entries(descriptors)){if(descriptor)Object.defineProperty(globalThis,key,descriptor);else delete globalThis[key];}}};
 }
+test('analytics preference upgrade preserves earlier anonymous/off choices and renews detailed choice',()=>{
+  const {preferenceStore,restore}=browserFixture();
+  try{
+    preferenceStore.set('cs-visit-analytics-v1','anonymous');assert.equal(getAnalyticsPreference(),'anonymous');
+    preferenceStore.set('cs-visit-analytics-v1','off');assert.equal(getAnalyticsPreference(),'off');
+    preferenceStore.set('cs-visit-analytics-v1','detailed');assert.equal(getAnalyticsPreference(),null);
+  }finally{restore();}
+});
 test('tracker waits briefly for a first choice; counts timeout and exit anonymously and never upgrades stored visits',async t=>{
   const {calls,restore}=browserFixture();
   t.mock.timers.enable({apis:['setTimeout']});
