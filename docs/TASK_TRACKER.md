@@ -233,7 +233,9 @@ No production changes, DNS changes, or payment commitments as of this checkpoint
 - [ ] A fresh mobile PageSpeed run was rate-limited with HTTP 429 for all three requested URLs. No new mobile score is claimed; the latest successful lab measurements remain the 11 December runs, and Search Console still has no field CWV data.
 - [ ] Bing Site Scan still shows Queued, last dashboard label “6 hours ago,” with no pages or results reported.
 
-## Unreleased — visitor analytics detail
+## 2027-01-01 IST — visitor analytics release
 - [x] Extended the existing explicit detailed-analytics choice to include Cloudflare network organization/ASN, alongside network IP and approximate city/state, in the owner-only seven-day visit report. Added a schema upgrade for existing databases and updated the public choice/privacy text.
 - [x] Versioned analytics preference so previously detailed choices are asked again before the expanded fields are collected; previous anonymous/off choices and browser DNT/GPC opt-outs remain honored. Existing anonymous history cannot be reconstructed.
-- [x] Build and typecheck passed; 62 JavaScript tests, 21 Python audit tests and the 70-URL static audit passed (0 errors, 0 warnings). Manual interactive preview checks remain before any production release.
+- [x] Build and typecheck passed; 62 JavaScript tests, 21 Python audit tests and the 70-URL static audit passed (0 errors, 0 warnings).
+- [x] PR #42 merged as `f07d0606ff4b04eaed649324b9a0792668b5ab6e`. Cloudflare preview consent/privacy copy checked on desktop and 390×844 mobile. Production `/privacy`, `/admin.html`, and `/admin-dashboard.js` returned HTTP 200 and contain the updated disclosure, network column, and renderer. No synthetic event was sent.
+- [x] New network details are limited to visitors who newly choose detailed analytics; database schema upgrades on first analytics access. Past anonymous visits remain anonymous.
