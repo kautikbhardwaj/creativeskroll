@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {DatabaseSync} from 'node:sqlite';
 import {authStatus,login,signOut,sessionValid,checkKey} from '../functions/_shared/admin-auth.js';
-import {recordPageview,recordConversion,readStats,statsFilter,VISIT_RETENTION_MS,validVisitIp} from '../functions/_shared/admin-data.js';
+import {ensureAdminDb,recordPageview,recordConversion,readStats,statsFilter,VISIT_RETENTION_MS,validVisitIp,validVisitAsn} from '../functions/_shared/admin-data.js';
 import {normalizeStats,sortActivity,sortVisits,makeCsv,breakdownMetricLabel,summarizeVisitCoverage} from '../public/admin-dashboard.js';
 import {onRequestPost as pageviewEndpoint} from '../functions/api/pageview.js';
 import {onRequest as statsEndpoint} from '../functions/api/admin/stats.js';
@@ -30,6 +30,21 @@ function setup(){
   }};
   return {env:{ADMIN_DB:db,ADMIN_ACCESS_KEY:key},sql,close:()=>sql.close()};
 }
+test('existing visit databases gain detailed network columns safely',async()=>{
+  const f=setup();
+  try{
+    f.sql.exec(`CREATE TABLE admin_visit_events (
+      id INTEGER PRIMARY KEY, occurred_at INTEGER NOT NULL, page TEXT NOT NULL, country TEXT NOT NULL,
+      region TEXT, city TEXT, ip TEXT, device TEXT NOT NULL, browser TEXT NOT NULL, system TEXT NOT NULL,
+      referrer TEXT NOT NULL, source TEXT NOT NULL, detailed INTEGER NOT NULL CHECK(detailed IN (0,1)),
+      CHECK(detailed=1 OR (region IS NULL AND city IS NULL AND ip IS NULL))
+    )`);
+    await ensureAdminDb(f.env);
+    const columns=new Set(f.sql.prepare('PRAGMA table_info(admin_visit_events)').all().map(row=>row.name));
+    assert(columns.has('asn'));assert(columns.has('network'));
+    await ensureAdminDb(f.env);
+  }finally{f.close();}
+});
 function request(method='GET',path='/api/admin/auth',{candidate,cookie,originHeader=origin,ip='192.0.2.12',body}={}){
   const headers={'Origin':originHeader,'CF-Connecting-IP':ip};
   if(cookie)headers.Cookie=cookie;
@@ -236,7 +251,7 @@ test('recent event log is chronological, consent-gated, owner-only and kept apar
     await recordPageview(f.env,common); // old event, aggregate only
     const req=(consent,headers={},extra={})=>{
       const r=new Request(origin+'/api/pageview',{method:'POST',headers:{Origin:origin,'Content-Type':'application/json','CF-Connecting-IP':'192.0.2.42','X-Forwarded-For':'198.51.100.77',...headers},body:JSON.stringify({path:'/image-compressor',device:'mobile',browser:'safari',system:'ios',referrer:'search',source:'google',detailConsent:consent,...extra})});
-      Object.defineProperty(r,'cf',{value:{country:'IN',city:'Fixture City',region:'Fixture Region',latitude:'12.345',longitude:'67.890',asn:12345}});
+      Object.defineProperty(r,'cf',{value:{country:'IN',city:'Fixture City',region:'Fixture Region',latitude:'12.345',longitude:'67.890',asn:12345,asOrganization:'Fixture Network'}});
       return r;
     };
     assert.equal((await pageviewEndpoint({request:req(false),env:f.env})).status,204);
@@ -250,11 +265,14 @@ test('recent event log is chronological, consent-gated, owner-only and kept apar
     const full=current.visits.find(row=>row.detailed),anonymous=current.visits.find(row=>!row.detailed);
     assert.equal(full.ip,'192.0.2.42');
     assert.equal(full.city,'Fixture City');assert.equal(full.region,'Fixture Region');
+    assert.equal(full.asn,12345);assert.equal(full.network,'Fixture Network');
     assert.equal(full.country,'IN');assert.equal(full.source,'google');assert.equal(full.page,'/image-compressor');
     assert.ok(full.timestamp>=now&&full.timestamp<=Date.now());
-    assert.equal(anonymous.ip,null);assert.equal(anonymous.city,null);assert.equal(anonymous.region,null);
+    assert.equal(anonymous.ip,null);assert.equal(anonymous.city,null);assert.equal(anonymous.region,null);assert.equal(anonymous.asn,null);assert.equal(anonymous.network,null);
     const {visits}=normalizeStats(current,30,'all');
     assert.equal(sortVisits(visits,'fixture City').length,1);
+    assert.equal(sortVisits(visits,'Fixture Network').length,1);
+    assert.equal(sortVisits(visits,'AS12345').length,1);
     assert.equal(sortVisits(visits,'192.0.2.42').length,1);
     assert.equal(sortVisits(visits,'India').length,2);
     assert.equal(sortVisits(visits,'','timestamp','desc','detailed').length,1);
@@ -282,7 +300,10 @@ test('recent event log is chronological, consent-gated, owner-only and kept apar
     assert.equal(f.sql.prepare('SELECT COUNT(*) AS n FROM admin_visit_events WHERE detailed=1').get().n,0);
     assert.equal(validVisitIp('2001:db8::1'),'2001:db8::1');
     for(const invalid of ['999.2.4.5','192.0.2.42, 198.51.100.7','::garbage','x.com','012.0.0.1','1.2.3.4/8'])assert.equal(validVisitIp(invalid),null);
+    assert.equal(validVisitAsn(12345),12345);
+    for(const invalid of [0,-1,1.2,4294967296,'12345',null])assert.equal(validVisitAsn(invalid),null);
     assert.throws(()=>normalizeStats({...current,visits:[{...anonymous,ip:'192.0.2.42'}]},30,'all'));
+    assert.throws(()=>normalizeStats({...current,visits:[{...anonymous,network:'Fixture Network',asn:12345}]},30,'all'));
   }finally{f.close();}
 });
 

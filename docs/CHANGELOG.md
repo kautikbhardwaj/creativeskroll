@@ -1,5 +1,8 @@
 # Changelog
 
+## Unreleased — consent-gated visitor network details
+Extended the existing detailed-analytics opt-in to include Cloudflare network organization/ASN alongside network IP and approximate city/region. Added the private report column and a backward-compatible database migration. Existing anonymous/off choices and DNT/GPC remain respected; earlier detailed consent must be renewed for the expanded fields. No retroactive data recovery.
+
 ## 2026-12-02 — zero-cost growth foundation (local)
 Added crawlable static output, accurate generated sitemap, route metadata, structured data, legacy redirects, real 404, service pages, FAQ, full portfolio listing and selected work pages, quote/contact workflow, articles, pricing scope and two free tools. Added CI/monitoring and disabled exposed client-side legacy admin scripts; prior source remains in history. Optimized portrait and self-hosted fonts. All 26 generated pages pass static checks and TypeScript compilation; no paid dependencies added.
 

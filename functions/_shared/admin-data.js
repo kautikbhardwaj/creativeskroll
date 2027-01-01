@@ -19,8 +19,9 @@ const schema = [
     id INTEGER PRIMARY KEY, occurred_at INTEGER NOT NULL,
     page TEXT NOT NULL, country TEXT NOT NULL, region TEXT, city TEXT, ip TEXT,
     device TEXT NOT NULL, browser TEXT NOT NULL, system TEXT NOT NULL,
+    asn INTEGER, network TEXT,
     referrer TEXT NOT NULL, source TEXT NOT NULL, detailed INTEGER NOT NULL CHECK(detailed IN (0,1)),
-    CHECK(detailed=1 OR (region IS NULL AND city IS NULL AND ip IS NULL))
+    CHECK(detailed=1 OR (region IS NULL AND city IS NULL AND ip IS NULL AND asn IS NULL AND network IS NULL))
   )`,
   `CREATE INDEX IF NOT EXISTS admin_visit_time ON admin_visit_events(occurred_at)`,
   `CREATE TABLE IF NOT EXISTS admin_sessions (
@@ -37,12 +38,22 @@ const schema = [
   ) WITHOUT ROWID`
 ];
 const ready = new WeakMap();
+const visitDetailMigrations = [
+  'ALTER TABLE admin_visit_events ADD COLUMN asn INTEGER',
+  'ALTER TABLE admin_visit_events ADD COLUMN network TEXT',
+];
 export async function ensureAdminDb(env) {
   const db = env?.ADMIN_DB;
   if (!db || typeof db.prepare !== 'function') throw new Error('admin-database-unavailable');
   let promise = ready.get(db);
   if (!promise) {
-    promise = db.batch(schema.map(sql=>db.prepare(sql))).catch(error=>{ready.delete(db);throw error;});
+    promise = (async()=>{
+      await db.batch(schema.map(sql=>db.prepare(sql)));
+      for(const sql of visitDetailMigrations){
+        try{await db.prepare(sql).run();}
+        catch(error){if(!/duplicate column name:/i.test(String(error)))throw error;}
+      }
+    })().catch(error=>{ready.delete(db);throw error;});
     ready.set(db,promise);
   }
   await promise;
@@ -74,6 +85,7 @@ export function validVisitIp(value){
   }
   return null;
 }
+export function validVisitAsn(value){return Number.isSafeInteger(value)&&value>0&&value<=4294967295?value:null;}
 export async function recordPageview(env,{path,device,browser,system,referrer,country},details,now=Date.now()) {
   if(details===undefined)return addEvent(env,'pageview',path,device,browser,system,referrer,country);
   if(!env?.ADMIN_DB)return false;
@@ -84,9 +96,10 @@ export async function recordPageview(env,{path,device,browser,system,referrer,co
   // Atomic aggregate + event insertion. Old clients have no details payload.
   await db.batch([
     aggregate,
-    db.prepare(`INSERT INTO admin_visit_events(occurred_at,page,country,region,city,ip,device,browser,system,referrer,source,detailed)
-      VALUES(?,?,?,?,?,?,?,?,?,?,?,?)`).bind(now,path,countryCode(country),detailed?cleanLocation(details.region):null,detailed?cleanLocation(details.city):null,
-      detailed?validVisitIp(details.ip):null,allowed(device,devices),allowed(browser,browsers),allowed(system,systems),allowed(referrer,referrers),allowed(details.source,VISIT_SOURCES),detailed?1:0),
+    db.prepare(`INSERT INTO admin_visit_events(occurred_at,page,country,region,city,ip,device,browser,system,asn,network,referrer,source,detailed)
+      VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?)`).bind(now,path,countryCode(country),detailed?cleanLocation(details.region):null,detailed?cleanLocation(details.city):null,
+      detailed?validVisitIp(details.ip):null,allowed(device,devices),allowed(browser,browsers),allowed(system,systems),detailed?validVisitAsn(details.asn):null,
+      detailed?cleanLocation(details.network):null,allowed(referrer,referrers),allowed(details.source,VISIT_SOURCES),detailed?1:0),
     db.prepare('DELETE FROM admin_visit_events WHERE occurred_at < ?').bind(now-VISIT_RETENTION_MS)
   ]);
   return true;
@@ -139,7 +152,7 @@ export async function readStats(env,{days,device},now=Date.now()) {
       ORDER BY day DESC,count DESC,country,device,browser,system,referrer,category LIMIT 1000`),
     q(`SELECT COUNT(*) AS rows FROM admin_events WHERE ${base} AND kind='pageview'`),
     db.prepare('DELETE FROM admin_visit_events WHERE occurred_at < ?').bind(now-VISIT_RETENTION_MS),
-    visitQ(`SELECT occurred_at AS timestamp,page,country,region,city,ip,device,browser,system,referrer,source,detailed
+    visitQ(`SELECT occurred_at AS timestamp,page,country,region,city,ip,device,browser,system,asn,network,referrer,source,detailed
       FROM admin_visit_events WHERE ${visitBase} ORDER BY occurred_at DESC,id DESC LIMIT 500`),
     visitQ(`SELECT COUNT(*) AS rows FROM admin_visit_events WHERE ${visitBase}`),
     list('resource_download','category')
@@ -162,6 +175,7 @@ export async function readStats(env,{days,device},now=Date.now()) {
   const activityRows=number(result(11)[0]?.rows);
   const visits=result(13).map(row=>({timestamp:number(row.timestamp),page:row.page,country:row.country,
     region:row.detailed===1?row.region:null,city:row.detailed===1?row.city:null,ip:row.detailed===1?row.ip:null,
+    asn:row.detailed===1?validVisitAsn(row.asn):null,network:row.detailed===1?cleanLocation(row.network):null,
     device:row.device,browser:row.browser,system:row.system,referrer:row.referrer,source:row.source,detailed:row.detailed===1}));
   return {visits,visitRows:number(result(14)[0]?.rows),overview,activity,activityRows,days,device,startedAt:typeof startedAt==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(startedAt)?startedAt:null,totals,daily:[...dayMap.values()],countries:breakdown(1),referrers:breakdown(2),pages:breakdown(3),devices:breakdown(4),browsers:breakdown(5),systems:breakdown(6),tools:breakdown(7),resources:breakdown(15)};
 }
