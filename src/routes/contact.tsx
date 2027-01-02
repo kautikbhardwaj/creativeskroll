@@ -2,6 +2,7 @@ import { createFileRoute } from '@tanstack/react-router';
 import { SiteNav } from '@/components/SiteNav';
 import { SiteFooter } from '@/components/SiteFooter';
 import { socials } from '@/data/portfolio';
+import { buildEnquiryLinks } from '@/lib/enquiry-links';
 import { useState } from 'react';
 
 const serviceOptions = {
@@ -19,7 +20,7 @@ export const Route = createFileRoute('/contact')({
     ...(isService(search.service) ? { service: search.service } : {}),
     ...(search.scope === 'international' ? { scope: 'international' as const } : {}),
   }),
-  staticData: { seo: { title: 'Get a Design Quote | Creativeskroll Jaipur', description: 'Plan your logo, branding, packaging, social media or motion graphics project with Sanchita Bhatia at Creativeskroll. Send a structured project brief on WhatsApp.' } },
+  staticData: { seo: { title: 'Get a Design Quote | Creativeskroll Jaipur', description: 'Plan your logo, branding, packaging, social media or motion graphics project with Sanchita Bhatia at Creativeskroll. Review your brief and choose email or WhatsApp.' } },
   component: ContactPage,
 });
 const inputClass = 'w-full rounded-xl border border-border bg-background px-4 py-3 text-foreground focus:outline-none focus:ring-2 focus:ring-primary';
@@ -27,10 +28,11 @@ function ContactPage() {
   const { service, scope } = Route.useSearch();
   const [international, setInternational] = useState(scope === 'international');
   const [message, setMessage] = useState<string | null>(null);
+  const links = message ? buildEnquiryLinks(message, socials.whatsapp) : null;
   return <><SiteNav/><main id="main-content" tabIndex={-1} className="mx-auto max-w-5xl px-6 pb-24 pt-36 md:px-10">
     <p className="text-xs uppercase tracking-[.3em] text-primary">Start a project</p>
     <h1 className="mt-4 font-serif text-5xl md:text-7xl">Tell us about your <span className="text-gold italic">brand.</span></h1>
-    <p className="mt-5 max-w-2xl text-lg text-muted-foreground">Share a few details to prepare a clear project brief. Review your project brief locally before choosing to open WhatsApp. The website does not save entries from this form.</p>
+    <p className="mt-5 max-w-2xl text-lg text-muted-foreground">Share a few details to prepare a clear project brief. Review it locally, then choose email or WhatsApp to send it. The website does not save entries from this form.</p>
     <form className="mt-10 grid gap-5 rounded-3xl border border-border bg-card p-6 md:grid-cols-2 md:p-10" onSubmit={(e)=>{
       e.preventDefault(); const d=new FormData(e.currentTarget);
       const fields = ['Name','Business','Service', ...(international ? ['Country','Time zone','Preferred currency','Budget'] : ['Budget']), 'Timeline','Brief'];
@@ -51,7 +53,7 @@ function ContactPage() {
       <label className="grid gap-2 md:col-span-2">Target timeline <input name="Timeline" maxLength={100} placeholder="e.g. within 3 weeks" className={inputClass}/></label>
       <label className="grid gap-2 md:col-span-2">Project brief <textarea name="Brief" rows={5} required maxLength={1500} placeholder="What do you need, who is your audience, and what are your goals?" className={inputClass}/></label>
       <button type="submit" className="w-fit rounded-full bg-primary px-7 py-4 text-sm uppercase tracking-widest text-primary-foreground">Preview project brief →</button>
-      {message && <div className="md:col-span-2 rounded-xl border border-border bg-background p-5"><p role="status" className="text-sm text-muted-foreground">Your brief is ready. Review it before continuing.</p><pre className="mt-3 whitespace-pre-wrap break-words text-sm">{message}</pre><p className="mt-3 text-sm text-muted-foreground">Opening WhatsApp shares this prefilled message with WhatsApp; you choose whether to send it to Creative Skroll.</p><a href={`${socials.whatsapp.split('?')[0]}?text=${encodeURIComponent(message)}`} target="_blank" rel="noreferrer" className="mt-4 inline-block rounded-full bg-primary px-6 py-3 text-primary-foreground">Open WhatsApp →</a></div>}
+      {message && links && <div className="md:col-span-2 rounded-xl border border-border bg-background p-5"><p role="status" className="text-sm text-muted-foreground">Your brief is ready. Review it before choosing where to send it.</p><pre className="mt-3 whitespace-pre-wrap break-words text-sm">{message}</pre><p className="mt-3 text-sm text-muted-foreground">Each option opens a prefilled draft in your email app or WhatsApp. Review it there and choose whether to send it to Creative Skroll.</p><div className="mt-4 flex flex-wrap gap-3"><a href={links.email} className="inline-block rounded-full border border-primary px-6 py-3 text-primary">Email project brief →</a><a href={links.whatsapp} target="_blank" rel="noreferrer" className="inline-block rounded-full bg-primary px-6 py-3 text-primary-foreground">Open WhatsApp →</a></div></div>}
     </form>
     <p className="mt-6 text-sm text-muted-foreground">Prefer a conversation? <a href={socials.whatsapp} className="text-primary underline" target="_blank" rel="noreferrer">Contact us directly on WhatsApp.</a> We welcome local and <a href="/international-graphic-design" className="text-primary underline">international project enquiries</a> from Jaipur. <a href="/privacy" className="text-primary underline">Website privacy notice.</a></p>
   </main><SiteFooter/></>;

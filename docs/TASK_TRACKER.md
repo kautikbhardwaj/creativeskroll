@@ -239,3 +239,9 @@ No production changes, DNS changes, or payment commitments as of this checkpoint
 - [x] Build and typecheck passed; 62 JavaScript tests, 21 Python audit tests and the 70-URL static audit passed (0 errors, 0 warnings).
 - [x] PR #42 merged as `f07d0606ff4b04eaed649324b9a0792668b5ab6e`. Cloudflare preview consent/privacy copy checked on desktop and 390×844 mobile. Production `/privacy`, `/admin.html`, and `/admin-dashboard.js` returned HTTP 200 and contain the updated disclosure, network column, and renderer. No synthetic event was sent.
 - [x] New network details are limited to visitors who newly choose detailed analytics; database schema upgrades on first analytics access. Past anonymous visits remain anonymous.
+
+## Unreleased — dual-channel project enquiry
+- [x] Add prefilled email and WhatsApp draft options for the same local project brief. The visitor reviews the brief and chooses whether to send it; the site still does not store or automatically transmit form entries.
+- [x] Build and typecheck passed; 63 JavaScript tests, 21 Python audit tests, and the 70-URL static audit passed (0 errors, 0 warnings).
+- [x] Local interactive preview confirmed the same brief in both links at desktop and 390px mobile widths.
+- [ ] Pull request, hosted preview, and production verification.
