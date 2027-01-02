@@ -3,6 +3,9 @@
 ## 2027-01-01 — consent-gated visitor network details (production)
 Merged PR #42 as `f07d0606ff4b04eaed649324b9a0792668b5ab6e`. Extended detailed analytics to include Cloudflare network organization/ASN alongside network IP and approximate city/region, added the private report column and a backward-compatible database migration, and updated the public choice/privacy text. Existing anonymous/off choices and DNT/GPC remain respected; earlier detailed consent is renewed for the expanded fields. Cloudflare preview and production privacy/report assets verified. No synthetic event was sent; earlier anonymous history cannot be recovered.
 
+## Unreleased — dual-channel project enquiry
+Added email and WhatsApp draft links to the local project-brief preview, both addressed to existing Creative Skroll contact points and carrying the same reviewed brief. No automatic send or server-side form storage; the visitor chooses a channel and sends manually.
+
 ## 2026-12-02 — zero-cost growth foundation (local)
 Added crawlable static output, accurate generated sitemap, route metadata, structured data, legacy redirects, real 404, service pages, FAQ, full portfolio listing and selected work pages, quote/contact workflow, articles, pricing scope and two free tools. Added CI/monitoring and disabled exposed client-side legacy admin scripts; prior source remains in history. Optimized portrait and self-hosted fonts. All 26 generated pages pass static checks and TypeScript compilation; no paid dependencies added.
 
