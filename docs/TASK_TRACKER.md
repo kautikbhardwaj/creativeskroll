@@ -244,4 +244,4 @@ No production changes, DNS changes, or payment commitments as of this checkpoint
 - [x] Add prefilled email and WhatsApp draft options for the same local project brief. The visitor reviews the brief and chooses whether to send it; the site still does not store or automatically transmit form entries.
 - [x] Build and typecheck passed; 63 JavaScript tests, 21 Python audit tests, and the 70-URL static audit passed (0 errors, 0 warnings).
 - [x] Local interactive preview confirmed the same brief in both links at desktop and 390px mobile widths.
-- [ ] Pull request, hosted preview, and production verification.
+- [x] PR #44 merged; GitHub quality and Vercel checks passed. Production `/contact` and `/privacy` returned HTTP 200, and the deployed route bundle contains both delivery options and the existing WhatsApp destination. No test enquiry was sent.
